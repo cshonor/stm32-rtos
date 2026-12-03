@@ -37,14 +37,16 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 | 第 2 站 | `01-stm32/labs/02-libopencm3`、`03-hal` | 仍是 freestanding，只是寄存器操作交给库；换板子不改业务逻辑 | 还是你（库不改启动） | 裸机寄存器 vs 库 vs HAL 差在哪 |
 | 第 3 站 | `02-freertos/` | 叠一个**抢占式调度器**：任务/队列/信号量/中断管理——但内核下面依旧没有 OS | 你的启动代码先跑，再把控制权交给调度器 | 没有 OS 怎么实现"同时"跑多件事 |
 | 第 4 站 | `03-zephyr/` | 工程化 RTOS：devicetree + Kconfig + west，把前几站的手工配置变成描述文件 | Zephyr 的启动链（仍是 freestanding） | 量产项目怎么组织一个 freestanding 工程 |
+| 硬件支线 | `04-esp32/` | 换一块联网 SoC：Wi-Fi/BLE/ESP-IDF 生态。**不重学 RTOS**，只补前三站没有的联网层 | ESP-IDF（内置改过的 FreeRTOS） | 概念怎么迁移到另一种芯片，怎么拿来做联网项目 |
 
 **为什么用 freestanding 统摄而不是"裸机→RTOS"**：后者只描述了技术栈的堆叠顺序，
 freestanding 描述的是**这条路的本质约束**——从第一站到最后一站，"没有宿主 OS 替你准备
 运行环境"这个前提一次都没变，变的只是"在这片空地上自己搭到多高"。注意"没有 OS 托管"
 说的是**编译/链接的假设**，不是"芯片上没有 OS 代码"——后两站正是在学怎么用 C 源码自己造一个
-OS。三本书的分工因此是：
+OS。四块内容的分工因此是：
 第 1 站回答**地基怎么打**（C 直接落硬件），第 2 站回答**要不要借轮子**（库/HAL），
-第 3 站回答**并发怎么办**（调度器），第 4 站回答**工程怎么规模化**（配置系统）。
+第 3 站回答**并发怎么办**（调度器），第 4 站回答**工程怎么规模化**（配置系统），
+硬件支线回答**概念怎么迁移到另一种芯片**（ESP32，只补联网生态，不重学 RTOS）。
 概念辨析（freestanding vs hosted、名字为什么叫"自己站着"）在
 [00.1](01-stm32/00-mental-model/00.1-没有OS的C语言.md)，别在这里重复。
 
@@ -70,6 +72,8 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
   labs/        FreeRTOS 移植与任务实验 01–04（等裸机三件套通了再进）
 03-zephyr/       《Zephyr RTOS Embedded C Programming》(Eliasz) 笔记：章节平铺（01–12，✅ 已写满 43 篇）
   labs/        Zephyr 实验 01–04（第二遍的工程化路线，最后走）
+04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/BLE/ESP-IDF），🚧 起步中（概念篇 1 篇，未上板）
+                 定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
