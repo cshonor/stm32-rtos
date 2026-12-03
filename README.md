@@ -1,4 +1,4 @@
- STM32 + FreeRTOS + Zephyr 学习仓库
+# STM32 + FreeRTOS + Zephyr 学习仓库
 
 > **定位：一条 freestanding（无操作系统）C 的学习路径。**
 > 从"没有 OS，C 怎么碰到硬件"起步，经裸机 → 库 → RTOS → 工程化 RTOS 一路往上搭，
