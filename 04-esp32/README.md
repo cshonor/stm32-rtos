@@ -1,6 +1,6 @@
 # 04-esp32 —— 《ESP32-C3 物联网工程开发实战》配套笔记
 
-> **freestanding 路径 · 硬件平台支线**：STM32 那三站把「从零造一个能跑 RTOS 的系统」讲透了，
+> **freestanding 路径 · 硬件平台支线**：STM32 主线四站把「从零造一个能跑 RTOS 的系统」讲透了，
 > ESP32 这条不重来一遍，只补它独有的东西——Wi-Fi / BLE / ESP-IDF 生态。
 > 全路径主线见[仓库顶层 README](../README.md)。
 >
@@ -69,14 +69,15 @@
 | ch14 | [14-mass-production/](14-mass-production/README.md) | 4 | 量产烧录、产测与量产数据 |
 | ch15 | [15-insights/](15-insights/README.md) | 4 | Coredump 上报与远程诊断 |
 
-## 和主线其他三本书的关系
+## 和主线其他书的关系
 
 | 目录 | 它回答什么 | 和 ESP32 的关系 |
 |---|---|---|
+| [00 电路](../00-circuit-analysis/README.md) · [00.5 数电](../00.5-digital-logic/README.md) · [00.7 模电](../00.7-analog-electronics/README.md) | 硬件地基：0/1 之前的物理层、位与门、连续信号 | ESP32 同样吃这套（上拉/限流/退耦/ADC），不重学 |
 | [01-stm32](../01-stm32/README.md) | 从零造系统：寄存器、链接脚本、调度器接缝 | 概念层在这里学透，ESP32 不重复 |
 | [02-freertos](../02-freertos/README.md) | 调度器机制：任务/队列/信号量/中断 | ESP-IDF 的 FreeRTOS 是它的定制 fork |
 | [03-zephyr](../03-zephyr/README.md) | 工程化 RTOS：devicetree/Kconfig/west | Zephyr 也支持 ESP32 与 BLE，是另一条路 |
-| **04-esp32**（本层） | 联网 SoC 生态：Wi-Fi/BLE/MQTT/ESP-IDF | 把前三站的概念拿来做项目 |
+| **04-esp32**（本层） | 联网 SoC 生态：Wi-Fi/BLE/MQTT/ESP-IDF | 把主线四站的概念拿来做项目 |
 
 ## 为什么单独占一层，而不是塞进 01-stm32
 

@@ -1,6 +1,7 @@
-# 00 · 数字逻辑与 CPU（Digital Logic / CPU）
+# 00.5 · 数字逻辑与 CPU（Digital Logic / CPU）
 
-> **freestanding 路径 · 硬件地基（前置）**：在写第一行裸机 C 之前，先钉住"位/门/触发器/
+> **freestanding 路径 · 硬件地基第二站**（承 [电路](../00-circuit-analysis/README.md)、
+> 启 [模电](../00.7-analog-electronics/README.md)）：在写第一行裸机 C 之前，先钉住"位/门/触发器/
 > 存储器/流水线"这套硬件词汇——它们解释了后面为什么寄存器是 32 位、为什么中断要同步、
 > 为什么 `volatile` 和内存屏障不是玄学。全路径主线见[仓库顶层 README](../README.md#这是一条-freestanding-学习路径)。
 > **来源**：2026-12 从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入（102 篇 md），
