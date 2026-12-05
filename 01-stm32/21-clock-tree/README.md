@@ -70,6 +70,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 - `rcc_clock_setup_pll(&rcc_hse_configs[RCC_CLOCK_HSE8_72MHZ])` 一行背后做了哪些事？
 - F407 和 F103 的上电默认时钟差多少？跑满 168 MHz 需要什么？
 - 接一块 SPI 屏幕时，`IOPAEN` 和 `SPI1EN` 为什么两个都得开？SPI1 和 SPI2 为什么要各开各的？
+- UART / I²C / SPI 三者谁同步谁异步？选设备分别靠什么？为什么三者都要开"GPIO 端口 + 外设"两个钟？
 
 ## 前置 / 后续
 
