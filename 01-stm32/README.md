@@ -111,7 +111,7 @@
 | ch20 | 从裸机到 FreeRTOS：任务/调度/队列/信号量的落点 | `02-freertos/labs/01-hello-task` | ✅ [目录](20-towards-freertos/README.md)（20.1–20.3，先行讲解篇，实验未做、实测待补） |
 | ch21 | 时钟树（RCC/PLL）：为什么 8MHz 晶振能跑 72MHz | —— | ✅ [目录](21-clock-tree/README.md)（21.1–21.2，先行讲解篇，实测待补） |
 | ch22 | I²C 总线协议：两根线、四信号、读写时序、上拉电阻、多设备 | 顶层实验 1（I2C 传感器采集，未做） | ✅ [目录](22-i2c-protocol/README.md)（22.1–22.5，先行讲解篇，时序按规范推演、无真机波形） |
-| ch23 | UART 板级定位 + SPI/I²C/UART 三协议对比：异步 vs 同步、寻址、点对点 vs 总线 | 顶层面试备战题①传感器 / 题② UART/RS485 帧处理 | ✅ [目录](23-uart-protocol-comparison/README.md)（23.1–23.2，先行讲解篇，无真机波形、速率仅量级） |
+| ch23 | UART 板级定位 + SPI/I²C/UART 三协议对比 + STM32 侧 USART：异步 vs 同步、寻址、点对点 vs 总线、协议/外设/引脚三层 | 顶层面试备战题①传感器 / 题② UART/RS485 帧处理 | ✅ [目录](23-uart-protocol-comparison/README.md)（23.1–23.3，先行讲解篇，无真机波形、速率仅量级；23.3 寄存器按 RM0008 未实跑） |
 
 ---
 
