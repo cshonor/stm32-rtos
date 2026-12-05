@@ -7,6 +7,9 @@
 > **来源**：2026-12 从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入（102 篇 md），
 > 跨仓引用已改写为 HFT GitHub 绝对链接，点击仍可回溯原笔记。
 > **结构：** 一章一个文件夹 · 一小节一个 md  
+> **公式记号（纯文本，无需 MathJax）**：`X'` = 逻辑非（X 上方加一横，如 `(A+B)'`）；
+> `Σm(...)` = 最小项之和（SOP），`ΠM(...)` = 最大项之积（POS）；`·` = 布尔与，`+` = 布尔或；
+> 下标写成 `V_DS`（下划线后即下标）。原书公式已全部转成这套写法。  
 > **联动（原 HFT 模块，链接指向原仓）**：[CSAPP Ch4](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture) · [07 ARM](https://github.com/cshonor/hft-embedded-linux-study/tree/main/07-arm-architecture) · [P5 实战](https://github.com/cshonor/hft-embedded-linux-study/tree/main/projects/P5-raspberry-pi-embedded)
 
 ## 文件夹地图
