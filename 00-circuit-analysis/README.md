@@ -1,6 +1,6 @@
 # 00.5 · 电路分析（Circuit Analysis）—— 大学《电路》课
 
-> **freestanding 路径 · 硬件地基（前置）**：数电（`00-digital-logic`）讲的是"0/1 怎么算"，
+> **freestanding 路径 · 硬件地基（前置）**：数电（`00.5-digital-logic`）讲的是"0/1 怎么算"，
 > 电路分析讲的是"0/1 之前的电压、电流、电阻、电容、电感怎么来的"——
 > 为什么 GPIO 要限流、为什么上拉电阻是这个值、为什么退耦电容不能省、为什么 I2C 上升沿慢。
 > 这是 freestanding 真正落地的物理层，不懂它，寄存器写得再熟也调不动一块板。
@@ -47,7 +47,7 @@
 ## 每章目录体例（沿用 `01-stm32` 规范）
 
 ```
-00.5-circuit-analysis/
+00-circuit-analysis/
 ├── README.md              ← 本文件：全书索引
 ├── 00-mental-model/       ← 地基篇（书里没有，自己补）
 │   └── 00.1-为什么要学电路.md
@@ -60,7 +60,7 @@
 
 ## 衔接
 
-- **上游**：`00-digital-logic` 的 [1.7 CMOS / PN 结](../00-digital-logic/ch01_binary/1.7_CMOS晶体管.md) ——
+- **上游**：`00.5-digital-logic` 的 [1.7 CMOS / PN 结](../00.5-digital-logic/ch01_binary/1.7_CMOS晶体管.md) ——
   从半导体开关过渡到实际电路；
 - **下游**：`01-stm32` 的 GPIO 点灯 / 上拉输入 / UART 电平 ——
   从"算得出电阻值"到"写得出寄存器"；模电 `00.7` 接信号调理。
