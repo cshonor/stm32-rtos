@@ -52,6 +52,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 3. 72 MHz 下漏配 Flash 等待周期：CPU 取指比 Flash 快，程序以千奇百怪的方式跑飞（21.2）。
 4. APB1 上定时器时钟是 PCLK1 × 2 = 72 MHz，按 36 MHz 配 PSC/ARR 频率全翻倍（21.1，RM0008）。
 5. F407 与 F103 数字全不同（HSI 16M vs 8M、168M vs 72M）：机制可抄，参数必须重查（21.1、21.2）。
+6. 引脚复用成 SPI 后只开 `SPI1EN` 忘了 `IOPAEN`：SPI 硬件动了但引脚没钟，照样无输出（21.2）。
 
 ## 小节清单
 
@@ -68,6 +69,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 - "外设时钟要先开"省的是什么？不开的三个后果（3.3 实测过）是什么？
 - `rcc_clock_setup_pll(&rcc_hse_configs[RCC_CLOCK_HSE8_72MHZ])` 一行背后做了哪些事？
 - F407 和 F103 的上电默认时钟差多少？跑满 168 MHz 需要什么？
+- 接一块 SPI 屏幕时，`IOPAEN` 和 `SPI1EN` 为什么两个都得开？SPI1 和 SPI2 为什么要各开各的？
 
 ## 前置 / 后续
 
