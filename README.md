@@ -87,7 +87,7 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
   labs/        FreeRTOS 移植与任务实验 01–04（等裸机三件套通了再进）
 03-zephyr/       《Zephyr RTOS Embedded C Programming》(Eliasz) 笔记：章节平铺（01–12，✅ 已写满 43 篇）
   labs/        Zephyr 实验 01–04（第二遍的工程化路线，最后走）
-04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/BLE/ESP-IDF），🚧 起步中（概念篇 1 篇，未上板）
+04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/BLE/ESP-IDF），🚧 起步中（概念地图 73 篇，BLE 基础见 7.2，未上板）
                  定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）

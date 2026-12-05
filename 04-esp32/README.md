@@ -54,7 +54,7 @@
 
 | 章 | 导航 | 节数 | 一句话 |
 |---|---|---|---|
-| ch07 | [07-wifi-connection/](07-wifi-connection/README.md) | 6 | Wi-Fi/蓝牙基础、配网、esp_wifi 编程 |
+| ch07 | [07-wifi-connection/](07-wifi-connection/README.md) | 6 | Wi-Fi 基础、BLE 基础（7.2 已写实：GAP/GATT/从机流程/nRF Connect）、配网、esp_wifi 编程 |
 | ch08 | [08-local-control/](08-local-control/README.md) | 6 | 本地发现与 TCP/HTTP/UDP/CoAP 协议 |
 | ch09 | [09-cloud-control/](09-cloud-control/README.md) | 5 | MQTT 协议与安全、RainMaker 远程控制 |
 | ch10 | [10-app-development/](10-app-development/README.md) | 8 | Android/iOS 工程与 RainMaker SDK 接入 |
@@ -88,6 +88,7 @@
 ## 待补（上板后回填）
 
 - ⬜ 把「未在真机运行」的标注替换为实测数据：Wi-Fi 连接日志、MQTT 上云耗时、OTA 升级实拍
+- ⬜ BLE 实测（7.2）：ESP32-C3 烧 `ble_server` → nRF Connect 扫/连/读写特征值抓一次日志；核对 ESP-IDF 版本的例程路径与 API
 - ⬜ README 实验 2：F103 采集 → UART 帧 → ESP32 MQTT 上云，串成完整项目故事
 - ⬜ 逐篇核对 ESP-IDF 版本差异（书基于 2022 年版本，当前版本 API 可能有变）
 
