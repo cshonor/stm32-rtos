@@ -78,6 +78,7 @@ boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换
 hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需买清单（说明见 hardware/README.md）
 01-stm32/        《裸机C编程》笔记：章节平铺（00-mental-model → 21-clock-tree + 附录，
                  篇号 = 书章号；00-mental-model 是读书前的三篇前提笔记）
+                 补充篇 ch19–ch22：SysTick / FreeRTOS 落点 / 时钟树 / I²C 协议（书里没有）
   labs/        实验线：00-toolchain-clang（clang 工具链）→ 01-bare-metal（裸机C，主线）→
                  02-libopencm3（库）→ 03-gpio-blink / 03-hal → 04-uart-printf → 05-exti-button → 06-timer
                  → 07-hello（工具台参考实验：Makefile 只有 4 行的最小可跑工程）
@@ -151,7 +152,7 @@ west 与 Linux 机制同源，实验与 02-freertos/ 一一对照，规划见 `0
 
 | 面试题 | 读什么 | 补什么 |
 |---|---|---|
-| ① I2C/SPI 怎么驱动传感器 | [03 章寄存器读写](01-stm32/03-embedded-system-programming/README.md) + [06 章指针数组](01-stm32/06-arrays-pointers-strings/README.md) + [04 章位操作](01-stm32/04-numbers-and-bitops/README.md) | I2C 时序图另找一篇看熟（能徒手画一次完整读操作） |
+| ① I2C/SPI 怎么驱动传感器 | [补充 ch22 I²C 协议](01-stm32/22-i2c-protocol/README.md)（四信号/读写时序/上拉/仲裁，能徒手画一次完整读操作）+ [03 章寄存器读写](01-stm32/03-embedded-system-programming/README.md) + [06 章指针数组](01-stm32/06-arrays-pointers-strings/README.md) + [04 章位操作](01-stm32/04-numbers-and-bitops/README.md) | SPI 时序另找一篇看熟；I²C 真机波形待实验 1 补（ch22 现为规范推演） |
 | ② UART/RS485 帧处理、粘包、校验 | [09 章串口](01-stm32/09-uart-serial/README.md) + [10 章中断](01-stm32/10-interrupts/README.md) + [freertos 04 队列](02-freertos/04-queue-management/README.md)（ISR 收字节→队列→任务解包 = 标准答案） | RS485 话术骨架：**UART + DE/RE 方向切换 + 差分总线 + Modbus 帧（地址/功能码/数据/CRC16）**；粘包答「超时断帧或帧头+长度」 |
 | ③ 看原理图、万用表排错 | 笔记帮不了，动手活 | 实验 0 攒真实排错故事 |
 | ④ OTA 升级、断电保护 | [11 章链接器](01-stm32/11-linker/README.md)（双分区跳转全靠链接脚本）+ [zephyr 06 文件系统](03-zephyr/06-filesystems/README.md)（掉电安全/磨损均衡） | 话术骨架：Bootloader + A/B 双分区 → 下载到备用区 → CRC 校验 → **标志位最后写**（任何时刻断电都回得去） |
