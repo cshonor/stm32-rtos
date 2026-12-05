@@ -11,9 +11,9 @@
 >
 > | 轨道 | 配套教材 | 笔记位置 |
 > |---|---|---|
-> | `00-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00-circuit-analysis/](00-circuit-analysis/README.md)（🚧 骨架 + 地基篇，其余待写） |
+> | `00-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00-circuit-analysis/](00-circuit-analysis/README.md)（✅ 已写满：18 章 65 篇，精读写全/浅读概览） |
 > | `00.5-digital-logic/`（硬件地基 · 数电） | **Harris 数字逻辑 / CSAPP Ch4**（从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入，102 篇 md；跨仓引用已改为 GitHub 绝对链接） | [00.5-digital-logic/](00.5-digital-logic/README.md)（✅ 已写完，迁入） |
-> | `00.7-analog-electronics/`（硬件地基 · 模电） | **童诗白、华成英《模拟电子技术基础》第五版**（高等教育出版社，10 章） | [00.7-analog-electronics/](00.7-analog-electronics/README.md)（🚧 骨架 + 地基篇，其余待写） |
+> | `00.7-analog-electronics/`（硬件地基 · 模电） | **童诗白、华成英《模拟电子技术基础》第五版**（高等教育出版社，10 章） | [00.7-analog-electronics/](00.7-analog-electronics/README.md)（✅ 已写满：10 章 48 篇，ch06 反馈为够用概览） |
 > | `01-stm32/`（裸机 → 库 → HAL） | **《裸机C编程：嵌入式系统C程序设计》**（[美] Stephen Oualline 著，黄俊彬 译，机械工业出版社 2025，ISBN 9787111792017；原书 *Bare Metal C*, No Starch 2022，全 18 章） | [01-stm32/](01-stm32/README.md)（✅ 已写完） |
 > | `02-freertos/`（RTOS 第一遍） | **《Mastering the FreeRTOS Real Time Kernel》**（Richard Barry，FreeRTOS 官方书，官网免费 PDF，有社区中译本；纸质备选：野火刘火良《FreeRTOS 内核实现与应用开发实战指南——基于STM32》） | [02-freertos/](02-freertos/README.md)（✅ 已写满：12 章 44 篇，先行讲解——实验未做、实测数据待补） |
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
@@ -65,10 +65,10 @@ hosted 那边看"OS 已经给你造好了、你只要按接口用"。详见文�
 ## 目录结构
 
 ```
-00-circuit-analysis/    硬件地基·电路：邱关源《电路》18 章，🚧 骨架 + 00.1 地基篇，其余待写
+00-circuit-analysis/    硬件地基·电路：邱关源《电路》18 章，✅ 已写满 65 篇（精读 ch01-07/11/17，浅读概览 08-10/12-16/18）
 00.5-digital-logic/     硬件地基·数电：从 HFT 仓迁入的 102 篇（CMOS→门→触发器→CPU→Cache），
                       ch01–ch09 + cross_ref/lab_logisim；跨仓链接已改 GitHub 绝对链接
-00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，🚧 骨架 + 00.1 地基篇，其余待写
+00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，✅ 已写满 48 篇（ch06 反馈为够用概览）
 tools/        工具台：环境自检 / 烧录 / 调试 / 生成新实验（说明见 tools/README.md）
 mk/           构建层：一份共享的 CFLAGS/LDFLAGS/规则，各 lab 的 Makefile 缩到 4 行
 boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换板子只动这里
