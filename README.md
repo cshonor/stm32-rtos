@@ -11,6 +11,9 @@
 >
 > | 轨道 | 配套教材 | 笔记位置 |
 > |---|---|---|
+> | `00-digital-logic/`（硬件地基 · 数电） | **Harris 数字逻辑 / CSAPP Ch4**（从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入，102 篇 md；跨仓引用已改为 GitHub 绝对链接） | [00-digital-logic/](00-digital-logic/README.md)（✅ 已写完，迁入） |
+> | `00.5-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00.5-circuit-analysis/](00.5-circuit-analysis/README.md)（🚧 骨架 + 地基篇，其余待写） |
+> | `00.7-analog-electronics/`（硬件地基 · 模电） | **童诗白、华成英《模拟电子技术基础》第五版**（高等教育出版社，10 章） | [00.7-analog-electronics/](00.7-analog-electronics/README.md)（🚧 骨架 + 地基篇，其余待写） |
 > | `01-stm32/`（裸机 → 库 → HAL） | **《裸机C编程：嵌入式系统C程序设计》**（[美] Stephen Oualline 著，黄俊彬 译，机械工业出版社 2025，ISBN 9787111792017；原书 *Bare Metal C*, No Starch 2022，全 18 章） | [01-stm32/](01-stm32/README.md)（✅ 已写完） |
 > | `02-freertos/`（RTOS 第一遍） | **《Mastering the FreeRTOS Real Time Kernel》**（Richard Barry，FreeRTOS 官方书，官网免费 PDF，有社区中译本；纸质备选：野火刘火良《FreeRTOS 内核实现与应用开发实战指南——基于STM32》） | [02-freertos/](02-freertos/README.md)（✅ 已写满：12 章 44 篇，先行讲解——实验未做、实测数据待补） |
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
@@ -32,6 +35,9 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 
 | 站 | 目录 | 在 freestanding 之上多了什么 | 入口/启动谁负责 | 学完能回答 |
 |---|---|---|---|---|
+| 硬件地基 | `00-digital-logic/` | 位/门/触发器/存储器/流水线——0/1 怎么算、怎么存 | —（还没有代码） | 寄存器为什么是 32 位、中断为什么要同步 |
+| 硬件地基 | `00.5-circuit-analysis/` | 电压/电流/R/L/C——0/1 之前的物理层 | — | 限流电阻/上拉/退耦电容怎么定、为什么必须共地 |
+| 硬件地基 | `00.7-analog-electronics/` | 二极管/三极管/运放——连续信号怎么进 ADC、电源怎么稳 | — | 传感器信号怎么调理、LDO 为什么能稳压 |
 | 前提 | `01-stm32/00-mental-model` | 还没有代码——先钉住"freestanding 是什么、C 怎么碰硬件" | — | 没 OS 的 C 凭什么能操作寄存器 |
 | 第 1 站 | `01-stm32/`（裸机 C，ch01–ch18） | 从零起步：`-nostdlib`、自己写 `Reset_Handler`/向量表/链接脚本，printf 自己 retarget 到 UART | **你自己**（crt0 + 链接脚本） | 上电到 main 之间发生了什么 |
 | 第 2 站 | `01-stm32/labs/02-libopencm3`、`03-hal` | 仍是 freestanding，只是寄存器操作交给库；换板子不改业务逻辑 | 还是你（库不改启动） | 裸机寄存器 vs 库 vs HAL 差在哪 |
@@ -59,6 +65,10 @@ hosted 那边看"OS 已经给你造好了、你只要按接口用"。详见文�
 ## 目录结构
 
 ```
+00-digital-logic/     硬件地基·数电：从 HFT 仓迁入的 102 篇（CMOS→门→触发器→CPU→Cache），
+                      ch01–ch09 + cross_ref/lab_logisim；跨仓链接已改 GitHub 绝对链接
+00.5-circuit-analysis/ 硬件地基·电路：邱关源《电路》18 章，🚧 骨架 + 00.1 地基篇，其余待写
+00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，🚧 骨架 + 00.1 地基篇，其余待写
 tools/        工具台：环境自检 / 烧录 / 调试 / 生成新实验（说明见 tools/README.md）
 mk/           构建层：一份共享的 CFLAGS/LDFLAGS/规则，各 lab 的 Makefile 缩到 4 行
 boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换板子只动这里
