@@ -81,8 +81,8 @@ boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换
 hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需买清单（说明见 hardware/README.md）
 01-stm32/        《裸机C编程》笔记：章节平铺（00-mental-model → 21-clock-tree + 附录，
                  篇号 = 书章号；00-mental-model 是读书前的三篇前提笔记）
-                 补充篇 ch19–ch23：SysTick / FreeRTOS 落点 / 时钟树 / I²C 协议 /
-                 UART 板级定位与三协议对比（书里没有）
+                 补充篇 ch19–ch24：SysTick / FreeRTOS 落点 / 时钟树 / I²C 协议 /
+                 UART 板级定位与三协议对比 / CAN 总线与四协议收口（书里没有）
   labs/        实验线：00-toolchain-clang（clang 工具链）→ 01-bare-metal（裸机C，主线）→
                  02-libopencm3（库）→ 03-gpio-blink / 03-hal → 04-uart-printf → 05-exti-button → 06-timer
                  → 07-hello（工具台参考实验：Makefile 只有 4 行的最小可跑工程）
@@ -153,8 +153,9 @@ west 与 Linux 机制同源，实验与 02-freertos/ 一一对照，规划见 `0
 
 > 目标岗位画像：小团队机器人/IoT 公司，MCU 固件岗（C + STM32 + UART/RS485/CAN/I2C/SPI +
 > MQTT + OTA + 看原理图）。
-> 诊断结论：**本仓库笔记能撑「技术深挖」，撑不起「项目故事」**——I2C/SPI/RS485/MQTT/OTA
-> 在笔记里只有提及、没有作品。以下按面试必考 5 题补：读什么、买什么、做什么。
+> 诊断结论：**本仓库笔记能撑「技术深挖」，撑不起「项目故事」**——I2C/SPI/RS485/CAN/MQTT/OTA
+> 在笔记里只有提及、没有作品（CAN 的机制笔记见 [ch24](01-stm32/24-can-bus/README.md)，但未上板）。
+> 以下按面试必考 5 题补：读什么、买什么、做什么。
 
 ### 要读的笔记（按面试题组织）
 
@@ -166,6 +167,7 @@ west 与 Linux 机制同源，实验与 02-freertos/ 一一对照，规划见 `0
 | ④ OTA 升级、断电保护 | [11 章链接器](01-stm32/11-linker/README.md)（双分区跳转全靠链接脚本）+ [zephyr 06 文件系统](03-zephyr/06-filesystems/README.md)（掉电安全/磨损均衡） | 话术骨架：Bootloader + A/B 双分区 → 下载到备用区 → CRC 校验 → **标志位最后写**（任何时刻断电都回得去） |
 | ⑤ MQTT 上云、断线重连 | [zephyr 08 网络](03-zephyr/08-networking/README.md) + [12 WiFi](03-zephyr/12-wifi/README.md) + [freertos 09 通知](02-freertos/09-task-notifications/README.md) | 背五个词：Broker/Pub/Sub/QoS/KeepAlive；重连答「KeepAlive 超时 + 指数退避 + 重订阅 + QoS1 补发」 |
 | 通用打底 | [19 章 SysTick/定时器](01-stm32/19-systick-and-timer/README.md)（PWM = 电机控制入场券）+ [freertos 03 任务调度](02-freertos/03-task-management/README.md) + [21 章时钟树](01-stm32/21-clock-tree/README.md) | — |
+| CAN（岗画像专列） | [补充 ch24 CAN 总线](01-stm32/24-can-bus/README.md)（差分/终端电阻/报文 ID 仲裁/CRC/错误帧/Bus Off）+ [24.4 四协议对比表](01-stm32/24-can-bus/24.4-四协议对比表.md) | 话术骨架：**多主机 + 报文 ID 仲裁（ID 小优先、非破坏性）+ 差分抗共模 + 五重检错/自动重传/Bus Off**；ID 不是设备地址；F407 板载 TJA1050 可做双节点，**未实测** |
 
 ### 要买什么（已按 [hardware/README.md](hardware/README.md) 修正）
 
@@ -211,6 +213,7 @@ ESP32 MQTT 上云（I2C/UART/中断/FreeRTOS）」。
   - 是 `01-stm32/labs/02-libopencm3` 的默认配置（`DEVICE=stm32f103rb`，无需覆盖）
 - 板 2（正点原子 **F407 探索者**，STM32F407ZGT6）
   - 168MHz / Cortex-M4F（带 FPU）/ 1MB Flash / 192KB RAM；LED0 = **PF9**、LED1 = PF10（低电平点亮）
+  - 板载 **TJA1050 CAN 收发器**——[补充 ch24 CAN](01-stm32/24-can-bus/README.md) 的真机落点（需双节点 + 两端各 120 Ω，未做）
   - 接入步骤：① 库要重编家族 `make -C third_party/libopencm3 TARGETS=stm32/f4`；
     ② 工程 `make DEVICE=stm32f407zg`（genlink 生成对应 ld，ROM 1M / RAM 128K+64K CCM）；
     ③ main.c 的 LED 从 PA5 改成 PF9；④ F407 上电默认 HSI 16MHz，点灯够用，
