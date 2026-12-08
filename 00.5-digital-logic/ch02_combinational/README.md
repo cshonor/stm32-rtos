@@ -16,4 +16,4 @@
 | **2.9 时序** | **精读** | [2.9_时序.md](./2.9_时序.md) |
 | 2.10 总结 | 浅读 | [2.10_总结.md](./2.10_总结.md) |
 
-← [书仓总 README](../README.md) · 上章 [ch01](../ch01_binary/README.md) · 下章 [ch03](../ch03_sequential/README.md) · CSAPP [§4.2](https://github.com/cshonor/hft-embedded-linux-study/blob/main/../../02-computer-systems/chapter-04-processor-architecture/notes/section-4.2-HCL逻辑与组合电路.md)
+← [书仓总 README](../README.md) · 上章 [ch01](../ch01_binary/README.md) · 下章 [ch03](../ch03_sequential/README.md) · CSAPP [§4.2](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture/notes/section-4.2-HCL逻辑与组合电路.md)

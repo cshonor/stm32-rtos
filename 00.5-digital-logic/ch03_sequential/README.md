@@ -25,4 +25,4 @@
 
 **建议顺序（本路线）：** **3.5 → 3.4（思想）→ 5.4 积木角色**；3.2 仅当「边沿采样」一句不够时回查。
 
-← [书仓总 README](../README.md) · 上章 [ch02](../ch02_combinational/README.md) · 下章 [ch04 HDL 跳过](../ch04_hdl/README.md) · CSAPP [§4.2](https://github.com/cshonor/hft-embedded-linux-study/blob/main/../../02-computer-systems/chapter-04-processor-architecture/notes/section-4.2-HCL逻辑与组合电路.md) · [§4.4 流水线寄存器](https://github.com/cshonor/hft-embedded-linux-study/blob/main/../../02-computer-systems/chapter-04-processor-architecture/notes/section-4.4-流水线原理与局限.md)
+← [书仓总 README](../README.md) · 上章 [ch02](../ch02_combinational/README.md) · 下章 [ch04 HDL 跳过](../ch04_hdl/README.md) · CSAPP [§4.2](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture/notes/section-4.2-HCL逻辑与组合电路.md) · [§4.4 流水线寄存器](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture/notes/section-4.4-流水线原理与局限.md)

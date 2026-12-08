@@ -1,22 +1,35 @@
-# Cross-ref · Timing / pipeline ↔ HFT x86
+# Cross-ref · 时序 / 流水线 ↔ HFT x86
 
-> **Core Concept:** Propagation delay, hazards, cache → software latency on the trade path
-> **Link Target:** CSAPP §4.5 · `-O3` ceiling · branchless / inline / dependency chains
+> **Core Concept:** 组合延迟、流水线冒险、Cache 和缺页最终都会表现为软件延迟。
+> **Link Target:** [7.2 性能分析](../ch07_microarchitecture/7.2_性能分析.md) · [8.2 AMAT](../ch08_memory/8.2_存储器系统性能分析.md)
 
-| Hardware fact | Software response |
-|---------------|-------------------|
-| Long combo path | Keep hot work short / predictable |
-| Data hazard / load-use | Break dependent chains; avoid load-then-use |
-| Control hazard / mispredict | Branchless, tables, `cmov`; `inline` cuts `call`/`ret` |
-| Structural / memory port | Locality, cache-line-aware layout |
-| Cache miss ≫ gate delay | Data layout > micro-mux tweaks · 见 [8.3](../ch08_memory/8.3_高速缓存.md) |
-| TLB / page fault | Huge pages、锁页；见 [8.4](../ch08_memory/8.4_虚拟存储器.md) |
-| AMAT 被 MissPenalty 主导 | 热路径避冷 miss；量化用 Hit+MR×Penalty |
+| 硬件事实 | 软件后果 | 常见手段 |
+|---|---|---|
+| 长组合路径 | 频率受限 | 缩短关键路径、流水线 |
+| 数据冒险 | load-use 停顿 | 减少依赖链、预取 |
+| 控制冒险 | 分支误预测冲刷 | 可预测分支、减少条件跳转、布局 |
+| 内存端口竞争 | 并行访存受限 | 数据布局、减少重复加载 |
+| Cache miss | 延迟远高于 ALU | 局部性、预取、缓存友好结构 |
+| TLB miss / 缺页 | 极高尾延迟 | 大页、锁页、避免异常路径缺页 |
 
-## Why this book helps HFT
+## 为什么这本书对 HFT 有用
 
-书里的 **通路延迟、流水线冒险、存储层级** = 交易链路里「多出来的纳秒」的硬件来源之一。目标不是在 ARM 上跑撮合，而是：**会从底层解释延迟**，再在 x86 热路径上用软件手段少 stall / 少 miss / 少冲刷。
+不是为了在 ARM 上跑撮合，而是为了能解释交易链路里“多出来的纳秒”：
+
+- 分支为什么让循环忽快忽慢；
+- 为什么两个数学等价的函数性能不同；
+- 为什么数据对齐和跨 cache line 会影响热路径；
+- 为什么平均延迟很低但 p99/p999 很高。
+
+## 测量顺序
+
+1. 先记录 CPU 频率、Turbo、亲和性和系统负载；
+2. 看 IPC、分支误预测、cache-misses、dTLB-load-misses；
+3. 再结合 perf 火焰图和二进制反汇编；
+4. 最后做 A/B 基准，确认改动确实降低目标指标。
+
+不要把“主频高”“代码短”直接当成性能结论。
 
 ## Notes
 
-Ch7/Ch8 口述已落笔记；对接 `perf`：`cache-misses` / `dTLB-load-misses` / branch-misses / IPC。
+硬件公式只是模型，真实系统必须用计数器、基准和分布数据验证。尤其要关注尾延迟，而不是只看平均值。

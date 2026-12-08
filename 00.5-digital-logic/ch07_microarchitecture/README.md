@@ -1,7 +1,7 @@
 # 第7章 微结构
 
 > **定位：** 全书核心桥 —— 用 Ch2/3/5 的门、寄存器、ALU、存储器 + Ch3 FSM，**实现 Ch6 的 ARM ISA**。  
-> **对照：** ↔ [CSAPP Ch4](https://github.com/cshonor/hft-embedded-linux-study/blob/main/../../02-computer-systems/chapter-04-processor-architecture/README.md)（Y86 SEQ/PIPE；概念同构，ISA 不同）。
+> **对照：** ↔ [CSAPP Ch4](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture/README.md)（Y86 SEQ/PIPE；概念同构，ISA 不同）。
 
 **三种方案折中：**
 

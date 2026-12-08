@@ -1,20 +1,55 @@
-# Cross-ref · Digital logic ↔ STM32 / embedded Linux
+# Cross-ref · 数字逻辑 ↔ STM32 / 嵌入式 Linux
 
-> **Core Concept:** Same digital + ARM story explains why kernel/drivers look the way they do
-> **Link Target:** STM32 GPIO / timer / interrupt · Linux MMIO / IRQ · Harris Ch6/Ch7/Ch9
+> **Core Concept:** 同一个数字硬件事实，在裸机 C 中表现为寄存器操作，在 Linux 中表现为驱动模型。
+> **Link Target:** [STM32 3.1](../../01-stm32/03-embedded-system-programming/3.1-使用NUCLEO-F030R8开发板.md) · [I/O 系统](../ch09_io_online/9.0_I-O系统与RPi实践.md)
 
-| Digital / ARM block | Embedded taste |
-|---------------------|----------------|
-| GPIO pin high/low | Combinational drive + register sample |
-| Timer / counter | Sequential + clock enable |
-| EXTI / NVIC / GIC | Async event → sync FF → ISR（控制流上像「打断再回来」） |
-| Flash / SRAM / cache | Memory arrays + Ch8 hierarchy |
-| MMIO + RPi labs | 外设 = 地址空间里的寄存器；驱动在写「硬件契约」 |
+| 数字/ARM 模块 | 硬件事实 | STM32 / Linux 落点 |
+|---|---|---|
+| GPIO | 组合输出 + 输入采样 | `ODR/BSRR/IDR`；Linux GPIO 子系统 |
+| 定时器 | 计数器 + 比较器 + 时钟 | 输入捕获、PWM、周期中断 |
+| EXTI / NVIC / GIC | 事件同步 + 优先级仲裁 | 中断向量、共享中断、上下半部 |
+| Flash / SRAM | 存储器阵列 | `.text/.data/.bss`、DMA 缓冲区 |
+| MMIO | 外设寄存器位于地址空间 | `volatile` 指针；Linux `ioremap/readl/writel` |
+| Cache | 存储层次 | DMA 一致性、缓存维护、性能 |
 
-## Why this book helps embedded Linux
+## 三条最直接的对应
 
-不只背手册位域：先懂 **组合/时序/总线/中断/内存映射**，再看内核 driver 框架，才能理解 **为什么** 要 ioremap、为什么要屏障、为什么中断下半部这么切。
+### 1. `volatile` 来自 MMIO 语义
+
+```c
+GPIOA->ODR |= (1u << 5);
+```
+
+这不是普通 RAM 变量：
+
+- 每次访问都可能触发总线事务；
+- 硬件可能异步改变其他位；
+- 编译器不能删除或合并访问。
+
+### 2. BSRR 来自“单 bit 原子更新”
+
+`ODR |= mask` 是读—改—写，可能被中断打断。
+BSRR 用一次写完成置位/复位，正好对应数字电路的“单 bit 控制”。
+
+### 3. 中断来自“异步事件进入同步系统”
+
+外部事件相对 CPU 时钟是异步的，触发器同步、边沿检测、优先级仲裁之后，才变成 CPU 能处理的异常。
+因此驱动里的中断处理不是“立即执行函数”这么简单，还涉及同步、屏蔽、共享和恢复。
+
+## 从裸机驱动到 Linux 驱动
+
+| 裸机 C | Linux 驱动 |
+|---|---|
+| 直接写寄存器地址 | `ioremap` + I/O 访问函数 |
+| 自己管理时钟和引脚 | 时钟框架、pinctrl、GPIO 子系统 |
+| 手动开关中断 | `request_irq`、中断处理函数 |
+| 轮询完成标志 | completion、IRQ、DMA completion |
+| 启动时初始化一次 | probe/remove、电源管理、设备树 |
 
 ## Notes
 
-（读 Ch3/Ch6/Ch9 时往这里填；不写完整驱动教程。）
+读第 3、6、9 章时，把每个数字模块都问三遍：
+
+1. 它有哪些寄存器，对应哪些状态和控制信号？
+2. 哪些操作必须保持原子或满足时序？
+3. 裸机与 Linux 分别由谁负责这些约束？
