@@ -18,7 +18,7 @@
 > | `02-freertos/`（RTOS 第一遍） | **《Mastering the FreeRTOS Real Time Kernel》**（Richard Barry，FreeRTOS 官方书，官网免费 PDF，有社区中译本；纸质备选：野火刘火良《FreeRTOS 内核实现与应用开发实战指南——基于STM32》） | [02-freertos/](02-freertos/README.md)（✅ 已写满：12 章 44 篇，先行讲解——实验未做、实测数据待补） |
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
-> | `04.5-ble-protocol/`（BLE 专书） | Espressif BLE API 文档 + 蓝牙 SIG 规范（分层/GAP/GATT/安全/MTU/完整 NimBLE 工程/排错） | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（✅ 12 篇正文 + 1 个完整实验，未实跑——从 ESP32 支线 7.2 独立成书） |
+> | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
 > `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇），
@@ -93,10 +93,10 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
 04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/MQTT/ESP-IDF），🚧 起步中（概念地图 73 篇，未上板）
                  定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
                  7.2 蓝牙基础为短存根 → 完整 BLE 内容在平级的 04.5/
-04.5-ble-protocol/ BLE 协议专书：12 篇正文平铺（范围分层 / GAP / GATT / 从机流程 /
-                 学习路线 / 资源 / 一周清单 / GATT 表与帧 / 安全 / MTU / 完整实现 / 排错）
-                 + labs/01-nimble-peripheral 完整 ESP-IDF 工程；✅ 已写、未实跑
-                 与 04-esp32 平级（独立成书），从原 7.2 的短存根扩展而来
+04.5-ble-protocol/ BLE 协议专书：按《低功耗蓝牙开发权威指南》ch01–ch15 重组
+                 ch01–ch03 逐节正文已写，ch04–ch15 已建章节骨架
+                 原 4.1–4.12 保留为 ESP32 工程补编，labs/01-nimble-peripheral 实验保留
+                 与 04-esp32 平级（独立成书），ESP32-C3 真机未跑
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
