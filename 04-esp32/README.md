@@ -88,7 +88,7 @@
 ## 待补（上板后回填）
 
 - ⬜ 把「未在真机运行」的标注替换为实测数据：Wi-Fi 连接日志、MQTT 上云耗时、OTA 升级实拍
-- ⬜ BLE 实测（[04.5 专书](../04.5-ble-protocol/README.md) 4.7 一周清单）：ESP32-C3 烧 `ble_server` → nRF Connect 扫/连/读写特征值抓一次日志；核对 ESP-IDF 版本的例程路径与 API
+- ⬜ BLE 实测（[04.5 专书](../04.5-ble-protocol/README.md) 4.7 一周清单）：ESP32-C3 烧本仓 `labs/01-nimble-peripheral` → nRF Connect 扫/连/读写/Notify；核对 ESP-IDF 版本、日志、MTU、配对与重连行为
 - ⬜ README 实验 2：F103 采集 → UART 帧 → ESP32 MQTT 上云，串成完整项目故事
 - ⬜ 逐篇核对 ESP-IDF 版本差异（书基于 2022 年版本，当前版本 API 可能有变）
 

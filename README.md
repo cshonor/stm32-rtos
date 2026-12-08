@@ -18,7 +18,7 @@
 > | `02-freertos/`（RTOS 第一遍） | **《Mastering the FreeRTOS Real Time Kernel》**（Richard Barry，FreeRTOS 官方书，官网免费 PDF，有社区中译本；纸质备选：野火刘火良《FreeRTOS 内核实现与应用开发实战指南——基于STM32》） | [02-freertos/](02-freertos/README.md)（✅ 已写满：12 章 44 篇，先行讲解——实验未做、实测数据待补） |
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
-> | `04.5-ble-protocol/`（BLE 专书） | Espressif BLE API 文档 + 蓝牙 SIG 规范（BLE 协议本身：分层/GAP/GATT/从机流程/工具） | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（✅ 7 篇正文，未实跑——从 ESP32 支线 7.2 独立成书） |
+> | `04.5-ble-protocol/`（BLE 专书） | Espressif BLE API 文档 + 蓝牙 SIG 规范（分层/GAP/GATT/安全/MTU/完整 NimBLE 工程/排错） | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（✅ 12 篇正文 + 1 个完整实验，未实跑——从 ESP32 支线 7.2 独立成书） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
 > `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇），
@@ -48,7 +48,7 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 | 第 3 站 | `02-freertos/` | 叠一个**抢占式调度器**：任务/队列/信号量/中断管理——但内核下面依旧没有 OS | 你的启动代码先跑，再把控制权交给调度器 | 没有 OS 怎么实现"同时"跑多件事 |
 | 第 4 站 | `03-zephyr/` | 工程化 RTOS：devicetree + Kconfig + west，把前几站的手工配置变成描述文件 | Zephyr 的启动链（仍是 freestanding） | 量产项目怎么组织一个 freestanding 工程 |
 | 硬件支线 | `04-esp32/` | 换一块联网 SoC：Wi-Fi/MQTT/ESP-IDF 生态。**不重学 RTOS**，只补前三站没有的联网层 | ESP-IDF（内置改过的 FreeRTOS） | 概念怎么迁移到另一种芯片，怎么拿来做联网项目 |
-| 支线协议 | `04.5-ble-protocol/` | BLE 协议单独成书：分层/GAP/GATT/从机状态机/抓包工具——04-esp32 的 7.2 装不下的纵深 | ESP-IDF 的 Bluetooth 栈（Bluedroid/NimBLE） | BLE 到底是一套什么协议、手机和板子之间怎么传数据 |
+| 支线协议 | `04.5-ble-protocol/` | BLE 协议单独成书：分层/GAP/GATT/安全/MTU/应用帧/完整 NimBLE 工程/排错——04-esp32 的 7.2 装不下的纵深 | ESP-IDF 的 Bluetooth 栈（Bluedroid/NimBLE） | BLE 怎么设计、实现、配对、传长数据并排错 |
 
 **为什么用 freestanding 统摄而不是"裸机→RTOS"**：后者只描述了技术栈的堆叠顺序，
 freestanding 描述的是**这条路的本质约束**——从第一站到最后一站，"没有宿主 OS 替你准备
@@ -93,9 +93,10 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
 04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/MQTT/ESP-IDF），🚧 起步中（概念地图 73 篇，未上板）
                  定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
                  7.2 蓝牙基础为短存根 → 完整 BLE 内容在平级的 04.5/
-04.5-ble-protocol/ BLE 协议专书：7 篇正文平铺（4.1 范围分层 / 4.2 GAP / 4.3 GATT /
-                 4.4 从机流程 / 4.5 学习路线 / 4.6 资源地图 / 4.7 一周清单），✅ 已写、未实跑
-                 与 04-esp32 平级（独立成书），从原 7.2 的 393 行拆分而来
+04.5-ble-protocol/ BLE 协议专书：12 篇正文平铺（范围分层 / GAP / GATT / 从机流程 /
+                 学习路线 / 资源 / 一周清单 / GATT 表与帧 / 安全 / MTU / 完整实现 / 排错）
+                 + labs/01-nimble-peripheral 完整 ESP-IDF 工程；✅ 已写、未实跑
+                 与 04-esp32 平级（独立成书），从原 7.2 的短存根扩展而来
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
