@@ -173,6 +173,27 @@
 
 ---
 
+## 五·补、C 语言索引：不想打开 `.c` 实验源码时看哪里
+
+这个仓库的实验源码在 `labs/`，但**核心 C 写法已经写进对应笔记**。
+下面这张表按“我看到了什么 C 符号”索引，点进去就是逐句拆解，不需要先打开 `main.c`。
+
+| 想弄清的 C 写法 | 直接看哪篇 | 笔记里已经写的内容 |
+|---|---|---|
+| `GPIOA` 是不是指针、`->`、`\|=`、`1u << 5`、BSRR | [3.1 使用 NUCLEO-F030R8 开发板](03-embedded-system-programming/3.1-使用NUCLEO-F030R8开发板.md) | §2.4⑤ 把 CMSIS 指针风格和本文宏风格对照，逐拆 `GPIOA->ODR \|= (1u << 5)` |
+| `#define`、强制类型转换、`volatile`、`&= ~mask`、`main(void)`、`for(;;)` | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.3-你的第一个嵌入式程序.md) | 「先读懂程序里的 C 语言」整节，按点灯源码逐句解释 |
+| 函数指针 `typedef void (*isr_t)(void)`、`extern`、指针自增 `*dst++ = *src++`、`static inline`、`uintptr_t` | [19.7 与 PC 和 LDD- 侧对照与最小可跑](19-systick-and-timer/19.7-与PC和LDD-侧对照与最小可跑.md) | §1.1 专门拆完整 freestanding 单文件程序里的 C 语法 |
+| 位运算、`1u << n`、`~mask`、`\|=`、`&=` 为什么能改寄存器 | [4.12 用位操作控制内存映射 IO 寄存器](04-numbers-and-bitops/4.12-用位操作控制内存映射IO寄存器.md) | 位掩码与 MMIO 寄存器的对应关系 |
+| 结构体、`typedef`、函数指针 | [8.13 typedef](08-complex-types/8.13-typedef.md)、[8.14 函数指针与 typedef](08-complex-types/8.14-函数指针与typedef.md)、[8.15 typedef 和 struct](08-complex-types/8.15-typedef和struct.md) | 复杂类型的 C 语言本体 |
+| 数组、指针、`&`、`*`、指针算术 | [6.1 数组](06-arrays-pointers-strings/6.1-数组.md)、[6.2 底层细节：指针](06-arrays-pointers-strings/6.2-底层细节：指针.md)、[6.3 数组和指针算术](06-arrays-pointers-strings/6.3-数组和指针算术.md) | C 指针与内存模型 |
+| 预处理宏、条件编译、`#include` | [12 预处理器](12-preprocessor/README.md) | 第 12 章 6 篇逐节讲 `#define` / `#if` / 头文件 |
+| `static`、作用域、函数参数、栈帧 | [7 局部变量和函数](07-stack-frame-functions/README.md) | 第 7 章逐节讲函数与局部变量 |
+
+> 规则：**凡是实验源码里出现的、容易误读的 C 语法，优先就地补进对应小节笔记**；
+> `labs/` 里的实测源码保持原样，不因为写讲解而改实验逻辑。
+
+---
+
 ## 六、进度
 
 | 批次 | 范围 | 篇数 | 状态 |

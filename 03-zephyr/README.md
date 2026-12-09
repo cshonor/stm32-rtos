@@ -37,6 +37,26 @@
 | ch11 | ZBus | [11-zbus](11-zbus/README.md) | ✅ **3 篇写满** | 后续追加 |
 | ch12 | Wi-Fi 专题 | [12-wifi](12-wifi/README.md) | ✅ **3 篇写满** | F103 无 Wi-Fi，选读 |
 
+## C 语言索引：不想打开 `.c` 实验源码时看哪里
+
+Zephyr 的难点不只在 API，更在**大量编译期生成的 C**：`CONFIG_*` 宏、devicetree 宏族、
+`K_*` 超时宏、静态注册宏展开出来的结构体初始化器。本批已把最容易误读的 C 语法补进对应小节——
+看笔记就能读懂，不必先打开 `src/main.c` 或 build 目录里自动生成的头文件。
+实验源码仍留在 `labs/`，一行未改。
+
+| 想弄清的 C 写法 | 直接看哪篇 | 笔记里已经写的内容 |
+|---|---|---|
+| `#include <...>`、`int main(void)` 里的 `(void)`、`printk`、`%d\n`、`CONFIG_*` 宏从 `prj.conf` → `autoconf.h` → C 宏、`return 0`、`prj.conf` 不是 C | [3.2 应用最小骨架](03-dev-environment-build/3.2-应用最小骨架.md) | 「这一篇的 C 语言逐段拆」；解释为什么 `CONFIG_MAIN_STACK_SIZE` 能直接当整数用 |
+| `K_THREAD_STACK_DEFINE`、`static struct k_thread`、`k_tid_t`、`&`、`函数名退化成函数地址`、`void *a,b,c` 三参数、`K_THREAD_STACK_SIZEOF`、`K_NO_WAIT` / `K_MSEC`、`K_THREAD_DEFINE` | [4.2 创建线程两法](04-multithreading/4.2-创建线程两法.md) | 「这一篇的 C 语言逐段拆」；解释 `k_thread_create(..., vLedEntry, ...)` 传的是函数地址，不是调用结果 |
+| `K_MSGQ_DEFINE`、`sizeof(uint32_t)`、`&sensor_q` 与 `&v` 的区别、`==` 与 `=`、Zephyr 的 `0` / 负 errno 返回值、`K_MSEC` 不是 int、`%u` | [5.1 k_msgq 与 FreeRTOS 队列对照](05-ipc-workqueues/5.1-k_msgq与FreeRTOS队列对照.md) | 「这一篇的 C 语言逐段拆」；解释 `k_msgq_put(&q, &v, ...)` 为什么必须取地址、写成 `v` 为什么错 |
+| `#define`、`DT_NODELABEL` / `DT_ALIAS` / `DT_PROP` / `DT_REG_ADDR` 宏族、`#if / #else / #endif` 条件编译、`static const struct ...` 指定初始化器、`&led`、`const struct device *`、`DEVICE_DT_GET`、`!device_is_ready` | [9.2 DT 宏族与设备模型](09-devicetree/9.2-DT宏族与设备模型.md) | 「这一篇的 C 语言逐段拆」；解释 devicetree 宏不是运行时函数，而是编译期展开成立即数或初始化器 |
+
+> 这些篇的 C 代码按 Zephyr API 语义编写、未在本仓库环境编译实跑（本机无 Zephyr SDK / west）；
+> C 语法解释是确定的，宏展开结果与 API 行为以 [Zephyr 官方文档](https://docs.zephyrproject.org)
+> 和构建生成的 `autoconf.h` / `devicetree_generated.h` 为准。
+> 想补 C 本体（指针、结构体、函数指针、位运算）回查 [01-stm32 的 C 语言索引](../01-stm32/README.md)，
+> 想对照 API 参数语义看 [02-freertos 的 C 语言索引](../02-freertos/README.md)。
+
 ## 与 freertos 轨的对照关系
 
 Zephyr 是**第二遍**：02-freertos/labs/01–04 的四个实验在 03-zephyr/labs/ 有一一对应的重做
