@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>STM32F103 四个时钟源与去向全景图</title>
+  <desc>HSI、HSE 属于高速域，可直接或经 PLL 倍频后由 SW 三选一成为 SYSCLK，供给 CPU 与 AHB/APB 总线；LSI、LSE 属于低速域，只供 RTC 与独立看门狗，永远不进 SYSCLK。</desc>
+
+  <!-- 自带白底：GitHub 深色主题下也能保证深色文字可读 -->
+  <rect x="0" y="0" width="900" height="580" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- 标题区 -->
+  <text x="26" y="34" font-size="21" font-weight="700" fill="#0f172a">STM32F103 四个时钟源全景图</text>
+  <text x="26" y="56" font-size="12" fill="#475569">H/L × I/E 两刀切开：高速两路喂 CPU，低速两路喂 RTC / 独立看门狗</text>
+  <rect x="700" y="20" width="174" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="787" y="39" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">补充篇 ch21 · 机制示意</text>
+
+  <!-- ============ ① 高速域 ============ -->
+  <rect x="20" y="74" width="860" height="248" rx="10" fill="#f6faff" stroke="#bfdbfe"/>
+  <text x="36" y="98" font-size="13" font-weight="700" fill="#1d4ed8">① 高速域 · MHz 级 —— 给 CPU / 总线</text>
+
+  <!-- 两个高速源 -->
+  <rect x="40" y="112" width="178" height="66" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="52" y="134" font-size="16" font-weight="700" fill="#1e3a8a">HSI</text>
+  <text x="52" y="152" font-size="11" fill="#475569">内部 RC · 8 MHz</text>
+  <text x="52" y="168" font-size="10.5" fill="#64748b">上电默认，自动开着</text>
+
+  <rect x="40" y="192" width="178" height="66" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="52" y="214" font-size="16" font-weight="700" fill="#1e3a8a">HSE</text>
+  <text x="52" y="232" font-size="11" fill="#475569">外部 8 MHz（MCO 送入）</text>
+  <text x="52" y="248" font-size="10.5" fill="#64748b">精准，要起振 / HSEBYP 旁路</text>
+
+  <!-- PLL -->
+  <rect x="262" y="140" width="156" height="90" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="276" y="164" font-size="15" font-weight="700" fill="#5b21b6">PLL 倍频</text>
+  <text x="276" y="184" font-size="11" fill="#6d28d9">×2 … ×16</text>
+  <text x="276" y="202" font-size="10.5" fill="#7c3aed">输入：HSI÷2 / HSE</text>
+  <text x="276" y="220" font-size="10.5" fill="#7c3aed">不是源，是加工机</text>
+
+  <!-- SW 三选一 -->
+  <rect x="462" y="140" width="150" height="90" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="476" y="162" font-size="14" font-weight="700" fill="#92400e">SW 三选一</text>
+  <text x="476" y="182" font-size="10.5" fill="#b45309">0 HSI · 1 HSE · 2 PLL</text>
+  <text x="476" y="200" font-size="10.5" fill="#b45309">HSI/HSE 可不经 PLL</text>
+  <text x="476" y="218" font-size="10" fill="#a16207">写 SW 想切，读 SWS 确认</text>
+
+  <!-- SYSCLK -->
+  <rect x="656" y="126" width="204" height="118" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="672" y="150" font-size="17" font-weight="700" fill="#ffffff">SYSCLK</text>
+  <text x="672" y="170" font-size="11" fill="#cbd5e1">系统主时钟</text>
+  <text x="672" y="188" font-size="11" fill="#cbd5e1">→ AHB / APB1 / APB2</text>
+  <text x="672" y="206" font-size="11" fill="#cbd5e1">→ CPU、GPIO、USART…</text>
+  <text x="672" y="230" font-size="10.5" fill="#94a3b8">APB1 上限 36 MHz，须 ÷2</text>
+
+  <!-- 箭头：两个源 → PLL -->
+  <polyline points="218,145 240,145 240,168 256,168" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="256,164 264,168 256,172" fill="#64748b"/>
+  <polyline points="218,225 240,225 240,204 256,204" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="256,200 264,204 256,208" fill="#64748b"/>
+  <!-- 箭头：PLL → SW → SYSCLK -->
+  <line x1="418" y1="185" x2="454" y2="185" stroke="#64748b" stroke-width="1.8"/>
+  <polygon points="454,181 462,185 454,189" fill="#64748b"/>
+  <line x1="612" y1="185" x2="648" y2="185" stroke="#64748b" stroke-width="1.8"/>
+  <polygon points="648,181 656,185 648,189" fill="#64748b"/>
+
+  <text x="36" y="298" font-size="11" fill="#64748b">PLL 只把 HSI÷2 或 HSE 倍频；SW 三选一决定 SYSCLK；四个源一律「置 ON → 等 RDY → 才能用」。</text>
+
+  <!-- ============ ② 低速域 ============ -->
+  <rect x="20" y="334" width="860" height="180" rx="10" fill="#fffcf3" stroke="#fde68a"/>
+  <text x="36" y="358" font-size="13" font-weight="700" fill="#b45309">② 低速域 · kHz 级 —— 给 RTC / IWDG（主时钟全关时仍在走）</text>
+
+  <rect x="40" y="372" width="176" height="60" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="52" y="394" font-size="15" font-weight="700" fill="#92400e">LSI</text>
+  <text x="52" y="412" font-size="11" fill="#a16207">内部 RC ≈ 40 kHz</text>
+  <text x="52" y="428" font-size="10.5" fill="#a16207">最不准，只求「有」</text>
+
+  <rect x="40" y="442" width="176" height="60" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="52" y="464" font-size="15" font-weight="700" fill="#92400e">LSE</text>
+  <text x="52" y="482" font-size="11" fill="#a16207">外部 32.768 kHz</text>
+  <text x="52" y="498" font-size="10.5" fill="#a16207">手表晶振，计时准</text>
+
+  <line x1="216" y1="402" x2="292" y2="402" stroke="#a8a29e" stroke-width="1.8"/>
+  <polygon points="292,398 300,402 292,406" fill="#a8a29e"/>
+  <line x1="216" y1="472" x2="292" y2="472" stroke="#a8a29e" stroke-width="1.8"/>
+  <polygon points="292,468 300,472 292,476" fill="#a8a29e"/>
+
+  <!-- RTC / IWDG -->
+  <rect x="300" y="372" width="170" height="130" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+  <line x1="300" y1="437" x2="470" y2="437" stroke="#e7e5e4" stroke-width="1"/>
+  <text x="314" y="396" font-size="13" font-weight="700" fill="#44403c">RTC 实时时钟</text>
+  <text x="314" y="414" font-size="11" fill="#78716c">首选 LSE（准）</text>
+  <text x="314" y="430" font-size="10.5" fill="#78716c">备选 LSI</text>
+  <text x="314" y="458" font-size="13" font-weight="700" fill="#44403c">IWDG 独立看门狗</text>
+  <text x="314" y="476" font-size="11" fill="#78716c">只能用 LSI</text>
+  <text x="314" y="492" font-size="10" fill="#a8a29e">无外部晶振也能活</text>
+
+  <!-- 醒目的「不进 SYSCLK」 -->
+  <rect x="500" y="380" width="360" height="116" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="516" y="406" font-size="15" font-weight="700" fill="#b91c1c">⚠ LSI / LSE 永远不进 SYSCLK</text>
+  <text x="516" y="428" font-size="11.5" fill="#991b1b">CPU 与总线根本没接这两根线</text>
+  <text x="516" y="447" font-size="11.5" fill="#991b1b">「低速」≠「给 CPU 降频省电」</text>
+  <text x="516" y="466" font-size="10.5" fill="#b91c1c">开关在 RCC_CSR / RCC_BDCR，不在 RCC_CR</text>
+  <text x="516" y="485" font-size="10.5" fill="#b91c1c">MCO 是时钟出入线，也不是第五个源</text>
+
+  <!-- 结论条 -->
+  <rect x="20" y="524" width="860" height="46" rx="8" fill="#0f172a"/>
+  <text x="36" y="552" font-size="12.5" font-weight="600" fill="#ffffff">四个源 = 原料 · PLL = 加工机 · SW 三选一 = 选谁上桌 ｜ LSI / LSE 永不进 SYSCLK，只喂 RTC / IWDG</text>
+</svg>
