@@ -4,7 +4,7 @@
 > 而是以 Robin Heydon《低功耗蓝牙开发权威指南》的章号为主线，逐章逐节整理；
 > ESP-IDF / NimBLE 文档负责把协议概念落到 ESP32-C3 的 API 和实验上。
 >
-> **当前状态**：第 1–3 章正文已写；**ch05 / ch07 / ch10 / ch12 四章已补「本章通讲」**（`X.0`，逐条答完骨架里的「本章要回答」）；其余 8 章仍是骨架，后续按原书目录补齐。
+> **当前状态**：第 1–3 章逐节正文已写；**ch04–ch15 共 12 章已全部补「本章通讲」**（`X.0`，逐条答完骨架里的「本章要回答」）；`X.0` 不冒充原书某一小节，逐节拆篇后续按原书目录补齐。
 > 现有 `4.1`–`4.12` 保留为 **ESP32 工程补编**，不是原书章节；实验保留在 `labs/`。
 > ⚠️ ESP32-C3 真机未跑，文中不把静态核对写成实测。
 
@@ -24,18 +24,18 @@
 | ch01 | 什么是低功耗蓝牙 | [ch01-what-is-ble](ch01-what-is-ble/README.md) | ✅ 3 节 |
 | ch02 | 基本概念 | [ch02-basic-concepts](ch02-basic-concepts/README.md) | ✅ 11 节 |
 | ch03 | 低功耗蓝牙的体系结构 | [ch03-architecture](ch03-architecture/README.md) | ✅ 4 节 |
-| ch04 | 新的使用模型 | [ch04-usage-models](ch04-usage-models/README.md) | ⬜ 骨架 |
+| ch04 | 新的使用模型 | [ch04-usage-models](ch04-usage-models/README.md) | 🟡 [4.0 通讲](ch04-usage-models/4.0-使用模型与网关核心机制.md) |
 | ch05 | 物理层 | [ch05-physical-layer](ch05-physical-layer/README.md) | 🟡 [5.0 通讲](ch05-physical-layer/5.0-物理层核心机制.md) |
-| ch06 | 直接测试模式 | [ch06-direct-test-mode](ch06-direct-test-mode/README.md) | ⬜ 骨架 |
+| ch06 | 直接测试模式 | [ch06-direct-test-mode](ch06-direct-test-mode/README.md) | 🟡 [6.0 通讲](ch06-direct-test-mode/6.0-直接测试模式核心机制.md) |
 | ch07 | 链路层 | [ch07-link-layer](ch07-link-layer/README.md) | 🟡 [7.0 通讲](ch07-link-layer/7.0-链路层核心机制.md) |
-| ch08 | 主机/控制器接口 | [ch08-hci](ch08-hci/README.md) | ⬜ 骨架 |
-| ch09 | L2CAP | [ch09-l2cap](ch09-l2cap/README.md) | ⬜ 骨架 |
+| ch08 | 主机/控制器接口 | [ch08-hci](ch08-hci/README.md) | 🟡 [8.0 通讲](ch08-hci/8.0-HCI主机控制器接口核心机制.md) |
+| ch09 | L2CAP | [ch09-l2cap](ch09-l2cap/README.md) | 🟡 [9.0 通讲](ch09-l2cap/9.0-L2CAP核心机制.md) |
 | ch10 | 属性、ATT 与 GATT | [ch10-attributes](ch10-attributes/README.md) | 🟡 [10.0 通讲](ch10-attributes/10.0-属性ATT与GATT核心机制.md) |
-| ch11 | 安全 | [ch11-security](ch11-security/README.md) | ⬜ 骨架 |
+| ch11 | 安全 | [ch11-security](ch11-security/README.md) | 🟡 [11.0 通讲](ch11-security/11.0-安全核心机制.md) |
 | ch12 | GAP | [ch12-gap](ch12-gap/README.md) | 🟡 [12.0 通讲](ch12-gap/12.0-GAP核心机制.md) |
-| ch13 | 中央设备 | [ch13-central](ch13-central/README.md) | ⬜ 骨架 |
-| ch14 | 外围设备 | [ch14-peripheral](ch14-peripheral/README.md) | ⬜ 骨架 |
-| ch15 | 测试和质量鉴定 | [ch15-testing](ch15-testing/README.md) | ⬜ 骨架 |
+| ch13 | 中央设备 | [ch13-central](ch13-central/README.md) | 🟡 [13.0 通讲](ch13-central/13.0-中央设备核心机制.md) |
+| ch14 | 外围设备 | [ch14-peripheral](ch14-peripheral/README.md) | 🟡 [14.0 通讲](ch14-peripheral/14.0-外围设备核心机制.md) |
+| ch15 | 测试和质量鉴定 | [ch15-testing](ch15-testing/README.md) | 🟡 [15.0 通讲](ch15-testing/15.0-测试与质量鉴定核心机制.md) |
 
 ## 每篇体例
 

@@ -92,9 +92,9 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
   labs/        Zephyr 实验 01–04（第二遍的工程化路线，最后走）
 04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/MQTT/ESP-IDF），🚧 起步中（概念地图 73 篇，未上板）
                  定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
-                 7.2 蓝牙基础为短存根 → 完整 BLE 内容在平级的 04.5/
+                 7.2 蓝牙基础已补完整协议骨架 → 完整 BLE 内容在平级的 04.5/
 04.5-ble-protocol/ BLE 协议专书：按《低功耗蓝牙开发权威指南》ch01–ch15 重组
-                 ch01–ch03 逐节正文已写，ch04–ch15 已建章节骨架
+                 ch01–ch03 逐节正文已写，ch04–ch15 共 12 章已全部补「本章通讲」X.0
                  原 4.1–4.12 保留为 ESP32 工程补编，labs/01-nimble-peripheral 实验保留
                  与 04-esp32 平级（独立成书），ESP32-C3 真机未跑
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
