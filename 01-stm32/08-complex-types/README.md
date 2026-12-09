@@ -4,6 +4,15 @@
 > 对应实验：主机侧 clang 23.1.0（布局 / 字节序 / 类型兼容性）+ Cortex-M 交叉
 > （`--target=armv7m-none-eabi -mcpu=cortex-m3 -mthumb -ffreestanding`，`offsetof` + `_Static_assert` + 反汇编）
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：⑨ / ⑧** —— 结构体最关键的用法是把 ⑨ 里一片连续寄存器地址打包成 `GPIO_TypeDef`，`GPIOA->ODR` 最终落到 ⑧。
+
 ## 这一章在讲什么
 
 在普通 C 书里，这一章是**语法课**：枚举、结构体、联合体、typedef。

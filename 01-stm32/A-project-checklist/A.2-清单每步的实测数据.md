@@ -5,6 +5,15 @@
 > 对应实验：本次**从零实测**——在 `/tmp/applab` 里真的建了一个能链出 `.bin` 的最小工程
 > 工具链：clang 23.1.0 + ld.lld 23.1.0（micromamba `cdev`），目标 `armv7m-none-eabi -mcpu=cortex-m3`
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：① / ③ / ⑨** —— openocd 读到的 DPIDR / device id 是 ⑨ 那颗芯片的「身份证」，通信通路是 ① → ③ → SWD。
+
 ## 书这一节讲什么
 
 **这一篇是 [A.1](A.1-项目创建清单.md) 那 9 步的实测证据。**

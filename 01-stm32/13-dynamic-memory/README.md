@@ -4,6 +4,15 @@
 > 对应实验：主机侧运行实测（clang 23.1.0 / macOS arm64 / Apple Silicon）
 > + Cortex-M3 交叉（`-ffreestanding`）裸机侧对照
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：⑨** —— 堆不是外接内存条，是从 ⑨ 片内 20 KB SRAM 里划一块；Cortex-M3 没有 MMU，越界没有 OS 兜底。
+
 ## 这一章在讲什么
 
 **书从这里进入第二部分"用于大型机器的 C 语言编程"——

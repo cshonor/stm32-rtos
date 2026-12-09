@@ -194,6 +194,30 @@
 
 ---
 
+## 五·补二、板卡实物对照：图上编号 → 该看哪篇
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张实物图按「本节涉及板上哪个位置」嵌进多篇笔记，每篇都写明本节对应哪个编号。
+> ①–⑪ 的完整定义、LED 编号辨误见 [`hardware/README.md`](../hardware/README.md)。
+
+| 想弄清的板上部件 | 编号 | 直接看哪篇 |
+|---|---|---|
+| GPIO 输出 / 点灯 / `ODR` / `BSRR` / 位操作 | ⑧ | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.3-你的第一个嵌入式程序.md)、[4.12 用位操作控制 MMIO](04-numbers-and-bitops/4.12-用位操作控制内存映射IO寄存器.md) |
+| GPIO 输入 / 按键 / 上下拉 / EXTI | ⑤ ⑪ | [5.6 使用按钮](05-control-flow-button/5.6-使用按钮.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md)、[10.5 完整程序](10-interrupts/10.5-完整程序.md) |
+| **内存包括哪些**（Flash / SRAM / 堆 / 栈） | ⑨ | [11.1 编译和链接的内存模型](11-linker/11.1-编译和链接的内存模型.md)、[13.1 堆](13-dynamic-memory/13.1-基本堆分配和释放.md)、[7.4 栈帧](07-stack-frame-functions/7.4-栈帧.md) |
+| 时钟从哪来 / 为什么要先开外设时钟 | ④ ⑨ | [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)、[21.2 为什么外设时钟要先开](21-clock-tree/21.2-为什么外设时钟要先开.md) |
+| 复位 / 向量表 / 上电流程 | ⑥ ⑨ | [3.2 建立嵌入式项目](03-embedded-system-programming/3.2-建立嵌入式项目.md)、[19.7 最小可跑](19-systick-and-timer/19.7-与PC和LDD-侧对照与最小可跑.md) |
+| 烧录 / 调试 / 连不上板子 | ① ② ③ | [3.6 调试应用程序](03-embedded-system-programming/3.6-调试应用程序.md)、[3.10 其他问题](03-embedded-system-programming/3.10-其他问题.md) |
+| 串口 / I²C / CAN 从哪些引脚出 | ⑩ ⑨ | [23.1 UART 板级定位](23-uart-protocol-comparison/23.1-UART的板级定位.md)、[22.1 I²C 协议基础](22-i2c-protocol/22.1-协议基础.md)、[24.1 CAN](24-can-bus/24.1-CAN的定位与物理层.md) |
+| 电源 / 3V3 / GND / ADC 排针 | ⑪ ⑦ | [00.2 操作硬件的三个手段](00-mental-model/00.2-操作硬件的三个手段.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md) |
+
+> 覆盖范围：本书 **26 个章节导航全部内嵌这张图**，另有 **34 篇**直接对应板上部件的小节正文内嵌并逐篇注明编号。
+> 纯 C 语法篇（数组、预处理、浮点等）不重复贴图——它们不对应某个具体元件，但翻到该章导航仍能看到板子。
+> 图放在 `hardware/figures/`，`labs/` 实验源码一行未改。
+
+---
+
 ## 六、进度
 
 | 批次 | 范围 | 篇数 | 状态 |

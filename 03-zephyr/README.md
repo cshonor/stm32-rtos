@@ -57,6 +57,16 @@ Zephyr 的难点不只在 API，更在**大量编译期生成的 C**：`CONFIG_*
 > 想补 C 本体（指针、结构体、函数指针、位运算）回查 [01-stm32 的 C 语言索引](../01-stm32/README.md)，
 > 想对照 API 参数语义看 [02-freertos 的 C 语言索引](../02-freertos/README.md)。
 
+## 板卡实物对照：设备树描述的是哪块板
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> Zephyr 用设备树描述硬件：`led0` 别名最终指向 **⑧ 那颗绿色用户灯（PA5）**，
+> **⑨ U5** 是跑内核的芯片，**① CN1 / ③ U2** 是烧录调试通路。
+> 涉及 F103 硬件与手写寄存器对照的篇（[1.3 板卡与架构](01-introduction/1.3-板卡与架构.md)、
+> [9.3 overlay 实战](09-devicetree/9.3-overlay实战.md)、[9.5 与手写寄存器对照](09-devicetree/9.5-与Linux及手写寄存器对照.md)）
+> 已就地内嵌这张图并注明编号。①–⑪ 完整定义见 [`hardware/README.md`](../hardware/README.md)。
+
 ## 与 freertos 轨的对照关系
 
 Zephyr 是**第二遍**：02-freertos/labs/01–04 的四个实验在 03-zephyr/labs/ 有一一对应的重做

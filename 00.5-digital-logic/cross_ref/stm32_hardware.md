@@ -12,6 +12,15 @@
 | MMIO | 外设寄存器位于地址空间 | `volatile` 指针；Linux `ioremap/readl/writel` |
 | Cache | 存储层次 | DMA 一致性、缓存维护、性能 |
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：⑧ / ⑨ / ④ / ⑤** —— 这张硬件对照表里的 GPIO、定时器、中断、Flash/SRAM，实物全部在这张图上：⑧ 灯、⑨ 芯片、④ 晶振、⑤ 按键。
+
 ## 三条最直接的对应
 
 ### 1. `volatile` 来自 MMIO 语义

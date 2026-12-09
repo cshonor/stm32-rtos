@@ -4,6 +4,15 @@
 > 对应实验：Cortex-M 交叉（`--target=armv7m-none-eabi -mcpu=cortex-m3 -mthumb -ffreestanding`，
 > `-Os` 反汇编 + `-fstack-usage` + `llvm-size --print-size`）+ 主机侧环形缓冲行为验证
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：⑤ / ⑨ / ⑧** —— 中断最典型的板上来源就是 ⑤ B1（PC13 的 EXTI）；NVIC 与中断向量表都在 ⑨ 内部，ISR 常翻转 ⑧ 灯。
+
 ## 这一章在讲什么
 
 书这一章的推进顺序很好：**先让你体会轮询的浪费（10.1），

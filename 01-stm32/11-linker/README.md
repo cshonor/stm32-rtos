@@ -5,6 +5,15 @@
 > （目标 `--target=armv7m-none-eabi -mcpu=cortex-m3 -mthumb -ffreestanding`，clang 23.1.0）
 > 产物：`blink.elf` / `blink.map` / `blink.bin`，以及 KEEP / ASSERT / gc / 自定义段四组对照实验
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：⑨** —— 链接脚本里的 Flash / SRAM 地址不是抽象数字，就是 ⑨ U5 片内的 128 KB Flash 与 20 KB SRAM；板上看不到「内存条」。
+
 ## 这一章在讲什么
 
 **这是本书最值钱的一章。** 前 10 章的内容任何一本 C 书都有，

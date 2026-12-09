@@ -206,6 +206,7 @@ ESP32 MQTT 上云（I2C/UART/中断/FreeRTOS）」。
 ## 硬件
 
 - 外设该买什么、别买什么：见 [`hardware/README.md`](hardware/README.md)
+- 板卡实物标注图（①–⑪ 编号：GPIO / 内存 / 时钟 / 调试口 / 排针各在哪）：见 [`hardware/README.md`](hardware/README.md)；按主题反查该看哪篇笔记见 [`01-stm32/README.md`](01-stm32/README.md)
   （必买只有四件：杜邦线 / 面包板 / 克隆版 ST-Link V2 / 8 通道逻辑分析仪，合计 ≈¥55–100；
   F407 探索者板载已覆盖 I2C / SPI / ADC / CAN / RS485 / 以太网 / USB / 音频 / RTC）
 - 板 1（已到手）：**NUCLEO-F103RB**（ST 官方 Nucleo-64）

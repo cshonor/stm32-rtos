@@ -4,6 +4,15 @@
 > 对应实验：Cortex-M 交叉（`--target=armv7m-none-eabi -mcpu=cortex-m3 -mthumb -ffreestanding`，
 > `-O0`/`-Os`/`-O2` 三档反汇编 + `-fstack-usage` + `llvm-size`）+ macOS 26.6.2 主机侧串口实测
 
+## 板卡实物对照：本节内容在板子哪儿
+
+![NUCLEO-F103RB 板卡标注：①–⑪ 编号，右侧是完整图例](../../hardware/figures/nucleo-f103rb-board-annotated.jpg)
+
+> 同一张板卡实物图按「本节涉及板上哪个位置」放进多篇笔记：上半是 ST-LINK/V2-1 调试器，
+> 下半是目标板；红色编号对应右侧图例，橙色虚线框圈住用户 LED，点开图可放大看。
+
+**本节对应：① / ⑩ / ⑨** —— 串口输出经 ① CN1 挂出的 ST-LINK 虚拟串口回 PC；USART2 在 ⑨ 芯片内，引脚 PA2/PA3 从 ⑩ 右侧排针（TX/D1、RX/D0）引出。
+
 ## 这一章在讲什么
 
 PC 上 `printf("hello")` 是一行；裸机上它是一整章。因为 `printf` 底下是：
