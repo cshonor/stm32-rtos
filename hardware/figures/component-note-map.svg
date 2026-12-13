@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 566" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>元件图鉴对应笔记哪几节，以及网上可换的实物照素材</title>
+  <desc>结构示意，非实物照片。左栏五张卡片：00-circuit-analysis 对应 R/L/C 的 VAR 与 RC 暂态；00.5-digital-logic 对应逻辑门、CMOS 与触发器；00.7-analog-electronics 对应二极管、三极管、MOS、运放；01-stm32 对应 GPIO 限流上拉、退耦、HSE 晶振与 ADC 前端；hardware/README 对应图鉴与实物照清单。右栏登记网上检索到的素材来源：Wikimedia Commons 上带许可的实物照文件名，以及中文「电子元器件图片/名称/符号对照」资料，并说明沙箱下载不了图片二进制，因此本仓以自绘 SVG 图鉴落地。底部收口：网上资料给的是口径与可引用来源，图鉴给的是符号与封装的对应关系。</desc>
+  <rect width="900" height="566" fill="#ffffff"/>
+
+  <rect x="20" y="16" width="860" height="50" rx="10" fill="#1e293b"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#ffffff">元件图鉴 ↔ 笔记落点 ↔ 网上素材来源</text>
+  <text x="36" y="59" font-size="11.5" fill="#cbd5e1">左边回答「该去哪篇笔记找它」，右边登记「网上找到了什么」；均为资料索引，非实物照片，未上板实测</text>
+
+  <text x="24" y="84" font-size="12" font-weight="700" fill="#1e40af">左：本仓哪几节在讲这些元件</text>
+  <text x="496" y="84" font-size="12" font-weight="700" fill="#92400e">右：网上检索到的素材（可换成实物照）</text>
+
+  <!-- 左栏 5 张卡片 -->
+  <g>
+    <rect x="20" y="94" width="456" height="76" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="32" y="114" font-size="12.5" font-weight="700" fill="#1e40af">00-circuit-analysis ·《电路》</text>
+    <text x="32" y="133" font-size="10.5" fill="#334155">元件：R / L / C 与电源、受控源；问的是 VAR 与「理想元件性格」</text>
+    <text x="32" y="150" font-size="10.5" fill="#334155">落点：1.4 电路元件 · 6.1 电容 · 6.2 电感 · ch07 一阶暂态</text>
+    <text x="32" y="165" font-size="10" fill="#64748b">对应本批图鉴：① ② ③ ④（无源元件）</text>
+
+    <rect x="20" y="178" width="456" height="76" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="32" y="198" font-size="12.5" font-weight="700" fill="#166534">00.5-digital-logic · 数字逻辑</text>
+    <text x="32" y="217" font-size="10.5" fill="#334155">元件：门电路、NMOS/PMOS、锁存器与触发器（多数在 IC 内部）</text>
+    <text x="32" y="234" font-size="10.5" fill="#334155">落点：1.5 逻辑门 · 1.7 CMOS 晶体管 · 3.2 锁存器和触发器</text>
+    <text x="32" y="249" font-size="10" fill="#64748b">该章已有 35 张门级/CMOS 图，本图鉴不重复贴图</text>
+
+    <rect x="20" y="262" width="456" height="76" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="32" y="282" font-size="12.5" font-weight="700" fill="#92400e">00.7-analog-electronics ·《模电》</text>
+    <text x="32" y="301" font-size="10.5" fill="#334155">元件：二极管 / 稳压管 / BJT / MOSFET / 集成运放</text>
+    <text x="32" y="318" font-size="10.5" fill="#334155">落点：ch01 常用半导体器件 · ch04 集成运放 · ch10 直流电源</text>
+    <text x="32" y="333" font-size="10" fill="#64748b">对应本批图鉴：①–⑥（半导体 / 集成电路）</text>
+
+    <rect x="20" y="346" width="456" height="76" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="32" y="366" font-size="12.5" font-weight="700" fill="#3730a3">01-stm32 · 落到板子</text>
+    <text x="32" y="385" font-size="10.5" fill="#334155">元件：限流/上拉电阻、退耦电容、8 MHz 晶振、按键</text>
+    <text x="32" y="402" font-size="10.5" fill="#334155">落点：5.8 上拉下拉 · 22.3 开漏与上拉 · 21.1 时钟树 · 9.5 串口</text>
+    <text x="32" y="417" font-size="10" fill="#64748b">晶振实物特写与皮尔斯电路见 §6.12，不重复</text>
+
+    <rect x="20" y="430" width="456" height="76" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="32" y="450" font-size="12.5" font-weight="700" fill="#1e293b">hardware/README · 设备图鉴</text>
+    <text x="32" y="469" font-size="10.5" fill="#334155">§6.2 实物层 vs 框图层 · §6.4 实物照欠账清单 · §6.13 本批图鉴</text>
+    <text x="32" y="486" font-size="10.5" fill="#334155">§6.5–§6.11 一路从片内总线收到 MMIO 寄存器</text>
+    <text x="32" y="501" font-size="10" fill="#64748b">本批 3 张 SVG 均登记在 §6.3 图索引</text>
+  </g>
+
+  <!-- 右栏：网上素材 -->
+  <g>
+    <rect x="490" y="94" width="390" height="412" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="502" y="114" font-size="11.5" font-weight="700" fill="#92400e">① Wikimedia Commons（可引用实物照，查到元数据/许可）</text>
+    <text x="502" y="133" font-size="10" fill="#334155">Componentes.JPG —— 公有领域 pd</text>
+    <text x="502" y="149" font-size="10" fill="#334155">Electronic components in Printed Circuit Board.jpg</text>
+    <text x="516" y="163" font-size="9.5" fill="#64748b">cc-by-sa-3.0 · 板上元件全景</text>
+    <text x="502" y="180" font-size="10" fill="#334155">Sprague Atom axial electrolytic capacitors … .jpg</text>
+    <text x="516" y="194" font-size="9.5" fill="#64748b">cc-by-2.0 · 轴向电解电容特写</text>
+    <text x="502" y="211" font-size="10" fill="#334155">Surface-mounted electrolytic capacitors on a board … .jpg</text>
+    <text x="516" y="225" font-size="9.5" fill="#64748b">cc-by-2.0 · 贴片电解电容</text>
+
+    <line x1="502" y1="238" x2="868" y2="238" stroke="#fcd34d" stroke-width="1.2"/>
+    <text x="502" y="257" font-size="11.5" font-weight="700" fill="#92400e">② 中文「图片 / 名称 / 符号」对照资料（口径核对）</text>
+    <text x="502" y="276" font-size="10" fill="#334155">电子元器件大全：图片、名称与符号对照手册</text>
+    <text x="502" y="292" font-size="10" fill="#334155">电子元器件图片、名称、符号对照大全</text>
+    <text x="502" y="308" font-size="10" fill="#334155">看图识电子元器件：从外观到功能的完全指南</text>
+    <text x="502" y="324" font-size="10" fill="#334155">电子元器件的图片、名称、符号全面对照（两版）</text>
+    <text x="502" y="342" font-size="9.5" fill="#64748b">共同口径：无源 → 半导体分立 → 集成电路 → 其他；</text>
+    <text x="502" y="356" font-size="9.5" fill="#64748b">封装：色环/贴片、TO-92/TO-220/SOT-23、DIP/SOP/QFP；</text>
+    <text x="502" y="370" font-size="9.5" fill="#64748b">读法：色环与 `103`/`104` 三位数码、`100`=10µH、µF+V 耐压</text>
+
+    <line x1="502" y1="384" x2="868" y2="384" stroke="#fcd34d" stroke-width="1.2"/>
+    <text x="502" y="403" font-size="11.5" font-weight="700" fill="#b91c1c">③ 为什么本仓用自绘 SVG，而不是直接贴网图</text>
+    <text x="502" y="422" font-size="10" fill="#334155">检索 API 能拿到图片 URL 与许可，但沙箱里下载</text>
+    <text x="502" y="437" font-size="10" fill="#334155">upload.wikimedia.org 二进制超时（连 12s 无响应）。</text>
+    <text x="502" y="453" font-size="10" fill="#334155">沿用本仓 §0 板卡照 + §6.x 自绘 SVG 的惯例：</text>
+    <text x="502" y="468" font-size="10" fill="#334155">先落地可校对、可渲染、可无限缩放的图鉴，</text>
+    <text x="502" y="484" font-size="10" fill="#334155">网上素材与许可留作「换成实物照」时的清单。</text>
+  </g>
+
+  <rect x="20" y="518" width="860" height="38" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="34" y="542" font-size="11.5" font-weight="700" fill="#1e293b">网上资料给的是「分类口径与可引用来源」，图鉴给的是「符号 ↔ 封装 ↔ 板上落点」的对应关系；两者都不冒充上板实测</text>
+</svg>

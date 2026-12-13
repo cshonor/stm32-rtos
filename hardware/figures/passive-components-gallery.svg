@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 672" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>常见无源元件图鉴：实物外形与电路符号对照</title>
+  <desc>结构示意，非实物照片。三列两行共六格：电阻（色环与贴片 0805）、电容（电解圆柱、瓷片、贴片）、电感（色环、工字/磁环、贴片功率）、电位器、开关按键、以及晶振/LED/排针/保险丝等板上杂项。每格给出简笔外形、电路符号、作用、参数读法、板上落点与一条坑点。底部收口：同一个元件在电路书里是 VAR，在板子上是一个能拍照的封装；图鉴只解决认得出，不替代实物照，也未上板实测。</desc>
+  <rect width="900" height="672" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="16" width="860" height="50" rx="10" fill="#1e293b"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#ffffff">常见无源元件图鉴：实物外形 ↔ 电路符号 ↔ 板上落点</text>
+  <text x="36" y="59" font-size="11.5" fill="#cbd5e1">按「原理图上看得见的符号」和「板子上摸得到的封装」两栏并排认；结构示意，非实物照片，未上板实测</text>
+
+  <!-- ============ 格 1 电阻 ============ -->
+  <g>
+    <rect x="20" y="76" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="76" width="280" height="30" rx="9" fill="#dbeafe"/>
+    <rect x="20" y="97" width="280" height="9" fill="#dbeafe"/>
+    <text x="32" y="96" font-size="13.5" font-weight="700" fill="#1e40af">① 电阻 Resistor · R</text>
+    <rect x="30" y="114" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="36" y="128" font-size="10" fill="#64748b">实物外形</text>
+    <!-- 色环电阻 -->
+    <line x1="44" y1="158" x2="132" y2="158" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="60" y="146" width="60" height="24" rx="11" fill="#e7d8b8" stroke="#a8906a"/>
+    <rect x="68" y="146" width="4" height="24" fill="#8b4513"/>
+    <rect x="76" y="146" width="4" height="24" fill="#111827"/>
+    <rect x="85" y="146" width="4" height="24" fill="#dc2626"/>
+    <rect x="104" y="146" width="4" height="24" fill="#d4a017"/>
+    <text x="60" y="184" font-size="9.5" fill="#64748b">色环（轴向引线）</text>
+    <!-- 贴片电阻 -->
+    <rect x="176" y="148" width="52" height="20" rx="2" fill="#1f2937" stroke="#111827"/>
+    <rect x="176" y="148" width="8" height="20" fill="#c0c6cc"/>
+    <rect x="220" y="148" width="8" height="20" fill="#c0c6cc"/>
+    <text x="196" y="163" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">103</text>
+    <text x="176" y="184" font-size="9.5" fill="#64748b">贴片 0805</text>
+    <rect x="30" y="196" width="260" height="54" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="36" y="210" font-size="10" fill="#1d4ed8">电路符号</text>
+    <!-- IEC 矩形 -->
+    <line x1="46" y1="233" x2="62" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="62" y="225" width="42" height="16" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="104" y1="233" x2="120" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="130" y="228" font-size="9.5" fill="#475569">IEC 矩形框</text>
+    <!-- ANSI 锯齿 -->
+    <line x1="188" y1="233" x2="198" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M198 233 l6 -8 l8 16 l8 -16 l8 16 l8 -16 l6 8" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="242" y1="233" x2="252" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="196" y="248" font-size="9" fill="#475569">ANSI 锯齿线</text>
+    <text x="32" y="264" font-size="11" font-weight="600" fill="#0f172a">作用：限流 / 分压 / 上拉偏置</text>
+    <text x="32" y="280" font-size="10.5" fill="#334155">读法：色环 4 环；贴片 `103`=10kΩ、`104`=100kΩ</text>
+    <text x="32" y="295" font-size="10.5" fill="#334155">板上：GPIO 串 330Ω 限流 LED、I²C 上拉 4.7kΩ</text>
+    <text x="32" y="313" font-size="10.5" fill="#b91c1c">坑：±1%/±5% 精度与温漂；功率额定别只看阻值</text>
+  </g>
+
+  <!-- ============ 格 2 电容 ============ -->
+  <g>
+    <rect x="310" y="76" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="310" y="76" width="280" height="30" rx="9" fill="#dcfce7"/>
+    <rect x="310" y="97" width="280" height="9" fill="#dcfce7"/>
+    <text x="322" y="96" font-size="13.5" font-weight="700" fill="#166534">② 电容 Capacitor · C</text>
+    <rect x="320" y="114" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="326" y="128" font-size="10" fill="#64748b">实物外形</text>
+    <!-- 电解电容 -->
+    <rect x="336" y="138" width="34" height="40" rx="5" fill="#2563eb" stroke="#1e40af"/>
+    <line x1="336" y1="140" x2="336" y2="176" stroke="#e2e8f0" stroke-width="3"/>
+    <text x="353" y="162" font-size="7.5" fill="#ffffff" text-anchor="middle">470µF</text>
+    <text x="353" y="172" font-size="7.5" fill="#ffffff" text-anchor="middle">25V</text>
+    <line x1="345" y1="178" x2="345" y2="186" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="361" y1="178" x2="361" y2="186" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="330" y="184" font-size="9" fill="#64748b">电解（有极性）</text>
+    <!-- 瓷片 -->
+    <circle cx="426" cy="158" r="16" fill="#eab308" stroke="#a16207"/>
+    <line x1="420" y1="174" x2="420" y2="186" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="432" y1="174" x2="432" y2="186" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="410" y="184" font-size="9" fill="#64748b">瓷片</text>
+    <!-- 贴片 -->
+    <rect x="490" y="148" width="34" height="18" rx="2" fill="#c8a882" stroke="#a8906a"/>
+    <rect x="490" y="148" width="5" height="18" fill="#9ca3af"/>
+    <rect x="519" y="148" width="5" height="18" fill="#9ca3af"/>
+    <text x="482" y="184" font-size="9" fill="#64748b">贴片 MLCC（无字）</text>
+    <rect x="320" y="196" width="260" height="54" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="326" y="210" font-size="10" fill="#15803d">电路符号</text>
+    <!-- 无极性 -->
+    <line x1="338" y1="233" x2="360" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="360" y1="222" x2="360" y2="244" stroke="#1e293b" stroke-width="2"/>
+    <line x1="368" y1="222" x2="368" y2="244" stroke="#1e293b" stroke-width="2"/>
+    <line x1="368" y1="233" x2="390" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="336" y="248" font-size="9" fill="#475569">无极性：两条平行线</text>
+    <!-- 有极性 -->
+    <line x1="452" y1="233" x2="474" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="474" y1="222" x2="474" y2="244" stroke="#1e293b" stroke-width="2"/>
+    <path d="M484 222 q8 11 0 22" fill="none" stroke="#1e293b" stroke-width="2"/>
+    <line x1="484" y1="233" x2="504" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="450" y="248" font-size="9" fill="#475569">有极性：一条弯 +「+」</text>
+    <text x="322" y="264" font-size="11" font-weight="600" fill="#0f172a">作用：储能 / 滤波 / 去耦 / 耦合</text>
+    <text x="322" y="280" font-size="10.5" fill="#334155">读法：`104`=0.1µF；电解看 µF 与耐压 V</text>
+    <text x="322" y="295" font-size="10.5" fill="#334155">板上：每颗 IC 旁 100nF 退耦、LDO 输入输出</text>
+    <text x="322" y="313" font-size="10.5" fill="#b91c1c">坑：电解反接会爆；MLCC 容量随直流偏压掉</text>
+  </g>
+
+  <!-- ============ 格 3 电感 ============ -->
+  <g>
+    <rect x="600" y="76" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="600" y="76" width="280" height="30" rx="9" fill="#fef3c7"/>
+    <rect x="600" y="97" width="280" height="9" fill="#fef3c7"/>
+    <text x="612" y="96" font-size="13.5" font-weight="700" fill="#92400e">③ 电感 Inductor · L</text>
+    <rect x="610" y="114" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="616" y="128" font-size="10" fill="#64748b">实物外形</text>
+    <!-- 色环电感 -->
+    <line x1="624" y1="158" x2="704" y2="158" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="638" y="146" width="52" height="24" rx="11" fill="#4d7c4f" stroke="#365c38"/>
+    <rect x="646" y="146" width="4" height="24" fill="#8b4513"/>
+    <rect x="655" y="146" width="4" height="24" fill="#111827"/>
+    <rect x="665" y="146" width="4" height="24" fill="#dc2626"/>
+    <text x="638" y="184" font-size="9" fill="#64748b">色环电感</text>
+    <!-- 贴片功率电感 -->
+    <rect x="740" y="142" width="48" height="32" rx="3" fill="#1f2937" stroke="#111827"/>
+    <text x="764" y="162" font-size="10" font-weight="700" fill="#e2e8f0" text-anchor="middle">100</text>
+    <text x="730" y="184" font-size="9" fill="#64748b">贴片功率电感</text>
+    <!-- 磁环 -->
+    <ellipse cx="820" cy="158" rx="18" ry="12" fill="none" stroke="#64748b" stroke-width="6"/>
+    <path d="M812 148 q-6 -8 2 -12 M828 168 q6 8 -2 12" fill="none" stroke="#b45309" stroke-width="1.8"/>
+    <text x="800" y="184" font-size="9" fill="#64748b">磁环</text>
+    <rect x="610" y="196" width="260" height="54" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="616" y="210" font-size="10" fill="#b45309">电路符号</text>
+    <line x1="628" y1="233" x2="644" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M644 233 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="708" y1="233" x2="724" y2="233" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="626" y="248" font-size="9" fill="#475569">连续半圆弧（线圈）</text>
+    <line x1="756" y1="243" x2="806" y2="243" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="752" y="228" font-size="9" fill="#475569">带磁芯：符号下加一条/两条线</text>
+    <text x="612" y="264" font-size="11" font-weight="600" fill="#0f172a">作用：通直流阻交流 / 滤波 / 储能</text>
+    <text x="612" y="280" font-size="10.5" fill="#334155">读法：色环读 µH；贴片 `100`=10µH</text>
+    <text x="612" y="295" font-size="10.5" fill="#334155">板上：Buck 输出 LC、电源入口磁珠/扼流</text>
+    <text x="612" y="313" font-size="10.5" fill="#b91c1c">坑：有饱和电流与直流电阻，别只看感值</text>
+  </g>
+
+  <!-- ============ 格 4 电位器 ============ -->
+  <g>
+    <rect x="20" y="336" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="20" y="336" width="280" height="30" rx="9" fill="#e0e7ff"/>
+    <rect x="20" y="357" width="280" height="9" fill="#e0e7ff"/>
+    <text x="32" y="356" font-size="13.5" font-weight="700" fill="#3730a3">④ 电位器 Potentiometer · RP</text>
+    <rect x="30" y="374" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="36" y="388" font-size="10" fill="#64748b">实物外形</text>
+    <rect x="48" y="398" width="76" height="42" rx="3" fill="#1d4ed8" stroke="#1e40af"/>
+    <circle cx="86" cy="412" r="11" fill="#e2e8f0" stroke="#94a3b8"/>
+    <line x1="86" y1="404" x2="86" y2="420" stroke="#475569" stroke-width="2"/>
+    <line x1="60" y1="440" x2="60" y2="435" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="86" y1="440" x2="86" y2="435" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="112" y1="440" x2="112" y2="435" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="44" y="446" font-size="9" fill="#64748b">3296 微调（螺丝槽）</text>
+    <!-- 旋钮电位器 -->
+    <circle cx="212" cy="418" r="24" fill="#334155" stroke="#1e293b"/>
+    <circle cx="212" cy="418" r="14" fill="#94a3b8" stroke="#64748b"/>
+    <line x1="212" y1="418" x2="222" y2="408" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="180" y="444" font-size="9" fill="#64748b">旋钮电位器</text>
+    <rect x="30" y="456" width="260" height="54" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="36" y="470" font-size="10" fill="#4338ca">电路符号</text>
+    <line x1="48" y1="493" x2="64" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="64" y="485" width="48" height="16" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="112" y1="493" x2="128" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M86 478 l14 20" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="142" y="490" font-size="9.5" fill="#475569">矩形（IEC 框）+ 斜箭头</text>
+    <text x="142" y="503" font-size="9.5" fill="#475569">箭头端 = 滑动端 / 中间抽头</text>
+    <text x="32" y="524" font-size="11" font-weight="600" fill="#0f172a">作用：分压调参考电压 / 调阈值</text>
+    <text x="32" y="540" font-size="10.5" fill="#334155">板上：LCD 对比度、比较器阈值、手动校准</text>
+    <text x="32" y="555" font-size="10.5" fill="#334155">对应：电路 1.4 受控源之外，属可变参数元件</text>
+    <text x="32" y="573" font-size="10.5" fill="#b91c1c">坑：机械磨损、温漂；精密场合改用基准源</text>
+  </g>
+
+  <!-- ============ 格 5 开关按键 ============ -->
+  <g>
+    <rect x="310" y="336" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="310" y="336" width="280" height="30" rx="9" fill="#fce7f3"/>
+    <rect x="310" y="357" width="280" height="9" fill="#fce7f3"/>
+    <text x="322" y="356" font-size="13.5" font-weight="700" fill="#9d174d">⑤ 开关 / 按键 Switch · S / KEY</text>
+    <rect x="320" y="374" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="326" y="388" font-size="10" fill="#64748b">实物外形</text>
+    <rect x="342" y="398" width="62" height="40" rx="3" fill="#1f2937" stroke="#111827"/>
+    <circle cx="373" cy="418" r="12" fill="#475569" stroke="#94a3b8"/>
+    <line x1="348" y1="438" x2="348" y2="434" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="398" y1="438" x2="398" y2="434" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="336" y="446" font-size="9" fill="#64748b">轻触按键 4 脚</text>
+    <rect x="462" y="404" width="60" height="26" rx="3" fill="#334155" stroke="#1e293b"/>
+    <rect x="482" y="396" width="12" height="16" rx="2" fill="#cbd5e1" stroke="#94a3b8"/>
+    <line x1="470" y1="430" x2="470" y2="432" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="514" y1="430" x2="514" y2="432" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="452" y="446" font-size="9" fill="#64748b">拨动开关</text>
+    <rect x="320" y="456" width="260" height="54" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/>
+    <text x="326" y="470" font-size="10" fill="#be185d">电路符号</text>
+    <circle cx="342" cy="493" r="2.6" fill="#1e293b"/>
+    <line x1="342" y1="493" x2="372" y2="480" stroke="#1e293b" stroke-width="1.8"/>
+    <circle cx="376" cy="493" r="2.6" fill="#1e293b"/>
+    <line x1="336" y1="493" x2="339" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="379" y1="493" x2="386" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="398" y="490" font-size="9.5" fill="#475569">常开（NO）：带断点的线 + 斜触点</text>
+    <text x="398" y="503" font-size="9.5" fill="#475569">按下才闭合，松开断开</text>
+    <text x="322" y="524" font-size="11" font-weight="600" fill="#0f172a">作用：把人 / 机械动作变成 0 / 1</text>
+    <text x="322" y="540" font-size="10.5" fill="#334155">板上：USER 按键 → EXTI、BOOT0 拨码</text>
+    <text x="322" y="555" font-size="10.5" fill="#334155">对应：01-stm32 5.8 上拉/下拉选择、10 中断</text>
+    <text x="322" y="573" font-size="10.5" fill="#b91c1c">坑：机械抖动要 RC 或软件消抖；必须上拉/下拉</text>
+  </g>
+
+  <!-- ============ 格 6 板上杂项 ============ -->
+  <g>
+    <rect x="600" y="336" width="280" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="600" y="336" width="280" height="30" rx="9" fill="#ccfbf1"/>
+    <rect x="600" y="357" width="280" height="9" fill="#ccfbf1"/>
+    <text x="612" y="356" font-size="13.5" font-weight="700" fill="#115e59">⑥ 其他常见：晶振 / LED / 排针 / 保险丝</text>
+    <rect x="610" y="374" width="260" height="76" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="616" y="388" font-size="10" fill="#64748b">实物外形</text>
+    <!-- 晶振 -->
+    <rect x="624" y="400" width="40" height="26" rx="12" fill="#cbd5e1" stroke="#64748b"/>
+    <text x="644" y="417" font-size="7" fill="#334155" text-anchor="middle">8.000</text>
+    <text x="620" y="440" font-size="9" fill="#64748b">晶振 X1</text>
+    <!-- LED -->
+    <circle cx="712" cy="410" r="12" fill="#ef4444" stroke="#b91c1c"/>
+    <path d="M700 402 q24 -14 24 0" fill="#fca5a5" stroke="#b91c1c"/>
+    <line x1="706" y1="422" x2="706" y2="440" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="718" y1="422" x2="718" y2="440" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="694" y="446" font-size="9" fill="#64748b">LED 指示灯</text>
+    <!-- 排针 -->
+    <rect x="756" y="404" width="60" height="12" rx="1" fill="#1f2937"/>
+    <g fill="#facc15">
+      <rect x="761" y="400" width="6" height="6"/><rect x="773" y="400" width="6" height="6"/>
+      <rect x="785" y="400" width="6" height="6"/><rect x="797" y="400" width="6" height="6"/>
+      <rect x="809" y="400" width="6" height="6"/>
+    </g>
+    <text x="752" y="446" font-size="9" fill="#64748b">排针 / 杜邦线</text>
+    <rect x="610" y="456" width="260" height="54" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="616" y="470" font-size="10" fill="#0f766e">电路符号</text>
+    <!-- 晶振符号 -->
+    <line x1="624" y1="493" x2="634" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="634" y1="484" x2="634" y2="502" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="638" y="486" width="20" height="14" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="658" y1="484" x2="658" y2="502" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="658" y1="493" x2="668" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="620" y="506" font-size="8.5" fill="#475569">晶振 X</text>
+    <!-- LED 符号 -->
+    <line x1="694" y1="493" x2="706" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M706 485 L720 493 L706 501 z" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="720" y1="483" x2="720" y2="503" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="720" y1="493" x2="730" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M712 480 l8 -8 M718 480 l8 -8" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#ar)"/>
+    <text x="692" y="506" font-size="8.5" fill="#475569">LED（外向箭头）</text>
+    <!-- 保险丝 -->
+    <line x1="770" y1="493" x2="784" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="784" y="486" width="30" height="14" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="784" y1="493" x2="814" y2="493" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="814" y1="493" x2="828" y2="493" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="776" y="506" font-size="8.5" fill="#475569">保险丝 F</text>
+    <text x="612" y="524" font-size="11" font-weight="600" fill="#0f172a">作用：时钟 / 指示 / 连接 / 过流保护</text>
+    <text x="612" y="540" font-size="10.5" fill="#334155">板上：状态灯、SWD/UART 引出、电源入口保护</text>
+    <text x="612" y="555" font-size="10.5" fill="#334155">晶振实物特写与皮尔斯电路见 §6.12 / 21.1</text>
+    <text x="612" y="573" font-size="10.5" fill="#b91c1c">坑：晶振 ≠ 振荡器（要 CL1/CL2）；LED 必串限流</text>
+  </g>
+
+  <rect x="20" y="598" width="860" height="60" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="34" y="620" font-size="12" font-weight="700" fill="#1e293b">同一个元件，在电路书里是一条 VAR，在模电书里是一个器件模型，在板子上才是一个能拍照的封装</text>
+  <text x="34" y="640" font-size="11" fill="#475569">图鉴只解决「认得出、对得上符号」，不替代实物照，也不冒充上板实测；实物照清单见 hardware/README §6.4，半导体器件见下一张图</text>
+</svg>
