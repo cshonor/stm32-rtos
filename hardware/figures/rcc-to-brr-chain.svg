@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>从 RCC 时钟到 USART 波特率寄存器的计算链路</title>
+  <desc>结构示意，非实物照片。左侧五步链路：RCC 选源与分频、得到外设时钟 f_CK（PCLK）、按 RM0008 求 USARTDIV=f_CK/(16*baud)、拆成 DIV_Mantissa 与 DIV_Fraction 写进 BRR、由硬件 16 倍过采样产生实际波特率。右侧给出两组真跑数字：72 MHz/115200 得 BRR=0x271、误差 0；8 MHz/9600 得 BRR=0x341、实际 9603.8、误差 +0.04%；以及 HSI 偏 +1% 时两端相对误差 1.000% 的坑点。底部说明 9.5 的 (pclk+baud/2)/baud 算的正是 BRR 值即 USARTDIV 乘 16，不是波特率分频本身。</desc>
+  <rect width="900" height="620" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#0f172a">走一遍链路：RCC 时钟 → USARTDIV → BRR → 实际波特率</text>
+  <text x="24" y="52" font-size="12" fill="#64748b">同一颗芯片内部的配置链，全程不跨芯片；数字来自本机 clang 23.1.0 主机侧真跑（结构示意，非上板实测）</text>
+
+  <!-- ============ 左：五步链路 ============ -->
+  <rect x="20" y="70" width="420" height="470" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="20" y="70" width="420" height="36" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="94" width="420" height="12" fill="#eff6ff"/>
+  <text x="230" y="93" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">本芯片内部：五步配置链</text>
+
+  <rect x="34" y="116" width="392" height="72" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="46" y="137" font-size="12" font-weight="700" fill="#1d4ed8">① RCC：选源 + 分频 + 开时钟</text>
+  <text x="46" y="156" font-size="10.5" fill="#475569">HSE 8 MHz → PLL ×9 → SYSCLK 72 MHz → APB 桥分频</text>
+  <text x="46" y="174" font-size="10.5" fill="#475569">RCC_APB2ENR 里打开 USART1EN / IOPAEN（21.2）</text>
+
+  <rect x="34" y="202" width="392" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="223" font-size="12" font-weight="700" fill="#334155">② 得到外设时钟 f_CK = PCLK</text>
+  <text x="46" y="242" font-size="10.5" fill="#475569">USART1 挂 APB2 → f_CK = PCLK2 = 72 MHz</text>
+  <text x="46" y="258" font-size="10" fill="#64748b">这是 USART 波特率发生器的唯一频率输入</text>
+
+  <rect x="34" y="278" width="392" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="299" font-size="12" font-weight="700" fill="#334155">③ RM0008：USARTDIV = f_CK / (16 × baud)</text>
+  <text x="46" y="318" font-size="10.5" fill="#475569">16 是过采样倍数（每 bit 采 16 次，中间取值）</text>
+  <text x="46" y="334" font-size="10" fill="#64748b">72e6 / (16 × 115200) = 39.0625</text>
+
+  <rect x="34" y="354" width="392" height="76" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="46" y="375" font-size="12" font-weight="700" fill="#1d4ed8">④ 写进 BRR：整数 + 4 位小数</text>
+  <text x="46" y="394" font-size="10.5" fill="#475569">BRR[15:4] = DIV_Mantissa，BRR[3:0] = DIV_Fraction</text>
+  <text x="46" y="411" font-size="10.5" fill="#475569">39.0625 → mantissa=39(0x27)，fraction=1</text>
+  <text x="46" y="426" font-size="10" fill="#b45309">合起来 BRR = 0x271 = 625 = f_CK / baud</text>
+
+  <rect x="34" y="444" width="392" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="465" font-size="12" font-weight="700" fill="#334155">⑤ 硬件按 BRR 分频，得到本端波特率</text>
+  <text x="46" y="484" font-size="10.5" fill="#475569">baud_real = f_CK / BRR；再靠起始位与对方对齐</text>
+  <text x="46" y="500" font-size="10" fill="#64748b">这一步全在 A 芯片里，B 芯片另走一遍同样的链</text>
+
+  <rect x="34" y="516" width="392" height="16" rx="4" fill="#f1f5f9"/>
+  <text x="46" y="529" font-size="9.5" fill="#475569">收口：RCC 给频率，BRR 给分频比，GPIO 只把 TX/RX 引到管脚</text>
+
+  <line x1="230" y1="188" x2="230" y2="200" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="230" y1="264" x2="230" y2="276" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="230" y1="340" x2="230" y2="352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="230" y1="430" x2="230" y2="442" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- ============ 右：真跑数字 ============ -->
+  <rect x="456" y="70" width="424" height="470" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="456" y="70" width="424" height="36" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="456" y="94" width="424" height="12" fill="#f0fdf4"/>
+  <text x="668" y="93" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">真跑出来的数字（主机侧 C，未上板）</text>
+
+  <rect x="470" y="116" width="396" height="96" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="482" y="137" font-size="12" font-weight="700" fill="#15803d">例 1：PLL 72 MHz / 115200（APB2）</text>
+  <text x="482" y="157" font-size="10.5" fill="#475569">USARTDIV = 39.0625 → mantissa=39, fraction=1</text>
+  <text x="482" y="175" font-size="10.5" fill="#475569">BRR = 0x271；实际 115200.0 baud</text>
+  <text x="482" y="193" font-size="10.5" fill="#b45309">误差 +0.000%（9.4 表里 72 MHz 常见速率全零误差）</text>
+  <text x="482" y="208" font-size="10" fill="#64748b">这就是「先配 PLL 再开串口」的定量理由</text>
+
+  <rect x="470" y="226" width="396" height="96" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="482" y="247" font-size="12" font-weight="700" fill="#334155">例 2：上电默认 HSI 8 MHz / 9600</text>
+  <text x="482" y="267" font-size="10.5" fill="#475569">USARTDIV = 52.0625 → mantissa=52, fraction=1</text>
+  <text x="482" y="285" font-size="10.5" fill="#475569">BRR = 0x341；实际 9603.8 baud</text>
+  <text x="482" y="303" font-size="10.5" fill="#b45309">误差 +0.040%（整数分频的固有误差，9.4 表一致）</text>
+  <text x="482" y="318" font-size="10" fill="#64748b">8 MHz / 115200 则是 0x045 → 115942.0，+0.644%</text>
+
+  <rect x="470" y="336" width="396" height="110" rx="7" fill="#fefce8" stroke="#fde68a"/>
+  <text x="482" y="357" font-size="12" font-weight="700" fill="#92400e">坑点：目标波特率写一样，时钟源漂了照样乱码</text>
+  <text x="482" y="377" font-size="10.5" fill="#475569">两边都用 BRR=0x045，A 的 f_CK=8 000 000</text>
+  <text x="482" y="395" font-size="10.5" fill="#475569">B 的 HSI 偏 +1% → f_CK=8 080 000</text>
+  <text x="482" y="413" font-size="10.5" fill="#475569">A=115942.0，B=117101.4 baud</text>
+  <text x="482" y="431" font-size="10.5" fill="#b45309">两端相对误差 1.000%，工程容限约 2%</text>
+  <text x="482" y="444" font-size="10" fill="#64748b">高速串口一般用外部高精度晶振 HSE（±20 ppm）</text>
+
+  <rect x="470" y="460" width="396" height="68" rx="7" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="482" y="481" font-size="11.5" font-weight="700" fill="#334155">辨误：9.5 那行除法的真实含义</text>
+  <text x="482" y="500" font-size="10.5" fill="#475569">(pclk + baud/2) / baud 算的是 BRR 值 = USARTDIV × 16</text>
+  <text x="482" y="517" font-size="10.5" fill="#475569">四舍五入把 1/16 小数位定下来，不是「波特率分频」本身</text>
+
+  <!-- ============ 底部 ============ -->
+  <rect x="20" y="554" width="860" height="52" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="34" y="576" font-size="11.5" font-weight="700" fill="#1e40af">一句话：RCC 决定 f_CK，BRR 决定分频比，两者都是本芯片的寄存器；对面那颗芯片自己再走一遍同样的链</text>
+  <text x="34" y="594" font-size="10.5" fill="#475569">公式依据 RM0008（STM32F1 USART 波特率寄存器）；9.4 的误差表、9.5 的初始化四步、21.2 的时钟门控是这条链在笔记里的三处落点。</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>两颗芯片各自配自己的 RCC：UART 异步跨芯片通信不靠时钟同步</title>
+  <desc>结构示意，非实物照片。左右各一颗 MCU：内部都是 RCC 选时钟源并分频给 APB、给外设开门，USART 外设用本地 f_CK 算 BRR 生成本端波特率，GPIO 只做引脚复用与电气属性，信号从芯片管脚引出。中间只有 TX、RX 两根信号线加 GND 共地，没有时钟线。底部说明接收方靠起始位重新对齐、用本地时钟采样，双方约定同一个波特率；并对比 SPI：主机外设输出 SCK 信号给从机跟着采样，不是修改从机的 RCC 寄存器，从机 RCC 只保证自己内部电路能跑。</desc>
+  <rect width="900" height="680" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#0f172a">RCC 只管本芯片：串口跨芯片通信不靠 RCC 互相同步</text>
+  <text x="24" y="52" font-size="12" fill="#64748b">A、B 各自配各自的 RCC 与波特率，中间只有两根信号线 + 共地；没有时钟线，也没有「A 的 RCC 控制 B」这回事（结构示意，非实物照片）</text>
+
+  <!-- ============ 左：芯片 A ============ -->
+  <rect x="20" y="70" width="300" height="424" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="20" y="70" width="300" height="36" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="94" width="300" height="12" fill="#eff6ff"/>
+  <text x="170" y="93" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">芯片 A（本机）</text>
+
+  <rect x="34" y="118" width="272" height="84" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="46" y="139" font-size="12" font-weight="700" fill="#1d4ed8">RCC：本芯片自己的时钟控制器</text>
+  <text x="46" y="158" font-size="10.5" fill="#475569">选时钟源 HSI / HSE / PLL；分频、倍频</text>
+  <text x="46" y="175" font-size="10.5" fill="#475569">给 AHB / APB、定时器、UART、ADC 送时钟</text>
+  <text x="46" y="192" font-size="10.5" fill="#b45309">配的是本地频率与分频系数，不开它就断电</text>
+
+  <rect x="34" y="216" width="272" height="76" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="237" font-size="12" font-weight="700" fill="#334155">USART 外设：生成本端波特率</text>
+  <text x="46" y="256" font-size="10.5" fill="#475569">拿本地 f_CK（PCLK）算 BRR，再分频</text>
+  <text x="46" y="273" font-size="10.5" fill="#475569">例：8 MHz / 9600 → BRR=0x341 → 9603.8</text>
+  <text x="46" y="288" font-size="10" fill="#64748b">这里算出来的 9600 只属于 A 这一端</text>
+
+  <rect x="34" y="306" width="272" height="76" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="46" y="327" font-size="12" font-weight="700" fill="#334155">GPIO：只是电气引脚</text>
+  <text x="46" y="346" font-size="10.5" fill="#475569">复用功能切换：普通 IO → UART TX / RX</text>
+  <text x="46" y="363" font-size="10.5" fill="#475569">上下拉、驱动能力；把信号引到管脚</text>
+  <text x="46" y="378" font-size="10" fill="#b45309">不调节时钟，也不配置 RCC</text>
+
+  <rect x="34" y="396" width="272" height="42" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="46" y="414" font-size="11" font-weight="700" fill="#1e40af">芯片边界：TX / RX 管脚</text>
+  <text x="46" y="430" font-size="10" fill="#475569">从这里出去就是板级信号，不再是片内总线</text>
+
+  <rect x="34" y="452" width="272" height="30" rx="6" fill="#f1f5f9"/>
+  <text x="46" y="471" font-size="10" fill="#475569">收口：RCC 不知道也不保存 B 的时钟</text>
+
+  <line x1="170" y1="202" x2="170" y2="214" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="170" y1="292" x2="170" y2="304" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="170" y1="382" x2="170" y2="394" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- ============ 右：芯片 B ============ -->
+  <rect x="580" y="70" width="300" height="424" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="580" y="70" width="300" height="36" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="580" y="94" width="300" height="12" fill="#f0fdf4"/>
+  <text x="730" y="93" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">芯片 B（对端）</text>
+
+  <rect x="594" y="118" width="272" height="84" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="606" y="139" font-size="12" font-weight="700" fill="#15803d">RCC：同样是 B 自己的时钟控制器</text>
+  <text x="606" y="158" font-size="10.5" fill="#475569">独立选源、独立分频，与 A 的 RCC 无关</text>
+  <text x="606" y="175" font-size="10.5" fill="#475569">给自家 AHB / APB 与 USART 送时钟</text>
+  <text x="606" y="192" font-size="10.5" fill="#b45309">A 的任何寄存器都写不到这里来</text>
+
+  <rect x="594" y="216" width="272" height="76" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="606" y="237" font-size="12" font-weight="700" fill="#334155">USART 外设：生成本端波特率</text>
+  <text x="606" y="256" font-size="10.5" fill="#475569">同样拿本地 f_CK 算自己的 BRR</text>
+  <text x="606" y="273" font-size="10.5" fill="#475569">软件也把它配成 9600，与 A 约定一致</text>
+  <text x="606" y="288" font-size="10" fill="#64748b">靠本地时钟去采样 A 发来的电平</text>
+
+  <rect x="594" y="306" width="272" height="76" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="606" y="327" font-size="12" font-weight="700" fill="#334155">GPIO：同样只是电气引脚</text>
+  <text x="606" y="346" font-size="10.5" fill="#475569">RX 配浮空输入 / 上拉，TX 配复用输出</text>
+  <text x="606" y="363" font-size="10.5" fill="#475569">上下拉、驱动能力，与时钟无关</text>
+  <text x="606" y="378" font-size="10" fill="#b45309">不调节时钟，也不配置 RCC</text>
+
+  <rect x="594" y="396" width="272" height="42" rx="7" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="606" y="414" font-size="11" font-weight="700" fill="#166534">芯片边界：TX / RX 管脚</text>
+  <text x="606" y="430" font-size="10" fill="#475569">起始位下降沿在这里触发一次重新对齐</text>
+
+  <rect x="594" y="452" width="272" height="30" rx="6" fill="#f1f5f9"/>
+  <text x="606" y="471" font-size="10" fill="#475569">收口：从机 RCC 只保证自己内部能跑</text>
+
+  <line x1="730" y1="202" x2="730" y2="214" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="730" y1="292" x2="730" y2="304" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="730" y1="382" x2="730" y2="394" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- ============ 中间：三根线 ============ -->
+  <rect x="330" y="70" width="240" height="424" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-dasharray="5 4"/>
+  <text x="450" y="95" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">板级：只有两根信号线 + 共地</text>
+  <text x="450" y="113" font-size="10" fill="#64748b" text-anchor="middle">没有时钟线，不需要双方 RCC 同步</text>
+
+  <line x1="322" y1="185" x2="578" y2="185" stroke="#2563eb" stroke-width="2" marker-end="url(#arb)"/>
+  <text x="450" y="176" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">TX（A 发 → B 收）</text>
+  <text x="450" y="204" font-size="10" fill="#64748b" text-anchor="middle">A 用自己的波特率把电平移出</text>
+
+  <line x1="578" y1="265" x2="322" y2="265" stroke="#16a34a" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="256" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">RX（B 发 → A 收）</text>
+  <text x="450" y="284" font-size="10" fill="#64748b" text-anchor="middle">方向反过来，交叉接，别 TX 接 TX</text>
+
+  <line x1="322" y1="345" x2="578" y2="345" stroke="#94a3b8" stroke-width="2"/>
+  <text x="450" y="336" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">GND 共地</text>
+  <text x="450" y="364" font-size="10" fill="#64748b" text-anchor="middle">给电平一个共同参考，不是时钟</text>
+
+  <rect x="340" y="392" width="220" height="84" rx="7" fill="#fefce8" stroke="#fde68a"/>
+  <text x="352" y="412" font-size="11" font-weight="700" fill="#92400e">异步怎么对齐</text>
+  <text x="352" y="430" font-size="10" fill="#475569">空闲高电平 → 起始位下降沿</text>
+  <text x="352" y="447" font-size="10" fill="#475569">接收方重新对齐一次采样时刻</text>
+  <text x="352" y="464" font-size="10" fill="#b45309">之后靠本地自己的时钟逐位采样</text>
+
+  <!-- ============ 底部结论 ============ -->
+  <rect x="20" y="510" width="860" height="66" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="34" y="532" font-size="12" font-weight="700" fill="#1e40af">一句话：各自调各自的 RCC，各自算出自己的波特率，双方约定同一个速率</text>
+  <text x="34" y="552" font-size="10.5" fill="#475569">RCC 是单芯片内部资源，给自家外设喂时钟；GPIO 只是引脚开关与复用功能，传递电平、不负责时钟配置。</text>
+  <text x="34" y="568" font-size="10.5" fill="#b45309">双方写同一个目标波特率仍可能乱码：HSI 误差 ±1% 量级，高速串口一般用外部高精度晶振 HSE。</text>
+
+  <rect x="20" y="588" width="860" height="72" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="610" font-size="12" font-weight="700" fill="#334155">对比同步通信（SPI / I2C）：多一根时钟线，但仍然不是改对方的 RCC</text>
+  <text x="34" y="630" font-size="10.5" fill="#475569">I2C、SPI 也各自靠本芯片 RCC 供给外设时钟；SPI 的 SCK 由主机输出、从机跟着这个时钟采样（I2C 是 SCL）。</text>
+  <text x="34" y="648" font-size="10.5" fill="#475569">这根 SCK 是主机外设产生的一路信号，不是「修改从机的 RCC 寄存器」；从机 RCC 只保证自己内部电路能正常跑。</text>
+</svg>
