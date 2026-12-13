@@ -23,7 +23,7 @@ Zephyr 版多了 `DT_` 宏族和 `DEVICE_DT_GET` 设备模型。
 | 9.2 DT 宏族与设备模型 | DT_ 宏族三层读法（定位节点 → 读属性 → 复合属性打包）全是编译期文本拼接、零运行时开销；okay + 驱动匹配即编译期生成 struct device |
 | 9.3 overlay 实战 | overlay 两种姿势：`/` 下追加新节点、`&label` 覆盖旧属性；验证纪律是"不猜，看 build/ 产物" |
 | 9.4 SPI/I2C 节点解剖 | 匹配链 compatible → binding → DT_DRV_COMPAT → Kconfig → 设备生成，缺一环都点不亮；SPI 的 reg 是片选索引、I2C 的 reg 是从机地址 |
-| 9.5 与 Linux 及手写对照 | Linux 把设备树当运行时数据库、Zephyr 当代码生成器输入；dts 没发明新东西，只是把"基址+偏移"声明化、集中化、编译期校验化 |
+| 9.5 与 Linux 及手写对照 | Linux 把设备树当运行时数据库、Zephyr 当代码生成器输入；dts 没发明新东西，只是把"基址+偏移"声明化、集中化、编译期校验化；另补 PC 侧多出的「UEFI 枚举上报 MMIO 地址」一层与 Linux 内核 `ioremap` 链条 |
 
 **本章最容易踩的坑**：
 

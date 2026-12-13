@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="100%" role="img" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>三条开机流程并排对比：UEFI 枚举、Linux 内核拿到 MMIO、Cortex-M 固定地址上电</title>
+  <desc>结构示意图，非实物照片。左栏为 PC 的 UEFI 开机流程：固件枚举硬件并分配 MMIO 区间，再经 Bootloader 加载内核；中栏为 Linux 内核拿到 MMIO 的流程：从 UEFI/ACPI 或 dtb 取得地址描述，解析建设备、驱动匹配、ioremap 后用 readl/writel 读写；右栏为 Cortex-M 上电流程：硬件复位后从固定向量表取 SP 与 PC，程序直接用手册写死的宏地址访问 MMIO，没有 BIOS/UEFI，也没有独立固件枚举上报。底部给出一句话对比与「复位行为不等于固件枚举」的辨析。</desc>
+  <rect width="900" height="720" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#0f172a">地址表是谁给的：三条开机流程并排看</text>
+  <text x="24" y="52" font-size="12" fill="#64748b">同一件事「程序怎么知道外设寄存器在哪」，PC 靠固件发现并上报，单片机靠厂商手册写死（结构示意，非实物照片）</text>
+
+  <!-- ============ 栏 1：PC / UEFI ============ -->
+  <rect x="20" y="68" width="270" height="562" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="20" y="68" width="270" height="36" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="92" width="270" height="12" fill="#eff6ff"/>
+  <text x="155" y="91" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">PC：UEFI 开机流程</text>
+
+  <rect x="32" y="112" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="132" font-size="11.5" font-weight="700" fill="#334155">1. 上电复位</text>
+  <text x="44" y="150" font-size="10" fill="#475569">CPU 从固件 Flash 的复位入口开始跑</text>
+  <text x="44" y="166" font-size="10" fill="#64748b">这一步就有「固件」，不是用户程序</text>
+
+  <rect x="32" y="192" width="246" height="66" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="44" y="212" font-size="11.5" font-weight="700" fill="#1d4ed8">2. UEFI 固件运行</text>
+  <text x="44" y="230" font-size="10" fill="#475569">现代 PC 基本是 UEFI，BIOS 是旧称</text>
+  <text x="44" y="246" font-size="10" fill="#64748b">一段独立于操作系统的固件程序</text>
+
+  <rect x="32" y="272" width="246" height="66" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="44" y="292" font-size="11.5" font-weight="700" fill="#1d4ed8">3. 硬件枚举</text>
+  <text x="44" y="310" font-size="10" fill="#475569">扫描总线、发现各控制器</text>
+  <text x="44" y="326" font-size="10" fill="#b45309">给它们分配 MMIO 基址与区间</text>
+
+  <rect x="32" y="352" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="372" font-size="11.5" font-weight="700" fill="#334155">4. 把地址信息交出去</text>
+  <text x="44" y="390" font-size="10" fill="#475569">告诉 OS：寄存器组在哪段物理地址</text>
+  <text x="44" y="406" font-size="10" fill="#b45309">不是把设备搬进内存，是给清单</text>
+
+  <rect x="32" y="432" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="452" font-size="11.5" font-weight="700" fill="#334155">5. 加载 Bootloader</text>
+  <text x="44" y="470" font-size="10" fill="#475569">UEFI 先跑，再加载 GRUB 这一层</text>
+  <text x="44" y="486" font-size="10" fill="#64748b">Bootloader 是另外一层，别并进固件</text>
+
+  <rect x="32" y="512" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="532" font-size="11.5" font-weight="700" fill="#334155">6. 加载内核</text>
+  <text x="44" y="550" font-size="10" fill="#475569">Bootloader 把内核载入内存并跳转</text>
+  <text x="44" y="566" font-size="10" fill="#64748b">地址清单随平台描述交给内核</text>
+
+  <line x1="155" y1="178" x2="155" y2="190" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="155" y1="258" x2="155" y2="270" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="155" y1="338" x2="155" y2="350" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="155" y1="418" x2="155" y2="430" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="155" y1="498" x2="155" y2="510" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="32" y="588" width="246" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="44" y="603" font-size="10" fill="#1e40af">收口：固件动态发现硬件，</text>
+  <text x="44" y="617" font-size="10" fill="#1e40af">把 MMIO 位置汇报给 OS</text>
+
+  <!-- ============ 栏 2：Linux 内核 ============ -->
+  <rect x="305" y="68" width="270" height="562" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="305" y="68" width="270" height="36" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <rect x="305" y="92" width="270" height="12" fill="#f5f3ff"/>
+  <text x="440" y="91" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle">Linux：内核拿到 MMIO</text>
+
+  <rect x="317" y="112" width="246" height="66" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="329" y="132" font-size="11.5" font-weight="700" fill="#6d28d9">1. 拿到地址描述</text>
+  <text x="329" y="150" font-size="10" fill="#475569">x86 走 UEFI / ACPI 表；</text>
+  <text x="329" y="166" font-size="10" fill="#475569">嵌入式 Linux 走 bootloader 传的 dtb</text>
+
+  <rect x="317" y="192" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="329" y="212" font-size="11.5" font-weight="700" fill="#334155">2. 启动期解析</text>
+  <text x="329" y="230" font-size="10" fill="#475569">遍历描述、现场创建设备对象</text>
+  <text x="329" y="246" font-size="10" fill="#64748b">Linux 把设备树当运行时数据库</text>
+
+  <rect x="317" y="272" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="329" y="292" font-size="11.5" font-weight="700" fill="#334155">3. 驱动匹配</text>
+  <text x="329" y="310" font-size="10" fill="#475569">compatible / of_match_table</text>
+  <text x="329" y="326" font-size="10" fill="#64748b">把节点认领给对应驱动</text>
+
+  <rect x="317" y="352" width="246" height="66" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="329" y="372" font-size="11.5" font-weight="700" fill="#6d28d9">4. 建立可访问映射</text>
+  <text x="329" y="390" font-size="10" fill="#475569">ioremap：物理 MMIO 区间</text>
+  <text x="329" y="406" font-size="10" fill="#b45309">映射成内核虚拟地址</text>
+
+  <rect x="317" y="432" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="329" y="452" font-size="11.5" font-weight="700" fill="#334155">5. 驱动读写寄存器</text>
+  <text x="329" y="470" font-size="10" fill="#475569">readl / writel 经映射访问</text>
+  <text x="329" y="486" font-size="10" fill="#64748b">用户态再走 /dev 与 ioctl</text>
+
+  <rect x="317" y="512" width="246" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="329" y="532" font-size="11.5" font-weight="700" fill="#334155">6. 地址是运行时才知道</text>
+  <text x="329" y="550" font-size="10" fill="#475569">换一台机器、换一批设备，</text>
+  <text x="329" y="566" font-size="10" fill="#475569">清单就变，不能写死在驱动里</text>
+
+  <line x1="440" y1="178" x2="440" y2="190" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="440" y1="258" x2="440" y2="270" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="440" y1="338" x2="440" y2="350" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="440" y1="418" x2="440" y2="430" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="440" y1="498" x2="440" y2="510" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="317" y="588" width="246" height="34" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="329" y="603" font-size="10" fill="#5b21b6">收口：地址由上一手「告诉」内核，</text>
+  <text x="329" y="617" font-size="10" fill="#5b21b6">见 9.5 与 21.1 的对照</text>
+
+  <!-- ============ 栏 3：Cortex-M ============ -->
+  <rect x="590" y="68" width="290" height="562" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="590" y="68" width="290" height="36" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="590" y="92" width="290" height="12" fill="#ecfdf5"/>
+  <text x="735" y="91" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Cortex-M：单片机上电流程</text>
+
+  <rect x="602" y="112" width="266" height="66" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="614" y="132" font-size="11.5" font-weight="700" fill="#047857">1. 上电复位（硬件行为）</text>
+  <text x="614" y="150" font-size="10" fill="#475569">锁存复位状态、总线复位、</text>
+  <text x="614" y="166" font-size="10" fill="#b45309">外设时钟默认关，不是固件程序</text>
+
+  <rect x="602" y="192" width="266" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="614" y="212" font-size="11.5" font-weight="700" fill="#334155">2. 固定向量表取 SP / PC</text>
+  <text x="614" y="230" font-size="10" fill="#475569">第 0 字装入 SP，第 1 字是复位入口</text>
+  <text x="614" y="246" font-size="10" fill="#64748b">地址固定，无需先「发现」什么</text>
+
+  <rect x="602" y="272" width="266" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="614" y="292" font-size="11.5" font-weight="700" fill="#334155">3. 直接跑你的程序</text>
+  <text x="614" y="310" font-size="10" fill="#475569">Reset_Handler 到裸机程序 / RTOS</text>
+  <text x="614" y="326" font-size="10" fill="#64748b">没有 BIOS / UEFI，也没有 Bootloader 层</text>
+
+  <rect x="602" y="352" width="266" height="66" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="614" y="372" font-size="11.5" font-weight="700" fill="#047857">4. 地址出厂就写死</text>
+  <text x="614" y="390" font-size="10" fill="#475569">厂商在 RM0008 memory map 里定好</text>
+  <text x="614" y="406" font-size="10" fill="#b45309">上电不变，编译期就进立即数</text>
+
+  <rect x="602" y="432" width="266" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="614" y="452" font-size="11.5" font-weight="700" fill="#334155">5. 宏地址直接访问</text>
+  <text x="614" y="470" font-size="10" fill="#475569">#define GPIOA_BSRR 0x40010810</text>
+  <text x="614" y="486" font-size="10" fill="#64748b">volatile 指针 + ldr / str 读写 MMIO</text>
+
+  <rect x="602" y="512" width="266" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="614" y="532" font-size="11.5" font-weight="700" fill="#334155">6. 没有「上报」这一步</text>
+  <text x="614" y="550" font-size="10" fill="#475569">定时器、GPIO、UART 的基址</text>
+  <text x="614" y="566" font-size="10" fill="#475569">写代码时照手册硬编码即可</text>
+
+  <line x1="735" y1="178" x2="735" y2="190" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="735" y1="258" x2="735" y2="270" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="735" y1="338" x2="735" y2="350" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="735" y1="418" x2="735" y2="430" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="735" y1="498" x2="735" y2="510" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="602" y="588" width="266" height="34" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="614" y="603" font-size="10" fill="#065f46">收口：手册定义地址，程序直接访问，</text>
+  <text x="614" y="617" font-size="10" fill="#065f46">不需要固件做枚举上报</text>
+
+  <!-- ============ 底部结论 ============ -->
+  <rect x="20" y="642" width="860" height="58" rx="10" fill="#0f172a"/>
+  <text x="34" y="664" font-size="12" font-weight="700" fill="#ffffff">一句话：PC = UEFI 发现硬件并汇报 MMIO 位置给 OS；单片机 = 厂商手册预先定义地址，程序按手册直接访问。</text>
+  <text x="34" y="686" font-size="11" fill="#cbd5e1">易混点：单片机上电也有硬件初始化（锁存复位状态、总线、外设默认关闭），但那是芯片硬件的复位行为，不是 BIOS 程序、没有枚举上报。</text>
+</svg>
