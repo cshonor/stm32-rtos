@@ -40,6 +40,8 @@
 > 四协议对比收口见 [24.4](24-can-bus/24.4-四协议对比表.md)。
 > 再往里一层「AHB 和 APB 本身是什么、桥干什么、F103 上各挂谁」，看
 > [hardware/README §6.6](../hardware/README.md) 与 [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)。
+> 最底下一层「寄存器是载体、总线是通道」：三条访问路径与 `|=`/`&=~` 的反汇编对照，
+> 看 [hardware/README §6.7](../hardware/README.md) 与 [00.2 操作硬件的三个手段](00-mental-model/00.2-操作硬件的三个手段.md)。
 
 ---
 

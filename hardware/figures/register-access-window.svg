@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>寄存器是载体，总线是通道：三条访问路径与 |=/&amp;=~ 的读-改-写</title>
+  <desc>结构示意图，依据 RM0008 存储映射、AMBA 规范与本机 clang 23.1.0 交叉编译反汇编绘制，未上板实测。上半展示 CPU 访问寄存器的三条路径：无地址的内核通用寄存器、走 PPB 的内核内存映射寄存器、走 AHB/桥/APB 的 ST 外设寄存器；中部放大一个 32 位寄存器窗口里的三类位；下半对照 |=、&amp;=~、= 与 BSRR= 四种写法的真实反汇编。</desc>
+  <rect width="900" height="660" fill="#ffffff"/>
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#0f172a">寄存器是载体，总线是通道</text>
+  <text x="24" y="52" font-size="12" fill="#64748b">CPU 与片内外设交互 = 读写外设寄存器；总线只负责把读写请求送过去（结构示意，非实物照片）</text>
+
+  <!-- ===== 上半：三条路径 ===== -->
+  <rect x="20" y="66" width="860" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="88" font-size="13" font-weight="700" fill="#0f172a">一、CPU 面前有三条路，别只记「AHB / APB」</text>
+
+  <!-- CPU 框 -->
+  <rect x="34" y="100" width="96" height="142" rx="8" fill="#1e293b"/>
+  <text x="82" y="160" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">CPU</text>
+  <text x="82" y="182" font-size="10.5" fill="#cbd5e1" text-anchor="middle">Cortex-M3</text>
+  <text x="82" y="200" font-size="10.5" fill="#cbd5e1" text-anchor="middle">ldr / str</text>
+
+  <!-- 路径 1 -->
+  <rect x="152" y="100" width="222" height="62" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="164" y="120" font-size="12" font-weight="700" fill="#334155">① 内核通用寄存器</text>
+  <text x="164" y="138" font-size="10.5" fill="#475569">r0–r15、SP、LR、PC、xPSR</text>
+  <text x="164" y="153" font-size="10.5" fill="#b45309">无地址 · 指令操作数 / MRS·MSR</text>
+  <rect x="386" y="100" width="480" height="62" rx="7" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="398" y="120" font-size="11.5" fill="#334155">CPU 自己运算用，不经过地址总线，也不被总线矩阵路由</text>
+  <text x="398" y="140" font-size="11.5" fill="#64748b">这一层不属于 MMIO；「不走 APB/AHB」说的就是它</text>
+
+  <!-- 路径 2 -->
+  <rect x="152" y="168" width="222" height="62" rx="7" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="164" y="188" font-size="12" font-weight="700" fill="#6d28d9">② 内核内存映射寄存器</text>
+  <text x="164" y="206" font-size="10.5" fill="#475569">NVIC、SysTick、SCB、DHCSR</text>
+  <text x="164" y="221" font-size="10.5" fill="#6d28d9">有地址 · 走 PPB 0xE000E000 起</text>
+  <rect x="386" y="168" width="480" height="62" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="398" y="188" font-size="11.5" fill="#5b21b6">第三条路：私有外设总线 PPB，ARM 定义、全 Cortex-M 一致</text>
+  <text x="398" y="208" font-size="11.5" fill="#6d28d9">既不走 AHB 也不走 APB；同样用 ldr / str，判据是「有没有地址」</text>
+
+  <!-- 路径 3 -->
+  <rect x="152" y="236" width="222" height="18" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="164" y="249" font-size="11" font-weight="700" fill="#1d4ed8">③ ST 外设寄存器 → AHB → 桥 → APB</text>
+  <rect x="386" y="236" width="480" height="18" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="398" y="249" font-size="11" fill="#1e40af">0x4000_xxxx / 0x4001_xxxx / 0x4002_xxxx；厂商 memory map 定地址</text>
+  <!-- 箭头：每个线段单独一条 path，marker-end 才会逐段生效 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+    <path d="M130 131 L150 131"/>
+    <path d="M130 199 L150 199"/>
+    <path d="M130 245 L150 245"/>
+    <path d="M374 131 L384 131"/>
+    <path d="M374 199 L384 199"/>
+  </g>
+  <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#94a3b8"/></marker></defs>
+
+  <!-- ===== 中部：寄存器窗口 ===== -->
+  <rect x="20" y="272" width="860" height="146" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="34" y="294" font-size="13" font-weight="700" fill="#92400e">二、放大那个「寄存器窗口」：不是每一位都是能存住的触发器</text>
+  <text x="34" y="313" font-size="11" fill="#78350f">一个 32 位字里挤着三种位；软件看到的是同一条 ldr / str，硬件那端的行为完全不同</text>
+
+  <rect x="34" y="324" width="258" height="78" rx="7" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="46" y="344" font-size="11.5" font-weight="700" fill="#92400e">配置位（触发器，存得住）</text>
+  <text x="46" y="362" font-size="10.5" fill="#475569">CRL / CRH 的 MODE、CNF</text>
+  <text x="46" y="378" font-size="10.5" fill="#475569">写进去就一直保持到下次改写</text>
+  <text x="46" y="394" font-size="10.5" fill="#b45309">改它必须读-改-写，别抹掉邻位</text>
+
+  <rect x="302" y="324" width="258" height="78" rx="7" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="314" y="344" font-size="11.5" font-weight="700" fill="#92400e">状态位（只读，实时信号）</text>
+  <text x="314" y="362" font-size="10.5" fill="#475569">IDR 读引脚电平、SR 的 TXE</text>
+  <text x="314" y="378" font-size="10.5" fill="#475569">读的是硬件「此刻」的值</text>
+  <text x="314" y="394" font-size="10.5" fill="#b45309">写它往往无效或被忽略</text>
+
+  <rect x="570" y="324" width="296" height="78" rx="7" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="582" y="344" font-size="11.5" font-weight="700" fill="#92400e">命令位（写 1 触发一次动作）</text>
+  <text x="582" y="362" font-size="10.5" fill="#475569">W1C：EXTI_PR 写 1 是清标志</text>
+  <text x="582" y="378" font-size="10.5" fill="#475569">BSRR：写 1 置位/复位，写 0 不管</text>
+  <text x="582" y="394" font-size="10.5" fill="#b45309">对这类位用 |= / &amp;=~ 反而会误伤</text>
+
+  <!-- ===== 下半：四种写法反汇编对照 ===== -->
+  <rect x="20" y="428" width="860" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="450" font-size="13" font-weight="700" fill="#0f172a">三、为什么置位用 |=、清位用 &amp;=~：真实反汇编（clang 23.1.0, -Os, Cortex-M3）</text>
+
+  <rect x="34" y="460" width="832" height="26" rx="4" fill="#e2e8f0"/>
+  <text x="44" y="478" font-size="11" font-weight="700" fill="#334155">C 写法</text>
+  <text x="300" y="478" font-size="11" font-weight="700" fill="#334155">生成的指令</text>
+  <text x="600" y="478" font-size="11" font-weight="700" fill="#334155">其他 31 位会怎样</text>
+
+  <rect x="34" y="490" width="832" height="26" fill="#ffffff"/>
+  <text x="44" y="508" font-size="11" fill="#0f172a">RCC_APB2ENR |= (1u &lt;&lt; 2)</text>
+  <text x="300" y="508" font-size="11" fill="#15803d">ldr → orr → str</text>
+  <text x="600" y="508" font-size="11" fill="#15803d">原样保留（先读回旧值）</text>
+
+  <rect x="34" y="518" width="832" height="26" fill="#f1f5f9"/>
+  <text x="44" y="536" font-size="11" fill="#0f172a">GPIOA_CRL &amp;= ~(0xFu &lt;&lt; 20)</text>
+  <text x="300" y="536" font-size="11" fill="#15803d">ldr → bic → str</text>
+  <text x="600" y="536" font-size="11" fill="#15803d">原样保留（bic 只清掩码位）</text>
+
+  <rect x="34" y="546" width="832" height="26" fill="#fef2f2"/>
+  <text x="44" y="564" font-size="11" fill="#b91c1c">GPIOA_CRL = (0x2u &lt;&lt; 20)  ← 错</text>
+  <text x="300" y="564" font-size="11" fill="#b91c1c">mov + str（没有 ldr）</text>
+  <text x="600" y="564" font-size="11" fill="#b91c1c">全被写成 0，另 7 个引脚配置丢了</text>
+
+  <rect x="34" y="574" width="832" height="26" fill="#f0fdf4"/>
+  <text x="44" y="592" font-size="11" fill="#166534">GPIOA_BSRR = (1u &lt;&lt; 5)  ← 原子</text>
+  <text x="300" y="592" font-size="11" fill="#166534">mov + str（没有 ldr）</text>
+  <text x="600" y="592" font-size="11" fill="#166534">硬件只处理写 1 的位，写 0 无效</text>
+
+  <!-- ===== 底部收口 ===== -->
+  <rect x="20" y="620" width="860" height="30" rx="6" fill="#0f172a"/>
+  <text x="34" y="639" font-size="11.5" fill="#ffffff">收口：一次 str 写的是整个 32 位字；|= / &amp;=~ 的价值是「先读回、只改目标位、其余保留」，而 BSRR 靠硬件语义免去读这一步。</text>
+</svg>
