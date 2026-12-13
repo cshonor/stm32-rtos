@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>STM32 设备图鉴：哪一层有实物照片，哪一层没有</title>
+  <desc>左半是能拍照的实物层：开发板、MCU 封装、晶振、LED 按键、外置模块与仪器；右半是 MCU 硅片内部的片内外设层：CPU、NVIC、SysTick、总线以及 GPIO、USART、SPI、I2C、TIM、ADC、DMA 等，它们没有独立封装与引脚，只能画结构框图。</desc>
+
+  <rect x="0" y="0" width="900" height="700" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="26" y="34" font-size="21" font-weight="700" fill="#0f172a">STM32「设备」图鉴：哪一层有照片，哪一层没有</text>
+  <text x="26" y="56" font-size="12" fill="#475569">ADC / 定时器 / 串口不是能拿在手上的零件，是芯片内部的电路模块</text>
+  <rect x="688" y="20" width="186" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="781" y="39" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">hardware/figures · 图鉴 ①</text>
+
+  <!-- ============ ① 能拍照的实物层 ============ -->
+  <rect x="20" y="76" width="350" height="430" rx="10" fill="#f6faff" stroke="#bfdbfe"/>
+  <text x="36" y="100" font-size="14" font-weight="700" fill="#1d4ed8">① 能拍照的实物层（有封装、有引脚）</text>
+  <text x="36" y="118" font-size="11" fill="#475569">你上次给我的 F103 板卡照片，就在这一层</text>
+
+  <rect x="36" y="132" width="318" height="62" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="48" y="153" font-size="13" font-weight="700" fill="#1e3a8a">开发板 NUCLEO-F103RB</text>
+  <text x="48" y="171" font-size="10.5" fill="#475569">已有 ①–⑪ 编号标注照</text>
+  <text x="48" y="186" font-size="10" fill="#64748b">nucleo-f103rb-board-annotated.jpg</text>
+
+  <rect x="36" y="202" width="318" height="62" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="48" y="223" font-size="13" font-weight="700" fill="#1e3a8a">MCU 芯片 U5（LQFP64 封装）</text>
+  <text x="48" y="241" font-size="10.5" fill="#475569">STM32F103RBT6 · 128 KB Flash / 72 MHz</text>
+  <text x="48" y="256" font-size="10" fill="#64748b">拍到的只有黑色封装与丝印，内部看不见</text>
+
+  <rect x="36" y="272" width="318" height="62" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="48" y="293" font-size="13" font-weight="700" fill="#1e3a8a">板上分立元件</text>
+  <text x="48" y="311" font-size="10.5" fill="#475569">晶振 X1（8 MHz HSE）、LD2=PA5、B1=PC13</text>
+  <text x="48" y="326" font-size="10" fill="#64748b">排针、稳压、复位键，见 hardware/README ①–⑪</text>
+
+  <rect x="36" y="342" width="318" height="62" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="48" y="363" font-size="13" font-weight="700" fill="#1e3a8a">外置模块与仪器（独立器件）</text>
+  <text x="48" y="381" font-size="10.5" fill="#475569">ADS1115 模块、OLED、传感器、ST-Link</text>
+  <text x="48" y="396" font-size="10" fill="#64748b">逻辑分析仪、示波器——这些才有实拍图</text>
+
+  <rect x="36" y="412" width="318" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="48" y="433" font-size="13" font-weight="700" fill="#1e3a8a">这一层的共同点</text>
+  <text x="48" y="451" font-size="10.5" fill="#475569">能拿在手上、看得见引脚编号、有型号丝印</text>
+  <text x="48" y="466" font-size="10" fill="#64748b">→ 才谈得上「实物照片」</text>
+
+  <text x="36" y="494" font-size="10" fill="#64748b">仓库现状：实物照片只有 1 张（F103 板卡）；其余器件照片待补。</text>
+
+  <!-- ============ ② 片内外设层 ============ -->
+  <rect x="386" y="76" width="494" height="430" rx="10" fill="#faf5ff" stroke="#ddd6fe"/>
+  <text x="402" y="100" font-size="14" font-weight="700" fill="#6d28d9">② 只能画框图的片内外设层（在硅片里）</text>
+  <text x="402" y="118" font-size="11" fill="#475569">拆开芯片，也找不到一个叫「ADC」的零件</text>
+
+  <rect x="404" y="132" width="458" height="276" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="418" y="152" font-size="11" font-weight="700" fill="#5b21b6">ARM Cortex-M3 内核（地址全系列一致）</text>
+
+  <rect x="418" y="160" width="138" height="46" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="487" y="180" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">CPU</text>
+  <text x="487" y="196" font-size="10" fill="#7c3aed" text-anchor="middle">取指 / 运算</text>
+
+  <rect x="562" y="160" width="138" height="46" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="631" y="180" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">NVIC</text>
+  <text x="631" y="196" font-size="10" fill="#7c3aed" text-anchor="middle">中断控制器</text>
+
+  <rect x="706" y="160" width="142" height="46" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="777" y="180" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">SysTick</text>
+  <text x="777" y="196" font-size="10" fill="#7c3aed" text-anchor="middle">0xE000E010 · 24 位</text>
+
+  <rect x="418" y="216" width="430" height="34" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="633" y="237" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">AHB / APB1 / APB2 总线矩阵 —— RCC 管每个外设的时钟开关</text>
+
+  <text x="418" y="266" font-size="11" font-weight="700" fill="#5b21b6">ST 厂商外设（用前要先在 RCC 开时钟，见 21.2）</text>
+
+  <!-- 外设格子 5 列 x 3 行 -->
+  <g font-size="10.5" font-weight="600" fill="#4c1d95" text-anchor="middle">
+    <rect x="418" y="274" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="459" y="297">GPIO</text>
+    <rect x="506" y="274" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="547" y="297">USART</text>
+    <rect x="594" y="274" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="635" y="297">SPI</text>
+    <rect x="682" y="274" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="723" y="297">I²C</text>
+    <rect x="770" y="274" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="811" y="297">CAN</text>
+
+    <rect x="418" y="318" width="82" height="38" rx="5" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/><text x="459" y="341">TIM2/3</text>
+    <rect x="506" y="318" width="82" height="38" rx="5" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/><text x="547" y="341">ADC1</text>
+    <rect x="594" y="318" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="635" y="341">DAC</text>
+    <rect x="682" y="318" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="723" y="341">DMA</text>
+    <rect x="770" y="318" width="82" height="38" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="811" y="341">EXTI</text>
+
+    <rect x="418" y="362" width="82" height="30" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="459" y="382">RTC</text>
+    <rect x="506" y="362" width="82" height="30" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="547" y="382">IWDG</text>
+    <rect x="594" y="362" width="82" height="30" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="635" y="382">USB</text>
+    <rect x="682" y="362" width="82" height="30" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="723" y="382">RCC</text>
+    <rect x="770" y="362" width="82" height="30" rx="5" fill="#faf5ff" stroke="#ddd6fe"/><text x="811" y="382">PWR</text>
+  </g>
+  <text x="418" y="398" font-size="10" fill="#7c3aed">淡紫加粗两格 = 本套另配了结构框图；其余靠各章正文与寄存器表</text>
+
+  <text x="404" y="424" font-size="10.5" fill="#6d28d9">以上每一个：无独立封装、无引脚、无照片 —— 只有寄存器地址 + 结构框图。</text>
+  <text x="404" y="444" font-size="10.5" fill="#6d28d9">它们的「长相」，就是数据手册里那张 block diagram。</text>
+  <text x="404" y="470" font-size="10" fill="#64748b">19.5 原话：TIM2/TIM3 是 ⑨ 芯片内部的片内外设，板上没有对应的独立芯片。</text>
+  <text x="404" y="488" font-size="10" fill="#64748b">21.2 补一句：这些格子默认没电，RCC 不开时钟，写寄存器也不理你。</text>
+
+  <!-- ============ 分界说明条 ============ -->
+  <rect x="20" y="516" width="860" height="40" rx="8" fill="#0f172a"/>
+  <text x="450" y="541" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">分界线：左层是「买得到、拍得到」的器件；右层是「配寄存器才存在」的功能模块 —— 别拿照片去找 ADC</text>
+
+  <!-- ============ 三列：读笔记该看哪张图 ============ -->
+  <rect x="20" y="568" width="278" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="590" font-size="12" font-weight="700" fill="#0f172a">想认长相</text>
+  <text x="34" y="608" font-size="10.5" fill="#475569">→ 实物照片：F103 ①–⑪ 标注图（已有）</text>
+  <text x="34" y="624" font-size="10.5" fill="#475569">其余器件照片待补，见 hardware/README §0</text>
+  <text x="34" y="639" font-size="10" fill="#64748b">参照上次：你给照片，我编号标注后入库</text>
+
+  <rect x="310" y="568" width="278" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="324" y="590" font-size="12" font-weight="700" fill="#0f172a">想懂工作原理</text>
+  <text x="324" y="608" font-size="10.5" fill="#475569">→ 结构框图：本套 ADC / TIM 两张</text>
+  <text x="324" y="624" font-size="10.5" fill="#475569">+ 已有 f103-clock-sources-overview.svg</text>
+  <text x="324" y="639" font-size="10" fill="#64748b">信号怎么流、寄存器卡在哪一级</text>
+
+  <rect x="600" y="568" width="280" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="614" y="590" font-size="12" font-weight="700" fill="#0f172a">想会写代码配置</text>
+  <text x="614" y="608" font-size="10.5" fill="#475569">→ 各章正文 + 代码自测的寄存器宏</text>
+  <text x="614" y="624" font-size="10.5" fill="#475569">例：5.3 的 ADC1_CR2 / ADC1_SR</text>
+  <text x="614" y="639" font-size="10" fill="#64748b">图只解决「它是什么」，不替代手册</text>
+
+  <text x="26" y="674" font-size="10.5" fill="#475569">名称辨误：ADC = Analog-to-Digital Converter，模数 / A-D 转换器，模拟电压 → 数字读数（不是「模电数电转换器」）；</text>
+  <text x="26" y="690" font-size="10.5" fill="#475569">ADS 是 TI 家 ADC 芯片的型号前缀（ADS1115 等），不是外设名；DAC 才是反方向（数字 → 模拟）。</text>
+</svg>
