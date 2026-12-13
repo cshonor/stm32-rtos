@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>一颗外部晶振长什么样：实物外形、电路符号与皮尔斯振荡电路</title>
+  <desc>结构示意，非实物照片。左栏画常见的 HC-49/S 金属壳两脚晶振（外壳刻 8.000）与贴片晶振外形；中栏给原理图符号和 STM32 HSE 的典型皮尔斯振荡电路：芯片内部反相放大器加反馈电阻 Rf，外部晶振跨接 OSC_IN / OSC_OUT，两颗负载电容 CL1 / CL2 到地；右栏收准六条要点：石英靠压电效应做高 Q 谐振体、单独一颗晶体不会自己出方波、负载电容决定频率微调与起振、要等 HSERDY、精度 ±20 ppm 量级等。底部一句话：晶振只负责稳，要变成时钟得靠内部振荡电路与外接负载电容。</desc>
+  <rect width="900" height="640" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset="0.35" stop-color="#e2e8f0"/>
+      <stop offset="0.6" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+
+  <text x="24" y="30" font-size="19" font-weight="700" fill="#0f172a">一颗外部晶振长什么样：实物、符号、振荡电路</text>
+  <text x="24" y="52" font-size="12" fill="#64748b">封装外形依据常见 HC-49/S 与贴片晶振画法，电路依据 STM32F1 数据手册 HSE 外部晶振典型应用；结构示意、非实物照片，未上板实测</text>
+
+  <!-- ============ 左：实物层 ============ -->
+  <rect x="20" y="70" width="270" height="490" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="20" y="70" width="270" height="36" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="94" width="270" height="12" fill="#eff6ff"/>
+  <text x="155" y="93" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">① 实物层：能拍照的元件</text>
+
+  <!-- HC-49/S 金属壳 -->
+  <rect x="112" y="126" width="86" height="168" rx="43" fill="url(#metal)" stroke="#475569" stroke-width="2"/>
+  <rect x="120" y="134" width="70" height="152" rx="35" fill="none" stroke="#f1f5f9" stroke-width="1.5" opacity="0.8"/>
+  <text x="155" y="212" font-size="17" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 155 212)">8.000</text>
+  <line x1="134" y1="294" x2="134" y2="326" stroke="#94a3b8" stroke-width="5"/>
+  <line x1="176" y1="294" x2="176" y2="326" stroke="#94a3b8" stroke-width="5"/>
+  <text x="155" y="346" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">HC-49/S 金属壳（直插两脚）</text>
+  <text x="155" y="364" font-size="10.5" fill="#475569" text-anchor="middle">壳上刻的 8.000 = 8.000 MHz</text>
+  <text x="155" y="381" font-size="10" fill="#64748b" text-anchor="middle">两个引脚无极性，不分正负</text>
+
+  <!-- 贴片晶振 -->
+  <rect x="112" y="404" width="86" height="52" rx="5" fill="#334155" stroke="#0f172a"/>
+  <rect x="106" y="412" width="10" height="12" rx="2" fill="#cbd5e1"/>
+  <rect x="106" y="436" width="10" height="12" rx="2" fill="#cbd5e1"/>
+  <rect x="194" y="412" width="10" height="12" rx="2" fill="#cbd5e1"/>
+  <rect x="194" y="436" width="10" height="12" rx="2" fill="#cbd5e1"/>
+  <text x="155" y="435" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">8.000</text>
+  <text x="155" y="478" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">贴片封装（3225 / 5032，4 焊盘）</text>
+  <text x="155" y="496" font-size="10.5" fill="#475569" text-anchor="middle">同一颗石英片，只是封装不同</text>
+
+  <rect x="34" y="512" width="242" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="46" y="527" font-size="10.5" font-weight="700" fill="#1e40af">板卡照里的 ④ X1 就是这一颗</text>
+  <text x="46" y="541" font-size="10" fill="#475569">银色椭圆金属壳，旁边丝印 X1</text>
+
+  <!-- ============ 中：符号与电路 ============ -->
+  <rect x="304" y="70" width="290" height="490" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="304" y="70" width="290" height="36" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="304" y="94" width="290" height="12" fill="#f0fdf4"/>
+  <text x="449" y="93" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">② 原理图符号 + 典型接法</text>
+
+  <!-- 晶振电路符号 -->
+  <line x1="336" y1="148" x2="386" y2="148" stroke="#334155" stroke-width="1.8"/>
+  <line x1="386" y1="134" x2="386" y2="162" stroke="#334155" stroke-width="2.5"/>
+  <rect x="392" y="136" width="52" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <line x1="450" y1="134" x2="450" y2="162" stroke="#334155" stroke-width="2.5"/>
+  <line x1="450" y1="148" x2="560" y2="148" stroke="#334155" stroke-width="1.8"/>
+  <text x="449" y="184" font-size="10.5" fill="#475569" text-anchor="middle">两片电极夹一片石英：XTAL 符号</text>
+
+  <!-- 皮尔斯振荡电路：外部晶振跨 OSC_IN / OSC_OUT -->
+  <text x="316" y="206" font-size="11" font-weight="700" fill="#334155">板级（芯片外）</text>
+  <line x1="370" y1="270" x2="370" y2="222" stroke="#334155" stroke-width="1.8"/>
+  <line x1="370" y1="222" x2="428" y2="222" stroke="#334155" stroke-width="1.8"/>
+  <!-- 晶振符号（水平） -->
+  <line x1="428" y1="212" x2="428" y2="232" stroke="#334155" stroke-width="2.5"/>
+  <rect x="434" y="214" width="40" height="16" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <line x1="480" y1="212" x2="480" y2="232" stroke="#334155" stroke-width="2.5"/>
+  <line x1="480" y1="222" x2="530" y2="222" stroke="#334155" stroke-width="1.8"/>
+  <line x1="530" y1="222" x2="530" y2="270" stroke="#334155" stroke-width="1.8"/>
+  <text x="454" y="205" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">8 MHz</text>
+
+  <!-- 负载电容 CL1 / CL2 -->
+  <line x1="370" y1="270" x2="330" y2="270" stroke="#334155" stroke-width="1.8"/>
+  <line x1="330" y1="270" x2="330" y2="348" stroke="#334155" stroke-width="1.8"/>
+  <line x1="316" y1="348" x2="344" y2="348" stroke="#334155" stroke-width="2.5"/>
+  <line x1="316" y1="358" x2="344" y2="358" stroke="#334155" stroke-width="2.5"/>
+  <line x1="330" y1="358" x2="330" y2="382" stroke="#334155" stroke-width="1.8"/>
+  <line x1="320" y1="382" x2="340" y2="382" stroke="#334155" stroke-width="2"/>
+  <line x1="324" y1="388" x2="336" y2="388" stroke="#334155" stroke-width="2"/>
+  <line x1="328" y1="394" x2="332" y2="394" stroke="#334155" stroke-width="2"/>
+  <text x="330" y="410" font-size="10" fill="#475569" text-anchor="middle">CL1</text>
+
+  <line x1="530" y1="270" x2="570" y2="270" stroke="#334155" stroke-width="1.8"/>
+  <line x1="570" y1="270" x2="570" y2="348" stroke="#334155" stroke-width="1.8"/>
+  <line x1="556" y1="348" x2="584" y2="348" stroke="#334155" stroke-width="2.5"/>
+  <line x1="556" y1="358" x2="584" y2="358" stroke="#334155" stroke-width="2.5"/>
+  <line x1="570" y1="358" x2="570" y2="382" stroke="#334155" stroke-width="1.8"/>
+  <line x1="560" y1="382" x2="580" y2="382" stroke="#334155" stroke-width="2"/>
+  <line x1="564" y1="388" x2="576" y2="388" stroke="#334155" stroke-width="2"/>
+  <line x1="568" y1="394" x2="572" y2="394" stroke="#334155" stroke-width="2"/>
+  <text x="570" y="410" font-size="10" fill="#475569" text-anchor="middle">CL2</text>
+
+  <!-- 芯片内部虚线框 -->
+  <rect x="350" y="264" width="200" height="176" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="450" y="432" font-size="10" fill="#64748b" text-anchor="middle">虚线框内 = 芯片内部（HSE 振荡电路）</text>
+  <text x="370" y="260" font-size="10" font-weight="700" fill="#1d4ed8">OSC_IN</text>
+  <text x="530" y="260" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="end">OSC_OUT</text>
+
+  <!-- 反相放大器 -->
+  <line x1="370" y1="270" x2="370" y2="330" stroke="#334155" stroke-width="1.8"/>
+  <path d="M 402 306 L 402 354 L 450 330 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <circle cx="455" cy="330" r="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="460" y1="330" x2="530" y2="330" stroke="#334155" stroke-width="1.8"/>
+  <line x1="530" y1="330" x2="530" y2="270" stroke="#334155" stroke-width="1.8"/>
+  <text x="418" y="374" font-size="9.5" fill="#475569" text-anchor="middle">反相放大器</text>
+
+  <!-- Rf 反馈电阻 -->
+  <line x1="370" y1="300" x2="370" y2="290" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="370" y1="290" x2="418" y2="290" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="418" y="282" width="44" height="16" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="462" y1="290" x2="530" y2="290" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="530" y1="290" x2="530" y2="300" stroke="#64748b" stroke-width="1.4"/>
+  <text x="440" y="278" font-size="9.5" fill="#64748b" text-anchor="middle">Rf（兆欧级）</text>
+
+  <rect x="316" y="450" width="266" height="96" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="328" y="470" font-size="11" font-weight="700" fill="#15803d">一个完整的振荡器 = 四件套</text>
+  <text x="328" y="489" font-size="10.5" fill="#475569">① 石英晶体（高 Q 谐振体，定频率）</text>
+  <text x="328" y="506" font-size="10.5" fill="#475569">② 芯片内反相放大器（补能量）</text>
+  <text x="328" y="523" font-size="10.5" fill="#475569">③ Rf 反馈电阻（偏置在线性区）</text>
+  <text x="328" y="540" font-size="10.5" fill="#475569">④ CL1 / CL2 负载电容（定负载、稳起振）</text>
+
+  <!-- ============ 右：收准 ============ -->
+  <rect x="608" y="70" width="272" height="490" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="608" y="70" width="272" height="36" rx="10" fill="#fefce8" stroke="#fde68a"/>
+  <rect x="608" y="94" width="272" height="12" fill="#fefce8"/>
+  <text x="744" y="93" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">③ 六条收准（别叫错名字）</text>
+
+  <rect x="622" y="116" width="244" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="634" y="136" font-size="11" font-weight="700" fill="#334155">1. 石英晶体 ≠ 振荡器</text>
+  <text x="634" y="153" font-size="10.5" fill="#475569">靠压电效应做高 Q 谐振体，本身</text>
+  <text x="634" y="169" font-size="10.5" fill="#475569">不会自己产生方波时钟</text>
+
+  <rect x="622" y="186" width="244" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="634" y="206" font-size="11" font-weight="700" fill="#334155">2. 频率由晶体切型/厚度定</text>
+  <text x="634" y="223" font-size="10.5" fill="#475569">8.000 印在壳上；软件改不出别的</text>
+  <text x="634" y="239" font-size="10.5" fill="#475569">频率，只能选源 / 倍频 / 分频</text>
+
+  <rect x="622" y="256" width="244" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="634" y="276" font-size="11" font-weight="700" fill="#334155">3. 负载电容不是可省的小件</text>
+  <text x="634" y="293" font-size="10.5" fill="#475569">CL 不匹配会偏频、甚至不起振；</text>
+  <text x="634" y="309" font-size="10.5" fill="#475569">这是 21.1 技术债里的一条</text>
+
+  <rect x="622" y="326" width="244" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="634" y="346" font-size="11" font-weight="700" fill="#334155">4. 起振要几毫秒</text>
+  <text x="634" y="363" font-size="10.5" fill="#475569">所以上电默认 HSI 8 MHz 保底，</text>
+  <text x="634" y="379" font-size="10.5" fill="#475569">开 HSE 后必须等 HSERDY</text>
+
+  <rect x="622" y="396" width="244" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="634" y="416" font-size="11" font-weight="700" fill="#334155">5. 准是它唯一的卖点</text>
+  <text x="634" y="433" font-size="10.5" fill="#475569">±20 ppm 量级 vs HSI ±1%，差</text>
+  <text x="634" y="449" font-size="10.5" fill="#475569">约 500 倍；UART / USB 靠它</text>
+
+  <rect x="622" y="466" width="244" height="80" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="634" y="486" font-size="11" font-weight="700" fill="#1e40af">6. 两个引脚，不是一根线</text>
+  <text x="634" y="503" font-size="10.5" fill="#475569">OSC_IN / OSC_OUT 是芯片引脚；</text>
+  <text x="634" y="520" font-size="10.5" fill="#475569">晶振跨接在两者之间，不是串</text>
+  <text x="634" y="537" font-size="10.5" fill="#475569">进某一根线里，也不是供电脚</text>
+
+  <!-- 底部 -->
+  <rect x="20" y="574" width="860" height="52" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="34" y="596" font-size="11.5" font-weight="700" fill="#1e40af">一句话：晶振只负责「稳」；要变成时钟，得靠芯片内部振荡电路 + 外接两颗负载电容，出来的方波从 OSC_IN 送进 RCC 的 HSE 这一路</text>
+  <text x="34" y="614" font-size="10.5" fill="#475569">对应笔记：21.1「四个时钟源」与「从 HSE 8 MHz 到 72 MHz」；板卡实物特写见 hardware/figures/quartz-crystal-x1-closeup.jpg。</text>
+</svg>
