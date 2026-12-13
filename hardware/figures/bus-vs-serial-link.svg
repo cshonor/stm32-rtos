@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>STM32 两层通信：片内走 AHB/APB 总线，出芯片才走串行协议</title>
+  <desc>上半是一条横向链路：CPU 内核发起访存，经 AHB 与 APB 桥（RCC 时钟门控）到片内控制器 USART1/SPI1/I2C1/bxCAN 的寄存器，再经 GPIO 引脚把信号引出芯片，与板上的外部芯片对话。中间竖虚线是芯片边界。下半三块：控制器是两层之间的桥梁（写 DR 是总线事务，逐位移出 TX 是串行协议）；总线之外还有 TIM TRGO 触发 ADC、ADC 到 DMA 请求、外设 IRQ 到 NVIC 这类专用信号线；以及串口不能当四种协议的统称。</desc>
+
+  <rect x="0" y="0" width="900" height="760" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="26" y="34" font-size="21" font-weight="700" fill="#0f172a">两层通信：片内走总线，出芯片才走串行协议</text>
+  <text x="26" y="56" font-size="12" fill="#475569">CPU 经 AHB/APB 读写控制器寄存器；控制器再把字节逐位从引脚移出去</text>
+  <rect x="686" y="20" width="188" height="28" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="780" y="39" font-size="11" font-weight="600" fill="#6d28d9" text-anchor="middle">hardware/figures · 图鉴 ④</text>
+
+  <!-- ============ 片内层底色 ============ -->
+  <rect x="20" y="76" width="600" height="330" rx="10" fill="#faf5ff" stroke="#ddd6fe"/>
+  <text x="36" y="100" font-size="14" font-weight="700" fill="#6d28d9">内层：片内总线（MCU 硅片内部，外人进不来）</text>
+  <text x="36" y="118" font-size="11" fill="#475569">并行的地址／数据事务，按内存地址路由，一条指令读写一个寄存器</text>
+
+  <!-- ============ 板级层底色 ============ -->
+  <rect x="640" y="76" width="240" height="330" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="656" y="100" font-size="14" font-weight="700" fill="#c2410c">外层：板级串行协议</text>
+  <text x="656" y="118" font-size="11" fill="#475569">逐 bit 移位，按帧／节拍走</text>
+
+  <!-- ============ 四个链路节点 ============ -->
+  <rect x="36" y="136" width="118" height="86" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="95" y="162" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">CPU 内核</text>
+  <text x="95" y="182" font-size="10.5" fill="#475569" text-anchor="middle">跑你的 C 代码</text>
+  <text x="95" y="199" font-size="10.5" fill="#475569" text-anchor="middle">发起 LDR / STR</text>
+  <text x="95" y="214" font-size="10" fill="#64748b" text-anchor="middle">Cortex-M3</text>
+
+  <rect x="182" y="136" width="150" height="86" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="257" y="162" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">AHB / APB 桥</text>
+  <text x="257" y="182" font-size="10.5" fill="#475569" text-anchor="middle">总线矩阵按地址路由</text>
+  <text x="257" y="199" font-size="10.5" fill="#475569" text-anchor="middle">APB1 36M / APB2 72M</text>
+  <text x="257" y="214" font-size="10" fill="#64748b" text-anchor="middle">RCC 门控在这层之后</text>
+
+  <rect x="360" y="136" width="212" height="86" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="466" y="160" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">片内控制器（桥梁）</text>
+  <text x="466" y="179" font-size="10.5" fill="#475569" text-anchor="middle">USART1 / SPI1 / I2C1 / bxCAN</text>
+  <text x="466" y="196" font-size="10.5" fill="#475569" text-anchor="middle">各有寄存器组：DR / SR / CR / BRR</text>
+  <text x="466" y="213" font-size="10" fill="#6d28d9" text-anchor="middle">一端接总线，一端接引脚</text>
+
+  <rect x="656" y="136" width="208" height="86" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="760" y="160" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">GPIO 引脚 → 外部芯片</text>
+  <text x="760" y="179" font-size="10.5" fill="#475569" text-anchor="middle">TX/RX、SCK/MOSI/MISO、SCL/SDA</text>
+  <text x="760" y="196" font-size="10.5" fill="#475569" text-anchor="middle">CAN_H/CAN_L（经收发器）</text>
+  <text x="760" y="213" font-size="10" fill="#64748b" text-anchor="middle">传感器 / Flash / GPS / ECU</text>
+
+  <!-- 链路箭头 -->
+  <g stroke="#7c3aed" stroke-width="2" fill="none">
+    <path d="M154 179 H180"/>
+    <path d="M332 179 H358"/>
+  </g>
+  <g fill="#7c3aed">
+    <path d="M180 179 l-8 -4 v8 z"/>
+    <path d="M358 179 l-8 -4 v8 z"/>
+  </g>
+  <line x1="572" y1="179" x2="656" y2="179" stroke="#ea580c" stroke-width="2"/>
+  <path d="M656 179 l-8 -4 v8 z" fill="#ea580c"/>
+
+  <!-- 芯片边界竖虚线 -->
+  <line x1="630" y1="76" x2="630" y2="406" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="600" y="240" width="60" height="20" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="630" y="254" font-size="10" font-weight="600" fill="#c2410c" text-anchor="middle">芯片边界</text>
+
+  <!-- 两段标注 -->
+  <rect x="36" y="248" width="536" height="62" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="50" y="270" font-size="12" font-weight="700" fill="#4c1d95">这一段：CPU 与外设之间 → MMIO 总线事务</text>
+  <text x="50" y="289" font-size="10.5" fill="#475569">写 USART1-&gt;DR 和写 SRAM 是同一类操作；地址落在 0x4001_3804 由总线矩阵路由</text>
+  <text x="50" y="304" font-size="10" fill="#64748b">外设之间不互相读写寄存器，总线的两端永远是 CPU（或 DMA）与某个外设</text>
+
+  <rect x="656" y="248" width="208" height="62" rx="8" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="668" y="270" font-size="12" font-weight="700" fill="#9a3412">这一段：控制器与对端</text>
+  <text x="668" y="289" font-size="10.5" fill="#475569">串行协议：起始位／时钟线／</text>
+  <text x="668" y="304" font-size="10.5" fill="#475569">地址／报文 ID 都在这层</text>
+
+  <!-- 控制器桥梁说明 -->
+  <rect x="36" y="326" width="844" height="62" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="50" y="348" font-size="12" font-weight="700" fill="#4c1d95">控制器 = 两层之间的翻译器：一次写 DR，两层各走一半</text>
+  <text x="50" y="367" font-size="10.5" fill="#475569">CPU 用 AHB/APB 把一字节写进 USART1-&gt;DR（并行、一次完成）→ 控制器硬件自动加起始位／停止位 → 按波特率逐位从 TX 引脚移出</text>
+  <text x="50" y="382" font-size="10" fill="#64748b">所以不是「总线 vs 串口」二选一，而是同一趟数据的前半程与后半程；协议／硬件外设／信号线三层见 21.2</text>
+
+  <!-- ============ 下半三块 ============ -->
+  <rect x="20" y="420" width="286" height="196" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="36" y="444" font-size="13" font-weight="700" fill="#15803d">总线之外：专用信号线</text>
+  <text x="36" y="462" font-size="10.5" fill="#475569">片内外设协作不走总线、也不是串行协议</text>
+  <rect x="36" y="474" width="254" height="126" rx="8" fill="#ffffff" stroke="#bbf7d0"/>
+  <text x="48" y="495" font-size="10.5" fill="#475569">TIM TRGO → 触发 ADC 转换</text>
+  <text x="48" y="514" font-size="10.5" fill="#475569">ADC EOC → DMA 请求 → 搬结果</text>
+  <text x="48" y="533" font-size="10.5" fill="#475569">外设 IRQ → NVIC 中断请求线</text>
+  <text x="48" y="552" font-size="10.5" fill="#475569">DMA 也有独立的总线主控端口</text>
+  <text x="48" y="575" font-size="10" fill="#64748b">一条硬件触发／请求线，不是帧</text>
+  <text x="48" y="590" font-size="10" fill="#64748b">实例见 19.5 的「定时器 + DMA」</text>
+
+  <rect x="320" y="420" width="286" height="196" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="336" y="444" font-size="13" font-weight="700" fill="#1d4ed8">「串口」不是统称</text>
+  <text x="336" y="462" font-size="10.5" fill="#475569">中文口语里「串口」特指异步 UART</text>
+  <rect x="336" y="474" width="254" height="126" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="348" y="495" font-size="10.5" fill="#475569">串口 = UART/USART：异步、无时钟线</text>
+  <text x="348" y="514" font-size="10.5" fill="#475569">SPI / I²C：同步串行，有 SCK / SCL</text>
+  <text x="348" y="533" font-size="10.5" fill="#475569">CAN：差分、多主机、报文 ID 仲裁</text>
+  <text x="348" y="552" font-size="10.5" fill="#475569">四者合称：串行通信接口／板级总线</text>
+  <text x="348" y="575" font-size="10" fill="#64748b">本仓口径：21.2 / 23.1 把「串口」</text>
+  <text x="348" y="590" font-size="10" fill="#64748b">只留给 UART（USART 异步模式）</text>
+
+  <rect x="620" y="420" width="260" height="196" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="636" y="444" font-size="13" font-weight="700" fill="#b91c1c">三处最容易说错</text>
+  <rect x="636" y="458" width="228" height="142" rx="8" fill="#ffffff" stroke="#fecaca"/>
+  <text x="648" y="479" font-size="10.5" fill="#475569">1. 片内外设「彼此通信」</text>
+  <text x="648" y="496" font-size="10" fill="#64748b">   实际是 CPU 经总线分别访问</text>
+  <text x="648" y="516" font-size="10.5" fill="#475569">2. 把四种协议都叫「串口」</text>
+  <text x="648" y="533" font-size="10" fill="#64748b">   只有 UART 是异步串口</text>
+  <text x="648" y="553" font-size="10.5" fill="#475569">3. 把 AHB/APB 与四协议并列</text>
+  <text x="648" y="570" font-size="10" fill="#64748b">   一个片内，一个出芯片</text>
+  <text x="648" y="590" font-size="10" fill="#64748b">   不在同一层级，见 23.1 / 24.4</text>
+
+  <!-- 底栏 -->
+  <rect x="20" y="632" width="860" height="104" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="36" y="656" font-size="12" font-weight="700" fill="#0f172a">一句话收口</text>
+  <text x="36" y="677" font-size="11" fill="#475569">片内：CPU（或 DMA）经 AHB/APB 总线读写片内外设的寄存器；出芯片：这些控制器把数据按 UART / SPI / I²C / CAN 的</text>
+  <text x="36" y="695" font-size="11" fill="#475569">规则逐位送到引脚上，和别的芯片对话。控制器本身也是片内外设，也要靠总线配置——它是两层之间的桥。</text>
+  <text x="36" y="718" font-size="10" fill="#64748b">结构示意，非实物照片；依据 RM0008 / STM32F103xB 数据手册与本仓 21.2 / 23.1 / 24.4 既有结论绘制，未上板实测。</text>
+</svg>

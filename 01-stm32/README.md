@@ -34,6 +34,10 @@
 > TIM2 结构框图嵌在 [19.5 通用定时器](19-systick-and-timer/19.5-通用定时器TIM2TIM3.md)，
 > 时钟树图嵌在 [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)；集中索引与「实物照片怎么补」见
 > [hardware/README §6](../hardware/README.md)。
+>
+> 图鉴回答「它是什么」；想知道「片内走总线、出芯片才走 UART/SPI/I²C/CAN」这条**通信分层**，
+> 看 [hardware/README §6.5](../hardware/README.md) 的两层链路图与三处辨误，
+> 四协议对比收口见 [24.4](24-can-bus/24.4-四协议对比表.md)。
 
 ---
 
