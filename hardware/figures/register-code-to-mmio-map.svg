@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="640" viewBox="0 0 900 640" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>寄存器版 USART1 代码到 MMIO 地址与知识点的映射</title>
+  <desc>把 SystemClock_72MHz 与 USART1 初始化、发送的每一行代码，映射到外设寄存器地址、所属总线，以及对应的 RCC / MMIO / APB / 分频知识点；底部列出三处常见写错。</desc>
+  <rect x="0" y="0" width="900" height="640" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#1a2b45">一行代码 → 一个 MMIO 地址 → 一个知识点</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#5b6b82">STM32F103 / USART1 / 9600，寄存器版；地址来自 RM0008 memory map，示意非上板实测</text>
+
+  <!-- 前提条 -->
+  <rect x="24" y="72" width="852" height="46" rx="8" fill="#eef3fb" stroke="#b9cbe6"/>
+  <text x="40" y="93" font-size="14" font-weight="700" fill="#1a2b45">前提：SystemClock_72MHz()</text>
+  <text x="40" y="111" font-size="12.5" fill="#33445e">HSE 8M → PLL ×9 → SYSCLK 72M → APB1 /2 = 36M，APB2 /1 = 72M（写 FLASH_ACR 2 WS 在提频之前）</text>
+
+  <!-- 表头 -->
+  <rect x="24" y="130" width="852" height="34" rx="6" fill="#1a2b45"/>
+  <text x="40" y="152" font-size="13.5" font-weight="700" fill="#ffffff">代码在写什么</text>
+  <text x="330" y="152" font-size="13.5" font-weight="700" fill="#ffffff">落到哪个 MMIO 地址</text>
+  <text x="620" y="152" font-size="13.5" font-weight="700" fill="#ffffff">对应知识点</text>
+
+  <!-- 行 1 -->
+  <rect x="24" y="168" width="852" height="62" fill="#f7f9fc" stroke="#d8e0ec"/>
+  <text x="40" y="190" font-size="13" font-weight="600" fill="#1a2b45">RCC-&gt;APB2ENR |= (1&lt;&lt;2)|(1&lt;&lt;14)</text>
+  <text x="40" y="210" font-size="12" fill="#5b6b82">开 GPIOA 与 USART1 的时钟门控</text>
+  <text x="330" y="190" font-size="13" font-weight="600" fill="#1a2b45">0x40021018</text>
+  <text x="330" y="210" font-size="12" fill="#5b6b82">RCC 自身在 AHB 段</text>
+  <text x="620" y="190" font-size="12.5" fill="#33445e">RCC = 本地时钟开关</text>
+  <text x="620" y="210" font-size="12" fill="#5b6b82">名字带 APB2 不代表在 APB2 上</text>
+  <line x1="310" y1="168" x2="310" y2="230" stroke="#d8e0ec"/>
+  <line x1="600" y1="168" x2="600" y2="230" stroke="#d8e0ec"/>
+
+  <!-- 行 2 -->
+  <rect x="24" y="230" width="852" height="62" fill="#ffffff" stroke="#d8e0ec"/>
+  <text x="40" y="252" font-size="13" font-weight="600" fill="#1a2b45">GPIOA-&gt;CRH &amp;= 0xFFFFF00F; |= 0x4B0</text>
+  <text x="40" y="272" font-size="12" fill="#5b6b82">PA9 复用推挽 0xB、PA10 浮空 0x4</text>
+  <text x="330" y="252" font-size="13" font-weight="600" fill="#1a2b45">0x40010804</text>
+  <text x="330" y="272" font-size="12" fill="#5b6b82">GPIOA 挂 APB2</text>
+  <text x="620" y="252" font-size="12.5" fill="#33445e">MMIO：地址当寄存器用</text>
+  <text x="620" y="272" font-size="12" fill="#5b6b82">读-改-写只改 8 位</text>
+  <line x1="310" y1="230" x2="310" y2="292" stroke="#d8e0ec"/>
+  <line x1="600" y1="230" x2="600" y2="292" stroke="#d8e0ec"/>
+
+  <!-- 行 3 -->
+  <rect x="24" y="292" width="852" height="62" fill="#f7f9fc" stroke="#d8e0ec"/>
+  <text x="40" y="314" font-size="13" font-weight="600" fill="#1a2b45">USART1-&gt;BRR = 0x1D4C</text>
+  <text x="40" y="334" font-size="12" fill="#5b6b82">= 72e6 / 9600 = 7500，零误差</text>
+  <text x="330" y="314" font-size="13" font-weight="600" fill="#1a2b45">0x40013808</text>
+  <text x="330" y="334" font-size="12" fill="#5b6b82">USART1 挂 APB2 (PCLK2)</text>
+  <text x="620" y="314" font-size="12.5" fill="#33445e">分频寄存器定 bit 窗口</text>
+  <text x="620" y="334" font-size="12" fill="#5b6b82">12 位整数 + 4 位小数</text>
+  <line x1="310" y1="292" x2="310" y2="354" stroke="#d8e0ec"/>
+  <line x1="600" y1="292" x2="600" y2="354" stroke="#d8e0ec"/>
+
+  <!-- 行 4 -->
+  <rect x="24" y="354" width="852" height="62" fill="#ffffff" stroke="#d8e0ec"/>
+  <text x="40" y="376" font-size="13" font-weight="600" fill="#1a2b45">USART1-&gt;CR1 |= (1&lt;&lt;3)|(1&lt;&lt;13)</text>
+  <text x="40" y="396" font-size="12" fill="#5b6b82">TE 发送使能 + UE 模块使能</text>
+  <text x="330" y="376" font-size="13" font-weight="600" fill="#1a2b45">0x4001380C</text>
+  <text x="330" y="396" font-size="12" fill="#5b6b82">同一基址 + 偏移 0x0C</text>
+  <text x="620" y="376" font-size="12.5" fill="#33445e">配置位：|= 置位不清别人</text>
+  <text x="620" y="396" font-size="12" fill="#5b6b82">四步里最后一步</text>
+  <line x1="310" y1="354" x2="310" y2="416" stroke="#d8e0ec"/>
+  <line x1="600" y1="354" x2="600" y2="416" stroke="#d8e0ec"/>
+
+  <!-- 行 5 -->
+  <rect x="24" y="416" width="852" height="62" fill="#f7f9fc" stroke="#d8e0ec"/>
+  <text x="40" y="438" font-size="13" font-weight="600" fill="#1a2b45">SR 等 TXE；DR 写字符</text>
+  <text x="40" y="458" font-size="12" fill="#5b6b82">while ((SR &amp; (1&lt;&lt;7)) == 0); DR = ch;</text>
+  <text x="330" y="438" font-size="13" font-weight="600" fill="#1a2b45">0x40013800 / 0x40013804</text>
+  <text x="330" y="458" font-size="12" fill="#5b6b82">基址 +0x00 / +0x04</text>
+  <text x="620" y="438" font-size="12.5" fill="#33445e">状态位 + 数据寄存器</text>
+  <text x="620" y="458" font-size="12" fill="#5b6b82">volatile 保证每次真读</text>
+  <line x1="310" y1="416" x2="310" y2="478" stroke="#d8e0ec"/>
+  <line x1="600" y1="416" x2="600" y2="478" stroke="#d8e0ec"/>
+
+  <!-- 辨误条 -->
+  <rect x="24" y="492" width="852" height="112" rx="8" fill="#fff6e8" stroke="#e8c88f"/>
+  <text x="40" y="516" font-size="14" font-weight="700" fill="#7a4a10">三处最容易写错（主机侧真跑 + 交叉反汇编核对，未上板实测）</text>
+  <text x="40" y="540" font-size="12.5" fill="#5a3d12">1) BRR 写成 0x01D4（只写 mantissa 468）→ 153846 baud，差 16 倍；正确 0x1D4C = (468&lt;&lt;4)|12</text>
+  <text x="40" y="562" font-size="12.5" fill="#5a3d12">2) CRH 清 0xFFFFF0FF 只清了 PA10，PA9 复位值 0x4 被或成 0xF（复用开漏）；应清 0xFFFFF00F</text>
+  <text x="40" y="584" font-size="12.5" fill="#5a3d12">3) for (uint32_t i=0; i&lt;500000; i++); 无 volatile，-Os 下整段被删；9.5 用 volatile int 版</text>
+
+  <text x="450" y="626" text-anchor="middle" font-size="12" fill="#7a879b">stm32f10x.h 的 -&gt; 只是「基址宏 + 寄存器结构体」，与 9.5 的裸地址宏编译出同样的 movw/movt + ldr/str</text>
+</svg>
