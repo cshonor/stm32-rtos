@@ -38,6 +38,8 @@
 > 图鉴回答「它是什么」；想知道「片内走总线、出芯片才走 UART/SPI/I²C/CAN」这条**通信分层**，
 > 看 [hardware/README §6.5](../hardware/README.md) 的两层链路图与三处辨误，
 > 四协议对比收口见 [24.4](24-can-bus/24.4-四协议对比表.md)。
+> 再往里一层「AHB 和 APB 本身是什么、桥干什么、F103 上各挂谁」，看
+> [hardware/README §6.6](../hardware/README.md) 与 [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)。
 
 ---
 

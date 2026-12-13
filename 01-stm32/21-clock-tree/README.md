@@ -61,7 +61,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 
 | 小节 | 一句话结论 |
 |---|---|
-| 21.1 | 72 MHz 是 PLL 把 HSE 8 MHz 倍频 ×9 出来的（晶振只提供精准参考）；上电默认 HSI 8 MHz，APB1 上限 36 MHz 必须 ÷2，且其定时器时钟 ×2 = 72 MHz。另补「四个时钟源全家福」：`H/L` × `I/E` 命名规律、低速两路永不进 SYSCLK、PLL 不是第五个源、MCO/HSEBYP 与 CSS 一句话。 |
+| 21.1 | 72 MHz 是 PLL 把 HSE 8 MHz 倍频 ×9 出来的（晶振只提供精准参考）；上电默认 HSI 8 MHz，APB1 上限 36 MHz 必须 ÷2，且其定时器时钟 ×2 = 72 MHz。另补「四个时钟源全家福」：`H/L` × `I/E` 命名规律、低速两路永不进 SYSCLK、PLL 不是第五个源、MCO/HSEBYP 与 CSS 一句话；以及「AHB / APB 到底是什么」：AMBA 全称、两层分工、AHB/APB 桥、F103 三段地址与层级图。 |
 | 21.2 | 复位后所有外设时钟全关（省电），不开就"写不进、读回默认值、无任何报错"；`rcc_clock_setup_pll` 打包五步，其中 Flash 等待周期最容易漏；那一行里的 `&` 是取地址、只传 4 字节指针，不是复制整张配置表。另补「PLL 新手心智模型」：升频≠升压、这行配的是整套主时钟而非「打开 RCC」，并辨误「HSI 8M」（视频 F4 实为 16 MHz）。 |
 
 **本章最容易踩的坑**：
@@ -76,6 +76,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 8. 把「参考时钟是 HSI 8M」安到视频那行：F4 默认 HSI **16 MHz**（`16/16×336/4=84`），F103 的 8 MHz 属于 **HSE 晶振**或「上电默认 HSI」；F1 的 HSI 路线最高只到 64 MHz（21.2「PLL 新手心智模型」）。
 9. 以为 HSI/HSE/LSI/LSE 是四个平级的「CPU 时钟」，或把「低速」理解成给 CPU 降频省电：实际只有 HSI/HSE/PLL 能当 SYSCLK，LSI/LSE 是 RTC/IWDG 的独立低速域（21.1「四个时钟源」）。
 10. 把 `RCC_PLL` 当成第五个振荡器、把 MCO 当成第五个源：PLL 是倍频器（输入只能 HSI÷2 或 HSE），MCO 只是一根时钟出入线；另外 LSI/LSE 的开关在 `RCC_CSR` / `RCC_BDCR`，不在 `RCC_CR`（21.1「四个时钟源」）。
+11. 把 AHB/APB 当成板上的通信线、或把 APB1/APB2 当成 AHB 的分身：两者都是 AMBA 规范里的**片内总线**，APB1/APB2 是同一套 APB 的两条实例；桥做协议翻译 + 时钟域分频，总线末端还有 RCC 使能位（21.1、hardware/README §6.6）。
 
 ## 小节清单
 
@@ -91,6 +92,7 @@ F030 是 HSI 8 MHz，本仓库的 F103 也是 HSI 8 MHz。
 - 只有哪三个能当 SYSCLK？PLL 是源吗？板上没焊晶振，HSE 从哪来？（21.1「四个时钟源」）
 - HSE 8 MHz → 72 MHz 中间经过了什么？PLL 的 ×9 是谁乘的？
 - HCLK / PCLK1 / PCLK2 各是多少？APB1 为什么必须分频？
+- AHB / APB 的全称是什么？AMBA 是谁定的？为什么分两层、桥干什么、F103 三段地址各挂谁？（21.1、hardware/README §6.6）
 - "外设时钟要先开"省的是什么？不开的三个后果（3.3 实测过）是什么？
 - `rcc_clock_setup_pll(&rcc_hse_configs[RCC_CLOCK_HSE8_72MHZ])` 一行背后做了哪些事？
 - 这一行里的 `&` 能不能去掉？视频字幕说「传递整个对象的副本」，对这行代码成立吗？`RCC_CLOCK_HSE8_72MHZ` 是频率值还是数组下标？（21.2「逐行拆 C」）

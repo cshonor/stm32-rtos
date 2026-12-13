@@ -268,6 +268,37 @@
 | SCK/CS、SCL/地址、CAN_H/报文 ID 仲裁 | 外层：其余三种协议 | [ch22](../01-stm32/22-i2c-protocol/README.md)、23.2、[ch24](../01-stm32/24-can-bus/README.md)、24.4 |
 | TRGO → ADC → DMA | 总线之外的专用信号线 | 19.5 ③ |
 
+### 6.6 再往里一层：AHB 与 APB 是什么
+
+§6.5 说「片内走 AHB/APB」，这一节回答这两个名字本身。**AMBA**（Advanced Microcontroller
+Bus Architecture）是 **ARM 定的片上总线规范族**，不是 ST 发明的；ST 买来 Cortex-M3 内核，
+再用 AMBA 把自家外设接上去。所以 AHB/APB 在整个 ARM 生态里通用，换一颗 Cortex-M 芯片还在。
+
+![AMBA 总线家族层级图：AHB 主干经两个桥到 APB1 与 APB2](figures/amba-ahb-apb-hierarchy.svg)
+
+> 结构示意、非实物照片；**图就直接在这篇里，已经显示在上面，不用点开**；看不清就把页面放大。
+
+| 名字 | 全称 | 定位 |
+|---|---|---|
+| AHB | Advanced High-performance Bus | 高速主干；流水线、突发、多主设备仲裁；HCLK 72 MHz |
+| APB | Advanced Peripheral Bus | 低速简单外设总线；无流水线/突发，SETUP + ACCESS 两拍；PCLK1 36 MHz / PCLK2 72 MHz |
+| AHB/APB 桥 | AHB-to-APB bridge | 协议翻译 + 时钟域隔离（HCLK 分频成 PCLK）；是 APB 上唯一的主设备 |
+
+**为什么分两层**：高速总线的流水线、突发、仲裁逻辑费面积费电，而 UART / I²C / 定时器
+只是偶尔被读写几个寄存器，配高速接口是白付成本。APB 接口简单、IP 好复用，
+一个桥就够，不需要仲裁器。和 [21.2](../01-stm32/21-clock-tree/21.2-为什么外设时钟要先开.md)
+「默认关时钟省电」是同一套取舍。
+
+**F103 的三段地址（可核对）**：APB1 `0x4000_0000~0x4000_7FFF`、APB2
+`0x4001_0000~0x4001_3FFF`、AHB 域 `0x4002_0000` 起。
+[00.2](../01-stm32/00-mental-model/00.2-操作硬件的三个手段.md) 的 `0x4001_100C`（GPIOC）
+就在 APB2 段——**地址高位决定走哪个桥**；总线末端还有 RCC 使能位这道开关（21.2）。
+
+三句收口：① AHB/APB 是片内硅片连线，板上拍不到，和 §6.5 的板级协议不在同一层；
+② APB1/APB2 是同一套 APB 的两条实例，不是 AHB 的分身；
+③ 完整定义、挂载表与一次 `USART1->DR` 的事务链路写在
+[21.1「先问一句：AHB 和 APB 到底是什么」](../01-stm32/21-clock-tree/21.1-时钟树原理.md)。
+
 ## 相关文件
 
 - 板级参数（内存布局 / LED 引脚 / OpenOCD 配置）：[`../boards/README.md`](../boards/README.md)
