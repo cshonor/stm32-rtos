@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" width="100%" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <desc>一次 CPU 写外设寄存器的极简链路：Cortex-M 内核 → AHB 总线 → AHB2APB 桥 → APB 总线 → 外设模块 → 外设寄存器；桥内部做协议转换、跨时钟域同步、隔离；RCC 独立产生 HCLK/PCLK1/PCLK2 并按外设给时钟门控；APB1/APB2 各有一座桥、各自分频。结构示意，非实物照片，未上板实测。</desc>
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+    <marker id="arc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="1000" fill="#f8fafc"/>
+  <rect x="0" y="0" width="900" height="62" fill="#1e293b"/>
+  <text x="24" y="27" font-size="19" font-weight="700" fill="#f8fafc">一次写事务的极简链路：桥不是导线，时钟也不归桥管</text>
+  <text x="24" y="49" font-size="12" fill="#cbd5e1">把 §6.6 的层级、§6.7 的寄存器窗口、21.1 的挂载表收成一条沿途协议/时钟都在变的路</text>
+
+  <!-- ===== ① 六段极简链路 ===== -->
+  <text x="24" y="88" font-size="15" font-weight="700" fill="#1e293b">① 极简链路：CPU 访问一个 MMIO 地址，沿途经过这六段</text>
+
+  <rect x="25" y="104" width="130" height="104" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="36" y="126" font-size="12.5" font-weight="700" fill="#075985">1 内核</text>
+  <text x="36" y="147" font-size="11" fill="#0c4a6e">Cortex-M3</text>
+  <text x="36" y="165" font-size="11" fill="#0c4a6e">ldr / str 发起</text>
+  <text x="36" y="183" font-size="11" fill="#0c4a6e">总线事务</text>
+  <text x="36" y="200" font-size="10" fill="#0369a1">AHB-Lite 主设备</text>
+
+  <line x1="157" y1="156" x2="170" y2="156" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="172" y="104" width="130" height="104" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="183" y="126" font-size="12.5" font-weight="700" fill="#075985">2 AHB 总线</text>
+  <text x="183" y="147" font-size="11" fill="#0c4a6e">HCLK 72 MHz</text>
+  <text x="183" y="165" font-size="11" fill="#0c4a6e">流水线 / 突发</text>
+  <text x="183" y="183" font-size="11" fill="#0c4a6e">矩阵按高位选路</text>
+  <text x="183" y="200" font-size="10" fill="#0369a1">AMBA 高速主干</text>
+
+  <line x1="304" y1="156" x2="317" y2="156" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="319" y="104" width="130" height="104" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="330" y="126" font-size="12.5" font-weight="700" fill="#92400e">3 AHB2APB 桥</text>
+  <text x="330" y="147" font-size="11" fill="#78350f">协议转换</text>
+  <text x="330" y="165" font-size="11" fill="#78350f">同步 · 隔离</text>
+  <text x="330" y="183" font-size="11" fill="#78350f">不是简单导线</text>
+  <text x="330" y="200" font-size="10" fill="#b45309">APB 上唯一主设备</text>
+
+  <line x1="451" y1="156" x2="464" y2="156" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="466" y="104" width="130" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="477" y="126" font-size="12.5" font-weight="700" fill="#14532d">4 APB 总线</text>
+  <text x="477" y="147" font-size="11" fill="#14532d">PADDR / PWRITE</text>
+  <text x="477" y="165" font-size="11" fill="#14532d">PSEL / PENABLE</text>
+  <text x="477" y="183" font-size="11" fill="#14532d">SETUP + ACCESS</text>
+  <text x="477" y="200" font-size="10" fill="#15803d">PCLK1 或 PCLK2 域</text>
+
+  <line x1="598" y1="156" x2="611" y2="156" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="613" y="104" width="130" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="624" y="126" font-size="12.5" font-weight="700" fill="#14532d">5 外设模块</text>
+  <text x="624" y="147" font-size="11" fill="#14532d">USART1 / GPIOA</text>
+  <text x="624" y="165" font-size="11" fill="#14532d">SPI1 / TIM2 …</text>
+  <text x="624" y="183" font-size="11" fill="#14532d">按地址片选</text>
+  <text x="624" y="200" font-size="10" fill="#15803d">片内的一块电路</text>
+
+  <line x1="745" y1="156" x2="758" y2="156" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="760" y="104" width="115" height="104" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="771" y="126" font-size="12.5" font-weight="700" fill="#5b21b6">6 寄存器</text>
+  <text x="771" y="147" font-size="11" fill="#5b21b6">DR / BRR / CRH</text>
+  <text x="771" y="165" font-size="11" fill="#5b21b6">一组组 MMIO</text>
+  <text x="771" y="183" font-size="11" fill="#5b21b6">窗口</text>
+  <text x="771" y="200" font-size="10" fill="#7c3aed">拧硬件旋钮</text>
+
+  <text x="25" y="230" font-size="11.5" fill="#475569">信号形态一路在变：AHB 事务（地址/控制/数据）→ 桥转换 → APB 两拍读写 → 外设内部锁存；</text>
+  <text x="25" y="248" font-size="11.5" fill="#475569">C 代码全程只生成一条 <tspan font-family="monospace">str</tspan>，没有任何一行在「配置总线或桥」（21.1 代码自测 Q7 的反汇编实证）。</text>
+
+  <!-- ===== ② 桥内部三件事 ===== -->
+  <text x="24" y="284" font-size="15" font-weight="700" fill="#1e293b">② 桥到底做了什么：不同总线协议 / 时钟域之间的转换接口</text>
+
+  <rect x="25" y="300" width="270" height="116" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="39" y="324" font-size="13" font-weight="700" fill="#92400e">a 协议转换</text>
+  <text x="39" y="346" font-size="11.5" fill="#78350f">AHB 侧：流水线、突发、多主仲裁；</text>
+  <text x="39" y="365" font-size="11.5" fill="#78350f">APB 侧：无流水线、无突发，</text>
+  <text x="39" y="384" font-size="11.5" fill="#78350f">只有 SETUP + ACCESS 两拍。</text>
+  <text x="39" y="405" font-size="11" fill="#b45309">桥把前者拆成后者 → 不是导线</text>
+
+  <rect x="315" y="300" width="270" height="116" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="329" y="324" font-size="13" font-weight="700" fill="#92400e">b 跨时钟域同步</text>
+  <text x="329" y="346" font-size="11.5" fill="#78350f">一侧 HCLK 域，一侧 PCLK 域；</text>
+  <text x="329" y="365" font-size="11.5" fill="#78350f">握手 / 同步器让请求在两边</text>
+  <text x="329" y="384" font-size="11.5" fill="#78350f">可靠交接，避免亚稳态。</text>
+  <text x="329" y="405" font-size="11" fill="#b45309">「同步」是桥的活，不是 RCC 的</text>
+
+  <rect x="605" y="300" width="270" height="116" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="619" y="324" font-size="13" font-weight="700" fill="#92400e">c 隔离</text>
+  <text x="619" y="346" font-size="11.5" fill="#78350f">高速主干与低速外设各自成域，</text>
+  <text x="619" y="365" font-size="11.5" fill="#78350f">慢外设挂不上主干的复杂度；</text>
+  <text x="619" y="384" font-size="11.5" fill="#78350f">桥是 APB 上唯一的主设备。</text>
+  <text x="619" y="405" font-size="11" fill="#b45309">一个桥就够，不需仲裁器</text>
+
+  <text x="25" y="442" font-size="12" font-weight="700" fill="#92400e">所以：桥 = 协议 / 时序适配接口；它只转换总线信号，既不产生时钟，也不决定频率。</text>
+
+  <!-- ===== ③ RCC 独立供时钟 ===== -->
+  <text x="24" y="478" font-size="15" font-weight="700" fill="#1e293b">③ 时钟那一侧单独归 RCC：产生、分频、门控，都不在桥里</text>
+
+  <rect x="25" y="494" width="286" height="196" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="39" y="518" font-size="13.5" font-weight="700" fill="#991b1b">RCC（时钟控制模块）</text>
+  <text x="39" y="541" font-size="11.5" fill="#7f1d1d">选源 HSI / HSE → PLL ×9 → SYSCLK</text>
+  <text x="39" y="560" font-size="11.5" fill="#7f1d1d">HPRE → HCLK（AHB，72 MHz）</text>
+  <text x="39" y="579" font-size="11.5" fill="#7f1d1d">PPRE1 → PCLK1（APB1，36 MHz）</text>
+  <text x="39" y="598" font-size="11.5" fill="#7f1d1d">PPRE2 → PCLK2（APB2，72 MHz）</text>
+  <text x="39" y="622" font-size="11.5" font-weight="700" fill="#991b1b">门控位：AHBENR / APB1ENR / APB2ENR</text>
+  <text x="39" y="641" font-size="11" fill="#7f1d1d">按「外设」一位一个，复位后全关（21.2）</text>
+  <text x="39" y="660" font-size="11" fill="#b91c1c">没有时钟：地址在、桥也通，寄存器仍不工作</text>
+  <text x="39" y="680" font-size="10.5" fill="#b91c1c">RCC 自身在 AHB 段 0x4002_1000</text>
+
+  <line x1="311" y1="550" x2="352" y2="530" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arc)"/>
+  <line x1="311" y1="590" x2="352" y2="590" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arc)"/>
+  <line x1="311" y1="630" x2="352" y2="650" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arc)"/>
+  <rect x="356" y="512" width="170" height="46" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="368" y="533" font-size="12" font-weight="700" fill="#1e293b">HCLK 72 MHz</text>
+  <text x="368" y="550" font-size="10.5" fill="#475569">AHB / 总线矩阵 / 桥入侧</text>
+
+  <rect x="356" y="568" width="170" height="46" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="368" y="589" font-size="12" font-weight="700" fill="#1e293b">PCLK1 36 MHz</text>
+  <text x="368" y="606" font-size="10.5" fill="#475569">APB1 桥（PPRE1 ÷2）</text>
+
+  <rect x="356" y="624" width="170" height="46" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="368" y="645" font-size="12" font-weight="700" fill="#1e293b">PCLK2 72 MHz</text>
+  <text x="368" y="662" font-size="10.5" fill="#475569">APB2 桥（PPRE2 ÷1）</text>
+
+  <rect x="546" y="512" width="329" height="158" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="560" y="536" font-size="12.5" font-weight="700" fill="#1e293b">两座桥，各自独立分频（F103）</text>
+  <text x="560" y="557" font-size="11" fill="#334155">AHB 引出两座 AHB2APB 桥 → APB1（0x4000_0000 起）</text>
+  <text x="560" y="575" font-size="11" fill="#334155">与 APB2（0x4001_0000 起）；地址高位决定走哪座桥。</text>
+  <text x="560" y="598" font-size="11" font-weight="700" fill="#991b1b">口径校准：</text>
+  <text x="560" y="616" font-size="11" fill="#334155">「桥本身、APB、外设都有各自的时钟门控」不够准——</text>
+  <text x="560" y="634" font-size="11" fill="#334155">分频在 RCC（HPRE/PPRE），桥只做跨域适配；</text>
+  <text x="560" y="652" font-size="11" fill="#334155">桥与 APB 总线本身<tspan font-weight="700">没有独立使能位</tspan>，</text>
+  <text x="560" y="666" font-size="10.5" fill="#475569">使能位是按外设给的（AHBENR / APB1ENR / APB2ENR）。</text>
+
+  <text x="356" y="694" font-size="11" fill="#475569">PPB 旁路口：NVIC / SysTick 有地址但走私有外设总线（0xE000_E000 起），既不走 AHB 也不走 APB（00.2）。</text>
+  <text x="25" y="714" font-size="11.5" fill="#b45309">虚线 = 时钟供给，与 ① 的实线数据通路是两回事；两侧时钟域由 RCC 的 HPRE / PPRE 位给出，桥只做跨域适配。</text>
+
+  <!-- ===== ④ 六条收准 ===== -->
+  <text x="24" y="742" font-size="15" font-weight="700" fill="#1e293b">④ 六条收准（对应 §6.6 / §6.7 / 21.1 / 21.2 的已有结论，本节只做收口）</text>
+
+  <rect x="25" y="758" width="850" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="39" y="784" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">1</tspan>　RCC 给各总线与外设提供时钟开关、倍频分频；没有时钟，地址在、总线在，外设寄存器也不工作。</text>
+  <text x="39" y="814" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">2</tspan>　内核侧是 AHB 高速主干，经 AHB-to-APB bridge 接到 APB1 / APB2：CPU、DMA 在 AHB 侧，慢外设在 APB 侧。</text>
+  <text x="39" y="844" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">3</tspan>　桥不是导线：协议转换、跨时钟域同步、隔离三件事；它是 APB 上唯一的主设备，不产生也不分频时钟。</text>
+  <text x="39" y="874" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">4</tspan>　APB 上挂 UART / GPIO / SPI / 定时器等外设，外设内部就是一组组寄存器 = MMIO；APB 只是通路，不分配地址。</text>
+  <text x="39" y="904" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">5</tspan>　一次访问走：内核 → AHB → 桥 → APB → 外设模块 → 寄存器；C 只生成 <tspan font-family="monospace">ldr</tspan>/<tspan font-family="monospace">str</tspan>，路由由硬件译码。</text>
+  <text x="39" y="934" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0284c7">6</tspan>　不止一座桥：APB1 / APB2 各有桥、各自分频；时钟由 RCC 单独控制，门控位按外设给，桥与总线本身无独立使能位。</text>
+
+  <text x="25" y="980" font-size="11" fill="#64748b">结构示意图，非实物照片；依据 RM0008 存储映射、AMBA 规范与本仓 §6.6 / §6.7 / 21.1 / 21.2 既有结论绘制，<tspan font-weight="700">未上板实测</tspan>；集中索引见 hardware/README §6.14。</text>
+</svg>
