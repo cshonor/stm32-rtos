@@ -41,7 +41,7 @@
 |---|---|
 | [3.1](3.1-使用NUCLEO-F030R8开发板.md) | 先看**完整可编译烧录的 `main.c`**（开时钟 → 配 PA5 → BSRR 翻转），调试脚本收进折叠可跳过；`DPIDR`/`device id` 证据仍在 |
 | [3.2](3.2-建立嵌入式项目.md) | 嵌入式工程比 PC 多出的全是"OS 原本替你做的事"：启动文件、链接脚本、`-ffreestanding` 三样，不写就没有 |
-| [3.3](3.3-你的第一个嵌入式程序.md) | 点灯三步：先开时钟（不开则写寄存器静默丢失）→ `CRL` 先清后置配 PA5 → `BSRR` 一条指令原子翻转，全程读回验证 |
+| [3.3](3.3-你的第一个嵌入式程序.md) | 点灯三步：先开时钟（不开则写寄存器静默丢失）→ `CRL` 先清后置配 PA5 → `BSRR` 一条指令原子翻转，全程读回验证；另补 libopencm3 `gpio_mode_setup` 四参数收准（属 F0/F2/F3/F4/L1，F1 主线用 `gpio_set_mode`，示例在 F103RB 上编不过） |
 | [3.4](3.4-探索构建过程.md) | Build 按钮就是三行命令；`.elf` 13 万字节只有 376 字节进 Flash（其余是 DWARF＋符号表）；`.o` 里地址全是 0，等链接器重定位 |
 | [3.5](3.5-探索项目文件.md) | 6 个源文件对 9 个产物，判据是"删掉它 `make` 能不能重建"；`startup.S`/`linker.ld` 是板级配置，不是算法 |
 | [3.6](3.6-调试应用程序.md) | 调试＝openocd（server）＋gdb（client）两个进程；Flash 只读只能用 6 个硬件断点；`monitor` 改过状态后必须刷新 gdb 的寄存器缓存 |
@@ -57,6 +57,7 @@
 - `monitor reset halt` 之后立刻 `info registers`：读到的是 gdb 的陈旧缓存，必须跟一条 `maintenance flush register-cache`（3.6）
 - 链接脚本漏写 `KEEP(*(.isr_vector))`：`--gc-sections` 把向量表当没人引用回收掉，一上电就挂（3.2）
 - Makefile 依赖漏 `linker.ld` 或头文件：改完不重编，"明明改了却没生效"且零报错（3.4）
+- 把 F0/F4 的 `gpio_mode_setup(GPIOA, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, GPIO5)` 直接抄到 F103RB：头文件明说要"故意破坏与 F1 老代码的兼容性"，实测 `-DSTM32F1` 报 3 个未定义标识符；F1 对应写法是 `gpio_set_mode`（3.3.2「补：库版」、代码自测 Q6）
 
 ## 小节清单
 
@@ -106,6 +107,7 @@
 - `monitor reset halt` 之后 `info registers` 为什么是错的？正确姿势是什么？
 - 单步时行号为什么会"乱跳"？冲突时该信谁？
 - 不烧程序，只用调试器点亮 LED —— 四步顺序是什么？为什么第一步不能省？
+- `gpio_mode_setup` 的四个参数各落到哪个寄存器？为什么这一行在 F103RB 上编不过？
 
 ## 前置 / 后续
 
