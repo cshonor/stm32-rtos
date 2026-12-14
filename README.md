@@ -11,7 +11,7 @@
 >
 > | 书 | 配套教材 / 来源 | 笔记位置 |
 > |---|---|---|
-> | `00-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00-circuit-analysis/](00-circuit-analysis/README.md)（✅ 已写满：18 章 65 篇，精读写全/浅读概览） |
+> | `00-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00-circuit-analysis/](00-circuit-analysis/README.md)（✅ 已写满：18 章 65 篇，精读写全/浅读概览；[哪些是重点·三档](00-circuit-analysis/README.md#哪些是重点复习优先级按板级用途分三档)） |
 > | `00.5-digital-logic/`（硬件地基 · 数电） | **Harris 数字逻辑 / CSAPP Ch4**（从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入，102 篇 md；跨仓引用已改为 GitHub 绝对链接） | [00.5-digital-logic/](00.5-digital-logic/README.md)（✅ 已写完，迁入） |
 > | `00.7-analog-electronics/`（硬件地基 · 模电） | **童诗白、华成英《模拟电子技术基础》第五版**（高等教育出版社，10 章） | [00.7-analog-electronics/](00.7-analog-electronics/README.md)（✅ 已写满：10 章 48 篇，ch06 反馈为够用概览） |
 > | `01-stm32/`（裸机 → 库 → HAL） | **《裸机C编程：嵌入式系统C程序设计》**（[美] Stephen Oualline 著，黄俊彬 译，机械工业出版社 2025，ISBN 9787111792017；原书 *Bare Metal C*, No Starch 2022，全 18 章） | [01-stm32/](01-stm32/README.md)（✅ 已写完） |

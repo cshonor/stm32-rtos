@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="100%" role="img" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <title>电路分析 18 章重点分级：核心必吃透 / 按需精读 / 够用概览</title>
+  <desc>结构示意，非实物照片，未上板实测。左栏三档：★★ 核心必吃透（ch01/ch02/ch06/ch07/ch17，对应限流电阻、上拉下拉、退耦电容、复位与消抖时序、LED 非线性）；★ 按需精读（ch03/ch04/ch05/ch11，结点电压法、戴维宁、运放前端、频率响应）；— 够用概览（ch08–ch10、ch12–ch16、ch18，知道结论和判据即可）。右栏：把「精读/浅读」与「重点/非重点」分成两个维度的二维对照、最小必读路径、以及「重点随场景变」的两条例外（ch08 是 ch11 的工具前置；ch18 传输线在高速信号 / HFT 场景会升为重点）。依据本仓 00-circuit-analysis 各章 README 的档位理由与「落到板子的主线」归并，不新增实测数据。</desc>
+  <rect width="900" height="640" fill="#ffffff"/>
+
+  <rect x="20" y="16" width="860" height="52" rx="10" fill="#1e293b"/>
+  <text x="36" y="41" font-size="17" font-weight="700" fill="#ffffff">《电路》18 章重点分级 —— 按「STM32 裸机 / 板级调试」的用途切一刀</text>
+  <text x="36" y="60" font-size="11.5" fill="#cbd5e1">左：三档重点（先学什么） ｜ 右：与「精读/浅读」的区别、最小必读路径、场景例外 ｜ 依据各章 README 归并，结构示意、未上板实测</text>
+
+  <text x="24" y="86" font-size="12" font-weight="700" fill="#1e40af">左：三档重点（复习优先级，不是写作状态）</text>
+  <text x="578" y="86" font-size="12" font-weight="700" fill="#92400e">右：两个维度别混 + 怎么读最省时间</text>
+
+  <!-- ===== ① 核心必吃透 ===== -->
+  <rect x="20" y="96" width="540" height="178" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <rect x="20" y="96" width="540" height="28" rx="8" fill="#1e40af"/>
+  <rect x="20" y="116" width="540" height="8" fill="#1e40af"/>
+  <text x="32" y="115" font-size="12.5" font-weight="700" fill="#ffffff">★★ 第 1 档 · 核心必吃透（板子上天天用，不懂就调不动板）</text>
+  <text x="32" y="145" font-size="10.8" fill="#1e3a8a">ch01 电路定律</text>
+  <text x="160" y="145" font-size="10.5" fill="#334155">1.2 参考方向 · 1.3 功率 · 1.5 KCL/KVL → 限流电阻、共地、上拉功耗</text>
+  <text x="32" y="169" font-size="10.8" fill="#1e3a8a">ch02 等效变换</text>
+  <text x="160" y="169" font-size="10.5" fill="#334155">2.3 串并联 · 2.6 实际电源 · 2.7 输入电阻 → 上拉/下拉、分压采样</text>
+  <text x="32" y="193" font-size="10.8" fill="#1e3a8a">ch06 储能元件</text>
+  <text x="160" y="193" font-size="10.5" fill="#334155">6.1 电容 · 6.2 电感 · 6.5 初始条件 → 退耦、复位 RC、续流二极管</text>
+  <text x="32" y="217" font-size="10.8" fill="#1e3a8a">ch07 一阶暂态</text>
+  <text x="160" y="217" font-size="10.5" fill="#334155">7.4 三要素法 · 7.7 阶跃响应 → 复位时序、按键消抖、I2C 上升沿</text>
+  <text x="32" y="241" font-size="10.8" fill="#1e3a8a">ch17 非线性电路</text>
+  <text x="160" y="241" font-size="10.5" fill="#334155">17.1 非线性电阻 · 17.5 小信号 → LED 必须串电阻、二极管不算电阻</text>
+  <text x="32" y="262" font-size="10" fill="#64748b">这 5 章正好覆盖顶层 README 那句「限流电阻 / 上拉 / 退耦电容怎么定、为什么必须共地」。</text>
+
+  <!-- ===== ② 按需精读 ===== -->
+  <rect x="20" y="284" width="540" height="150" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+  <rect x="20" y="284" width="540" height="28" rx="8" fill="#b45309"/>
+  <rect x="20" y="304" width="540" height="8" fill="#b45309"/>
+  <text x="32" y="303" font-size="12.5" font-weight="700" fill="#ffffff">★ 第 2 档 · 按需精读（用到才深挖，先会查结论）</text>
+  <text x="32" y="333" font-size="10.8" fill="#92400e">ch03 一般分析</text>
+  <text x="160" y="333" font-size="10.5" fill="#334155">3.6 结点电压法 → 复杂电阻网络手算</text>
+  <text x="32" y="357" font-size="10.8" fill="#92400e">ch04 电路定理</text>
+  <text x="160" y="357" font-size="10.5" fill="#334155">4.3 戴维宁/诺顿 · 4.4 最大功率 → 电源带载掉压</text>
+  <text x="32" y="381" font-size="10.8" fill="#92400e">ch05 运放电路</text>
+  <text x="160" y="381" font-size="10.5" fill="#334155">5.3 理想运放 → ADC 前端信号调理、量程匹配</text>
+  <text x="32" y="405" font-size="10.8" fill="#92400e">ch11 频率响应</text>
+  <text x="160" y="405" font-size="10.5" fill="#334155">11.3 一阶 RC 带宽 · 11.5 串联谐振 → 滤波与边沿</text>
+  <text x="32" y="425" font-size="10" fill="#78716c">笔记写全了（精读），但对裸机主线不是第一优先。</text>
+
+  <!-- ===== ③ 够用概览 ===== -->
+  <rect x="20" y="444" width="540" height="126" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="20" y="444" width="540" height="28" rx="8" fill="#475569"/>
+  <rect x="20" y="464" width="540" height="8" fill="#475569"/>
+  <text x="32" y="463" font-size="12.5" font-weight="700" fill="#ffffff">— 第 3 档 · 够用概览（知道结论和判据，不推公式）</text>
+  <text x="32" y="493" font-size="10.5" fill="#334155">ch08 相量法 · ch09 正弦稳态 · ch10 耦合电感 —— 交流分析的工具与成品件</text>
+  <text x="32" y="515" font-size="10.5" fill="#334155">ch12 三相 · ch13 非正弦 · ch14 动态方程 —— 与 MCU 弱相关</text>
+  <text x="32" y="537" font-size="10.5" fill="#334155">ch15 / ch16 二端口 · ch18 传输线 —— 黑盒参数与高速信号前置概念</text>
+  <text x="32" y="558" font-size="10" fill="#64748b">各章 README 已逐条写明「浅读到哪、哪里会用到」，照它读即可。</text>
+
+  <!-- ===== 右栏 A：两个维度 ===== -->
+  <rect x="578" y="96" width="302" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="592" y="117" font-size="12" font-weight="700" fill="#1e293b">A · 两个维度，别混成一张表</text>
+  <text x="592" y="139" font-size="10.5" fill="#334155">精读 / 浅读 = 笔记写多细（写作状态）</text>
+  <text x="592" y="158" font-size="10.5" fill="#334155">重点 / 非重点 = 先学什么（学习优先级）</text>
+  <rect x="592" y="170" width="274" height="30" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="600" y="190" font-size="10" fill="#475569">例：ch03/ch04/ch05/ch11 是精读，但只列第 2 档；</text>
+  <rect x="592" y="202" width="274" height="30" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="600" y="222" font-size="10" fill="#475569">ch08 是浅读，却是 ch11 必需的工具前置。</text>
+
+  <!-- ===== 右栏 B：最小路径 ===== -->
+  <rect x="578" y="256" width="302" height="188" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="592" y="277" font-size="12" font-weight="700" fill="#1e293b">B · 最小必读路径（时间有限就走这条）</text>
+  <text x="592" y="300" font-size="10.3" fill="#334155">① 00.1 为什么学电路 → 1.2 / 1.3 / 1.5</text>
+  <text x="592" y="321" font-size="10.3" fill="#334155">② 2.3 / 2.6 → 6.1 / 6.5 → 7.4 / 7.7</text>
+  <text x="592" y="342" font-size="10.3" fill="#334155">③ 17.1（LED 限流，点灯第一课）</text>
+  <text x="592" y="366" font-size="10.3" fill="#334155">有余力：3.6 → 4.3 → 5.3 → 11.3</text>
+  <text x="592" y="387" font-size="10.3" fill="#334155">用到才翻：ch08–10 / 12–16 / 18</text>
+  <rect x="592" y="400" width="274" height="30" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="600" y="420" font-size="10" fill="#1e40af">每一步都有「落到板子的主线」可对照，不空推公式。</text>
+
+  <!-- ===== 右栏 C：场景例外 ===== -->
+  <rect x="578" y="454" width="302" height="116" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="592" y="475" font-size="12" font-weight="700" fill="#1e293b">C · 重点会随场景变（两条例外）</text>
+  <text x="592" y="497" font-size="10.3" fill="#334155">· ch08 相量法：本身浅读，但 ch11 频域</text>
+  <text x="600" y="516" font-size="10.3" fill="#334155">分析要借它，读 ch11 前先补概念。</text>
+  <text x="592" y="538" font-size="10.3" fill="#334155">· ch18 传输线：F103 低速 GPIO 属概览；</text>
+  <text x="600" y="557" font-size="10.3" fill="#334155">高速信号 / HFT / 以太网下升为重点。</text>
+
+  <text x="24" y="596" font-size="10.5" fill="#475569">口径来源：00-circuit-analysis 各章 README 的「档位」理由、「落到板子的主线」与顶层 README 的硬件地基定位；沿用 00.5-digital-logic 的「档位 / 推荐顺序」体例。</text>
+  <text x="24" y="616" font-size="10.5" fill="#475569">本图只做导航与口径收准：结构示意、非实物照片、未上板实测，未新增任何实测数据，也不改动各章既有的精读/浅读档位。</text>
+</svg>
