@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1060" width="100%" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <desc>freestanding 与 #include 的三层关系（标准 / 实现 / 工程）与四步分账（找文件、拿声明、找实现、补桩），含四种典型工具链配置对照。结构示意，非实物照片，未上板实测。</desc>
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+    <marker id="arg" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="1060" fill="#f8fafc"/>
+  <rect x="0" y="0" width="900" height="62" fill="#1e293b"/>
+  <text x="24" y="27" font-size="19" font-weight="700" fill="#f8fafc">freestanding 与 #include：谁欠谁，四步分账</text>
+  <text x="24" y="49" font-size="12" fill="#cbd5e1">回答「那 9 个头是编译器必须实现的吗」＋「为什么别人的例程能自由 include，printf 还能打印」</text>
+
+  <!-- ===== 上区：三层 ===== -->
+  <text x="24" y="88" font-size="15" font-weight="700" fill="#1e293b">① 先把三层拆开：标准 / 实现 / 你的工程</text>
+
+  <rect x="24" y="102" width="852" height="112" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="40" y="126" font-size="14" font-weight="700" fill="#075985">标准（C11 N1570）—— 只写「最低保障」，不写「只能用这些」</text>
+  <text x="40" y="150" font-size="11.5" fill="#0c4a6e">§4p6：conforming freestanding implementation <tspan font-weight="700">shall accept</tspan> 只用到这些头里特性的严格符合程序</text>
+  <text x="40" y="169" font-size="11.5" fill="#0c4a6e">　　　 float.h iso646.h limits.h stdalign.h stdarg.h stdbool.h stddef.h stdint.h stdnoreturn.h（C11=9 个）</text>
+  <text x="40" y="188" font-size="11.5" fill="#0c4a6e">§5.1.2.1p1：清单之外的库设施 <tspan font-weight="700">implementation-defined</tspan>；§4p6 末句：实现<tspan font-weight="700">可以有扩展（含额外库函数）</tspan></text>
+  <text x="40" y="206" font-size="11" fill="#0369a1">→ 所以「自由 include 各种头」不违反标准，只是依赖了某个具体实现，可移植性自己担。</text>
+
+  <rect x="24" y="226" width="852" height="112" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="40" y="250" font-size="14" font-weight="700" fill="#14532d">实现（§3.12 implementation）—— 是「一整套软件」，不只是编译器</text>
+  <text x="40" y="272" font-size="11.5" fill="#14532d">§3.12 原文（节选）：particular set of software … performs translation of programs for, and supports execution …</text>
+  <text x="40" y="293" font-size="11.5" fill="#14532d">编译器侧：clang 资源目录 <tspan font-family="monospace">lib/clang/23/include/</tspan> 自带上面 9 个头（实测逐个存在）</text>
+  <text x="40" y="312" font-size="11.5" fill="#14532d">库侧：libc / newlib / picolibc 提供 <tspan font-family="monospace">stdio.h</tspan>、<tspan font-family="monospace">string.h</tspan> 的声明与函数体；启动/链接侧：crt0、链接脚本、syscall 桩</text>
+  <text x="40" y="330" font-size="11" fill="#15803d">→ 「必须由编译器实现」不准：是「实现」欠你的，且只是<tspan font-weight="700">最低</tspan>保障。</text>
+
+  <rect x="24" y="350" width="852" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="40" y="374" font-size="14" font-weight="700" fill="#92400e">你的工程 —— 一个都不 #include 也完全合法</text>
+  <text x="40" y="396" font-size="11.5" fill="#78350f">9 个头不是「必交作业」，更不是 9 个文件夹；它们装在工具链目录里，不用拷进源码树。</text>
+  <text x="40" y="415" font-size="11.5" fill="#78350f">本仓 <tspan font-family="monospace">00-toolchain-clang/main.c</tspan> 一个头都不 include，<tspan font-family="monospace">u32/u8</tspan> 自己 typedef；要可移植就只依赖标准清单。</text>
+  <text x="40" y="431" font-size="11" fill="#b45309">→ 读法：这是「工具链欠你的最少保障清单」，不是「你欠工程的必交作业」。</text>
+
+  <line x1="450" y1="214" x2="450" y2="226" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="450" y1="338" x2="450" y2="350" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- ===== 中区：四步分账 ===== -->
+  <text x="24" y="466" font-size="15" font-weight="700" fill="#1e293b">② #include &lt;stdio.h&gt; 到「串口打印出字符」，中间是四步，各步归不同的人管</text>
+
+  <rect x="24" y="482" width="196" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="38" y="505" font-size="13" font-weight="700" fill="#1e293b">1 找文件（预处理）</text>
+  <text x="38" y="527" font-size="11" fill="#334155">按 -I / --sysroot / 资源目录</text>
+  <text x="38" y="545" font-size="11" fill="#334155">的 search list 找文本</text>
+  <text x="38" y="568" font-size="10.5" fill="#b91c1c">找不到 → fatal error:</text>
+  <text x="38" y="585" font-size="10.5" fill="#b91c1c">'stdio.h' file not found</text>
+  <text x="38" y="610" font-size="10.5" fill="#475569">-ffreestanding 不改路径</text>
+  <text x="38" y="625" font-size="10.5" fill="#475569">-nostdinc 才会删路径</text>
+
+  <line x1="220" y1="557" x2="240" y2="557" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="242" y="482" width="196" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="256" y="505" font-size="13" font-weight="700" fill="#1e293b">2 拿声明（编译期）</text>
+  <text x="256" y="527" font-size="11" fill="#334155">头文件里只有原型/宏/类型</text>
+  <text x="256" y="545" font-size="11" fill="#334155">int printf(const char*, ...);</text>
+  <text x="256" y="568" font-size="10.5" fill="#15803d">编译期通过 → .o</text>
+  <text x="256" y="585" font-size="10.5" fill="#15803d">llvm-nm -u 显示 U printf</text>
+  <text x="256" y="610" font-size="10.5" fill="#475569">「能 include」只到这一步</text>
+  <text x="256" y="625" font-size="10.5" fill="#475569">≠ 标准保证，≠ 能跑</text>
+
+  <line x1="438" y1="557" x2="458" y2="557" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="460" y="482" width="196" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="474" y="505" font-size="13" font-weight="700" fill="#1e293b">3 找实现（链接期）</text>
+  <text x="474" y="527" font-size="11" fill="#334155">libc / newlib 提供函数体</text>
+  <text x="474" y="545" font-size="11" fill="#334155">-nostdlib 就把这步摘掉</text>
+  <text x="474" y="568" font-size="10.5" fill="#b91c1c">缺 → undefined reference</text>
+  <text x="474" y="585" font-size="10.5" fill="#b91c1c">to 'printf'</text>
+  <text x="474" y="610" font-size="10.5" fill="#475569">-ffreestanding 不管链接</text>
+  <text x="474" y="625" font-size="10.5" fill="#475569">（GCC 等价于 -fno-hosted）</text>
+
+  <line x1="656" y1="557" x2="676" y2="557" stroke="#475569" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="678" y="482" width="198" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="692" y="505" font-size="13" font-weight="700" fill="#1e293b">4 补桩（运行期）</text>
+  <text x="692" y="527" font-size="11" fill="#334155">printf 最终调 _write/_sbrk</text>
+  <text x="692" y="545" font-size="11" fill="#334155">桩是弱符号，你覆盖</text>
+  <text x="692" y="568" font-size="10.5" fill="#15803d">_write 里调 uart_putc</text>
+  <text x="692" y="585" font-size="10.5" fill="#15803d">→ 串口真的出字符</text>
+  <text x="692" y="610" font-size="10.5" fill="#475569">或 semihosting（bkpt）</text>
+  <text x="692" y="625" font-size="10.5" fill="#475569">或 --specs=nosys.specs 空桩</text>
+
+  <text x="24" y="657" font-size="11.5" fill="#475569">第 1–2 步是「有没有头文件」，第 3–4 步是「有没有库与桩」。视频跳过 freestanding 概念直接 include，是因为工具链把前三步都替他配好了。</text>
+
+  <!-- ===== 下区：四种配置 ===== -->
+  <text x="24" y="692" font-size="15" font-weight="700" fill="#1e293b">③ 四种常见配置：同一个 -ffreestanding，include 与 printf 的结局完全不同</text>
+
+  <rect x="24" y="706" width="852" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="24" y="706" width="852" height="32" rx="8" fill="#e2e8f0"/>
+  <text x="36" y="727" font-size="12" font-weight="700" fill="#1e293b">配置</text>
+  <text x="266" y="727" font-size="12" font-weight="700" fill="#1e293b">头文件从哪来</text>
+  <text x="466" y="727" font-size="12" font-weight="700" fill="#1e293b">函数实现从哪来</text>
+  <text x="676" y="727" font-size="12" font-weight="700" fill="#1e293b">printf 结局</text>
+  <line x1="256" y1="706" x2="256" y2="902" stroke="#cbd5e1"/>
+  <line x1="456" y1="706" x2="456" y2="902" stroke="#cbd5e1"/>
+  <line x1="666" y1="706" x2="666" y2="902" stroke="#cbd5e1"/>
+  <line x1="24" y1="752" x2="876" y2="752" stroke="#e2e8f0"/>
+  <line x1="24" y1="790" x2="876" y2="790" stroke="#e2e8f0"/>
+  <line x1="24" y1="828" x2="876" y2="828" stroke="#e2e8f0"/>
+  <line x1="24" y1="866" x2="876" y2="866" stroke="#e2e8f0"/>
+
+  <text x="36" y="770" font-size="11" font-weight="700" fill="#1e293b">本仓 clang + lld</text>
+  <text x="36" y="785" font-size="10" fill="#64748b">无 newlib，无 sysroot</text>
+  <text x="266" y="770" font-size="11" fill="#334155">clang 资源目录只有 9 个标准头</text>
+  <text x="466" y="770" font-size="11" fill="#334155">-nostdlib，什么都不链</text>
+  <text x="676" y="770" font-size="11" fill="#b91c1c">第 1 步就 file not found</text>
+  <text x="676" y="785" font-size="10" fill="#64748b">→ 自写 mini_printf</text>
+
+  <text x="36" y="808" font-size="11" font-weight="700" fill="#1e293b">Arm GNU + newlib</text>
+  <text x="36" y="823" font-size="10" fill="#64748b">--specs=nosys.specs</text>
+  <text x="266" y="808" font-size="11" fill="#334155">工具链自带全套 libc 头</text>
+  <text x="466" y="808" font-size="11" fill="#334155">newlib 的 printf，桩是空壳</text>
+  <text x="676" y="808" font-size="11" fill="#b45309">能编能链，但没输出</text>
+  <text x="676" y="823" font-size="10" fill="#64748b">→ 桩里啥也没接</text>
+
+  <text x="36" y="846" font-size="11" font-weight="700" fill="#1e293b">newlib + _write retarget</text>
+  <text x="36" y="861" font-size="10" fill="#64748b">CubeIDE / 很多视频例程</text>
+  <text x="266" y="846" font-size="11" fill="#334155">工具链自带全套 libc 头</text>
+  <text x="466" y="846" font-size="11" fill="#334155">newlib printf + 你写 _write</text>
+  <text x="676" y="846" font-size="11" fill="#15803d">真能从串口打印</text>
+  <text x="676" y="861" font-size="10" fill="#64748b">→ 仍是 freestanding 程序</text>
+
+  <text x="36" y="884" font-size="11" font-weight="700" fill="#1e293b">主机侧 -ffreestanding</text>
+  <text x="36" y="897" font-size="10" fill="#64748b">不加 -nostdlib</text>
+  <text x="266" y="884" font-size="11" fill="#334155">SDK + 资源目录，全套头都有</text>
+  <text x="466" y="884" font-size="11" fill="#334155">链接器照旧拉 libc</text>
+  <text x="676" y="884" font-size="11" fill="#15803d">printf 照常打印</text>
+  <text x="676" y="897" font-size="10" fill="#64748b">__STDC_HOSTED__ = 0</text>
+
+  <!-- ===== 底部收口 ===== -->
+  <rect x="24" y="918" width="852" height="118" rx="8" fill="#1e293b"/>
+  <text x="40" y="943" font-size="13" font-weight="700" fill="#f8fafc">三句收口</text>
+  <text x="40" y="966" font-size="11.5" fill="#e2e8f0">1. 那 9 个头是「实现欠你的最低保障」，不是文件夹、不是工程作业、也不是「只能用这些」。</text>
+  <text x="40" y="988" font-size="11.5" fill="#e2e8f0">2. -ffreestanding 只是翻译假设开关（__STDC_HOSTED__=0、隐含 -fno-builtin、main 不特殊），不删 include 路径、不管链接。</text>
+  <text x="40" y="1010" font-size="11.5" fill="#e2e8f0">3. 例程能自由 include 且 printf 能跑，靠的是工具链多给了库 + 有人补了桩；标准不保证，换工具链就可能断。</text>
+  <text x="40" y="1029" font-size="10.5" fill="#94a3b8">实测：clang 23.1.0（主机侧 + --target=armv7m-none-eabi 交叉 -fsyntax-only），未上板实测。</text>
+</svg>
