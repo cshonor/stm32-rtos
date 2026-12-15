@@ -1,3 +1,6 @@
 [submodule "third_party/libopencm3"]
 	path = third_party/libopencm3
 	url = https://github.com/libopencm3/libopencm3.git
+[submodule "third_party/freertos-kernel"]
+	path = third_party/freertos-kernel
+	url = git@github.com:FreeRTOS/FreeRTOS-Kernel.git

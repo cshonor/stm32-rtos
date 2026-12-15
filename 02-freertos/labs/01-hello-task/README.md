@@ -1,6 +1,8 @@
 # 01-hello-task —— 两个任务 LED 交替（调度器第一课）
 
-> 状态：⬜ 未开始（骨架）。
+> 状态：⬜ 代码骨架已建（`make` 可编出 hello_task.elf：Flash 7.7K / bss 8.5K of 20K RAM，
+> 向量表 SVC/PendSV/SysTick 已链接到 port 层强定义）；待真机烧录 + 验收项实测。
+> 前置：`git submodule update --init`（third_party/freertos-kernel，V11.3.3）。
 > 对应笔记：[补充 ch20 走向 FreeRTOS](../../../01-stm32/20-towards-freertos/README.md)
 > （20.1 任务与调度的硬件落点：SysTick + PendSV + 双栈）
 > 前置：01-stm32/01–06 全部真机跑通（点灯、串口、中断、定时器）

@@ -16,7 +16,7 @@
 
 | # | 实验 | 主题 | 对应笔记 | 对应 zephyr | 状态 |
 |---|---|---|---|---|---|
-| 01 | [hello-task](01-hello-task/README.md) | 两任务交替 + 调度器观测 | ch20.1 | 03-zephyr/labs/01-hello | ⬜ 骨架已建 |
+| 01 | [hello-task](01-hello-task/README.md) | 两任务交替 + 调度器观测 | ch20.1 | 03-zephyr/labs/01-hello | ⬜ 代码骨架已建，待烧录 |
 | 02 | [queue](02-queue/README.md) | 中断→队列→任务（下半部的 RTOS 版） | ch20.2 + 书 10.5 | 03-zephyr/labs/02-threads-msgq | ⬜ 骨架已建 |
 | 03 | [semaphore](03-semaphore/README.md) | 二值信号量按键去抖 | ch20.2 + 书 ch05 | 03-zephyr/labs/03-semaphore | ⬜ 骨架已建 |
 | 04 | [mutex-priority](04-mutex-priority/README.md) | 优先级反转 vs 优先级继承 | ch20.3 | 03-zephyr/labs/04-mutex-priority | ⬜ 骨架已建 |
