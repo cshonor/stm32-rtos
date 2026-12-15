@@ -222,6 +222,7 @@
 | freestanding 三层 + `#include` 四步分账 | [00.1 没有操作系统的 C 语言](../01-stm32/00-mental-model/00.1-没有OS的C语言.md) | 回答「9 个头是谁欠谁的」「为什么例程能自由 include、printf 还能打印」；含四种工具链配置对照 |
 | 一次写事务的极简链路（六段 + 桥内三件事 + RCC 独立供时钟） | [§6.14](#614-一次写事务的极简链路桥不是导线时钟也不归桥管)、[21.1 时钟树原理](../01-stm32/21-clock-tree/21.1-时钟树原理.md)、[00.2 操作硬件的三个手段](../01-stm32/00-mental-model/00.2-操作硬件的三个手段.md) | 回答「桥到底做了什么、时钟归谁管」；把 §6.6 / §6.7 / 21.1 / 21.2 的既有结论收成一张图，含一处门控位口径校准；并收准「桥是硬件固定设计、无需配置 / 开关、全程透明，代码只需查手册定总线 + RCC 开时钟 + 直接访问 MMIO」 |
 | 电路 18 章重点分级（三档 + 二维对照 + 最小必读路径） | [「哪些是重点」](../00-circuit-analysis/README.md#哪些是重点复习优先级按板级用途分三档) | 回答「18 章先学哪几章」：把各章 README 的「档位 / 落到板子的主线」归并成 ★★ 核心 / ★ 按需 / — 概览三档，并收准「精读/浅读（写作状态）≠ 重点/非重点（学习优先级）」；含 ch08 / ch18 两条例外 |
+| 固件 / Bootloader / STM32 上电流程（含升级判定与签名校验） | [§6.15](#615-固件与-bootloader名字都叫引导层次不一样)、[00.2 操作硬件的三个手段](../01-stm32/00-mental-model/00.2-操作硬件的三个手段.md)、[3.4 探索构建过程](../01-stm32/03-embedded-system-programming/3.4-探索构建过程.md) | 回答「源码 / 镜像 / 固件怎么分」「BIOS、UEFI、Bootloader 是不是一回事」；把 `.elf` / `.hex` / `.bin` 与 `.exe` 的分工、Bootloader 三件事与「不是必须」、广义统称 vs 仓内严格分层收成一张图 + 一张简表 |
 
 > [4.6 数字表示](../01-stm32/04-numbers-and-bitops/4.6-数字表示.md)、4.10、16.3 提到 ADC 时只作例子
 > （符号扩展、浮点精度），不重复贴图，正文给一句指向本节。
@@ -670,6 +671,110 @@ HCLK / PCLK1 / PCLK2 由 `RCC_CFGR` 的 HPRE / PPRE 分频产生，
 另外两处容易记反、在 21.1 新小节里钉过：`RCC_APB2ENR` 是**控制 APB2 外设时钟**的开关、
 自身在 **AHB 段 `0x4002_1018`**；RCC 使能寄存器的位注释写的是外设名（`IOPAEN: I/O port A clock enable`），
 总线归属来自寄存器分组名 / 系统框图 / memory map，不是逐位注明了总线。
+
+### 6.15 固件与 Bootloader：名字都叫「引导」，层次不一样
+
+> 由来：问「`.c` / `.h` 是源码、`.bin` / `.hex` / `.elf` 才是固件，跟 PC 的 `.exe` 差在哪；
+> Bootloader 是上电最先跑的那段固件、做初始化 / 判升级 / 校验签名 / 跳 App、不是必须；
+> BIOS / UEFI / Bootloader 怎么对齐」，并问要不要把 STM32 上电流程画进笔记。
+
+![固件与 Bootloader 的 STM32 上电流程：复位、判断升级、校验签名、跳转 App](./figures/firmware-bootloader-power-on-flow.svg)
+
+> 结构示意图，不是实物照片；依据 RM0008、[MCUboot design](https://docs.mcuboot.com/design.html)
+> 与本仓 [11.6](../01-stm32/11-linker/11.6-高级用法.md) / [6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md)
+> 口径绘制，**未上板实测**。**图就直接在这篇里，已经显示在上面，不用点开**；看不清就把页面放大。
+
+**这一节不重讲三件已写过的事**：`.elf` 134856 B 只有 376 B 进 Flash（[3.4](../01-stm32/03-embedded-system-programming/3.4-探索构建过程.md)）、
+UEFI 枚举上报 MMIO 地址（§6.8、[00.2](../01-stm32/00-mental-model/00.2-操作硬件的三个手段.md)）、
+Bootloader 跳转要改 MSP / VTOR / 关中断（[11.6](../01-stm32/11-linker/11.6-高级用法.md)）。
+只补以前没落进笔记的：**「固件」这个词本身的定义、四种镜像的分工、Bootloader 作为独立概念的职责，以及三处口径收准**。
+
+#### 先钉死「固件」：源码不是固件
+
+一句话：**单片机固件 = 专门给这块微控制器跑、直接操作硬件、烧写进片内 Flash 的二进制程序镜像。**
+
+| 名词 | 本质 | 位置 / 去向 |
+|---|---|---|
+| `.c` / `.h` | **源代码**，人写的、给编译器看的 | 开发电脑上，**不烧进芯片** |
+| 编译器 + 链接器 | 把源码变成镜像的那道工序（`clang -c` → `ld.lld` → `llvm-objcopy`，见 [3.4](../01-stm32/03-embedded-system-programming/3.4-探索构建过程.md)） | 开发电脑上跑 |
+| `.elf` | 链接产物，**带调试信息（DWARF）与符号表 / 段表** | 给 gdb 用；⚠ 能烧但没人这么干 |
+| `.hex` | **带地址信息的文本格式**镜像（Intel HEX，一行行「地址 + 数据」；`objcopy -O ihex` 保地址，见 [11.6](../01-stm32/11-linker/11.6-高级用法.md)） | 烧录用，地址不会丢 |
+| `.bin` | **从 `.elf` 剥离出来的纯原始字节流**，最常直接烧录 | 烧录器 `program` 吃它 |
+| `固件` | 上面那些**镜像里真正进片内 Flash、给这颗 MCU 跑**的那份 | 片内 Flash |
+
+与 PC 的 `.exe` 对比：**`.exe` 是给 Windows 操作系统加载运行的，依赖 OS**；
+单片机固件很多时候**没有 OS（裸机）或只有 RTOS**，程序直接在硬件上跑，没有另外一个大系统给它提供服务。
+这正是 [00.1](../01-stm32/00-mental-model/00.1-没有OS的C语言.md) 的 **hosted / freestanding** 分层：
+hosted 是「OS 加载、crt0 准备环境」，freestanding 是「没有房东，启动代码 / 栈 / 堆都得自己兜」。
+所以粗略类比可以说**固件是「硬件专属软件」，但不能直接等同于电脑上的 `.exe`**——加载者、地址从哪来、有没有 OS 兜底，三处都不同。
+
+> `.elf` 也常被笼统算进「编译链接后的镜像」，但**它不是烧进 Flash 的那份**：
+> 3.4 实测 `.elf` 134856 B、`.bin` 376 B，多出来的全是 DWARF + 符号表（非 `PROGBITS` 段）。
+> 本仓口径按用途分：调试喂 `.elf`，烧录用 `.hex` / `.bin`（[Zephyr 3.4](../03-zephyr/03-dev-environment-build/3.4-构建产物解剖.md)）。
+
+#### Bootloader：最先跑的那段固件，不是必须的
+
+**一句话**：Bootloader 是芯片上电复位之后**最先执行**的那一段固件；它自己也是固件、也是 C 编译链接出来的 `.bin`。
+
+它通常干三件事：
+
+| # | 做什么 | 对应本仓落点 |
+|---|---|---|
+| ① | **基础硬件初始化**（时钟、Flash 控制器），为接收与擦写服务 | [21.2](../01-stm32/21-clock-tree/21.2-为什么外设时钟要先开.md) 门控；注意这是**软件**配置，不是 §6.8 说的「复位行为 = BIOS 程序」 |
+| ② | **判断**：要不要升级、有没有收到新固件、**校验签名** | [6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md) MCUboot「开机校验镜像、执行 slot 交换升级」；[11.6](../01-stm32/11-linker/11.6-高级用法.md) 配置区 `magic` / `version` / `crc` |
+| ③ | 一切正常就**跳转**，去启动主 App（业务固件） | [11.6](../01-stm32/11-linker/11.6-高级用法.md) 三件事：`SCB->VTOR = app_addr`、关中断、`__set_MSP(msp)` |
+
+**它不是必须的**：简单项目可以没有独立 bootloader，上电直接跑业务代码——
+[3.4](../01-stm32/03-embedded-system-programming/3.4-探索构建过程.md) 的 `blink_gpio.bin` 就是这样，向量表在 `0x08000000`；
+[6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md) 也写了「无 bootloader 的单镜像项目：slot0 起点就是 flash 基址」。
+有 bootloader 时，App 得**往后挪**（`FLASH ORIGIN = 0x08004000`，见 11.6），链接期用 `ASSERT` 卡住大小上限。
+
+#### 三处口径收准（这一节的增量）
+
+**收准 1：广义统称 vs 本仓严格分层，两种叫法都存在，别互相推翻。**
+「Bootloader 是一大类统称、BIOS / UEFI 属于 PC 世界里的 bootloader」是**广义**的引导链说法，方向对；
+但本仓前面几节用的是 **PC 严格分层口径**（§6.8、[00.2](../01-stm32/00-mental-model/00.2-操作硬件的三个手段.md)、[9.5](../03-zephyr/09-devicetree/9.5-与Linux及手写寄存器对照.md)）：
+**BIOS / UEFI 是主板固件，GRUB 才是 Bootloader，是「固件之后、内核之前」的另一层**，
+顺序 `UEFI → Bootloader(GRUB) → 内核`，**不能并成一步**。
+所以在本仓写笔记时，两种说法要标清是在哪一层讲：谈**引导链职责**用广义，谈**开机顺序与部件分层**用严格口径。
+这与 00.2 坑点表里「Bootloader 和 BIOS 是一回事 ❌」不矛盾——那条驳的正是把两层并成一层。
+
+**收准 2：MCU 的「跳转」不是 PC 的「加载」。**
+PC 侧 UEFI / GRUB 把内核**载入内存**再执行；STM32 的 App 镜像**本来就在 Flash 里**，
+Bootloader 做的是校验 + 改 MSP / VTOR / PC 跳过去，App 在 Flash 原地（XIP）执行。
+「STM32：自定义 Bootloader → 加载你的业务 App 固件」这句里的「加载」若按 PC 语义理解就会记歪；
+准确说是**校验后跳转**，跳转前那三件事一个都不能少（11.6）。另外 Cortex-M0 没有 `SCB->VTOR`，
+F103（M3）有——书里的 F030R8 要做升级得换一套向量表重映射机制（[10.3](../01-stm32/10-interrupts/10.3-中断例程.md)）。
+
+**收准 3：签名固件更新里，「刷写」不归 bootloader 一家。**
+把流程串起来是对的：Bootloader 负责**校验新 bin 是否可信**，确认没问题再让它生效、跳转。
+但按 MCUboot design 逐字，职责是分开的：
+*"the image update client, which downloads the new images ... it is responsible for loading the proper images into the proper slot"*
+与 *"receiving a new image by the DFU application requires 1 erase cycle on the secondary slot"*
+——**下载新镜像、写进 secondary slot（升级备槽）是应用侧更新客户端 / DFU application 的事**；
+MCUboot 做的是 *"the final step of the integrity check is signature verification"*（公钥编译期嵌进 bootloader）、
+SHA256 TLV 比对、swap / overwrite、然后 *"After a successful validation of the selected image the bootloader chain-loads it"*。
+所以「校验可信」归 bootloader、「刷写」常归应用侧；自己写的串口 bootloader 也可以自己收自己写，
+但**那是另一种架构**，别拿它去理解 MCUboot 的 slot0 / slot1（[6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md)）。
+
+#### 两个场景并排（简表）
+
+| | PC | STM32 |
+|---|---|---|
+| 主板 / Flash 最前面那段 | **UEFI**（BIOS 是旧称）：主板固件，枚举硬件 | **自定义 Bootloader**（或 MCUboot）：Flash 前一段固件 |
+| 中间层 | Bootloader（GRUB），固件之后、内核之前 | 通常没有独立的一层 |
+| 最终跑起来的 | Windows / Linux 内核，被**载入内存** | 业务 App 固件，在 **Flash 原地执行** |
+| 升级 / 校验 | 安全启动（Secure Boot）验签 | Bootloader 校验签名 / SHA256 → swap → 跳转 |
+| 没有独立 bootloader 时 | —— | 上电直接跑业务代码（本仓 3.4 的 `blink_gpio.bin`） |
+
+**三句收口**：
+
+1. **源码 ≠ 固件**：`.c` / `.h` 在开发电脑上，`编译 + 链接` 之后的镜像才是固件；`.elf` 调试用、`.hex` 带地址、`.bin` 纯字节，只有进片内 Flash 的那份才叫固件。
+2. **Bootloader 是一段固件，不是一层抽象**：它自己也从向量表被取指、也是 C 编出来的 bin；干初始化 / 判升级 / 校验 / 跳转四件事，**不是必须**。
+3. **别名别串层**：广义引导链可以统称 bootloader；本仓谈开机顺序时按 §6.8 / 00.2 的严格分层，UEFI 是固件、GRUB 才是 Bootloader，顺序不能倒。
+
+> 依据 RM0008、MCUboot design 官方文档与本仓既有实测 / 反汇编口径整理；
+> **本节为概念辨析，无新实测数据、未上板实测**，流程图是结构示意而非波形。
 
 ## 相关文件
 

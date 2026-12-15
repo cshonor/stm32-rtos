@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 820" width="100%" role="img" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>固件、Bootloader 与 STM32 上电流程：从复位、判断升级、校验签名到跳转业务 App</title>
+  <desc>结构示意图，非实物照片。左栏是主流程竖链：上电复位由芯片硬件从固定向量表取 MSP 与 PC；判断有没有独立 Bootloader，没有则走虚线旁路直接跑业务 App；有则 Bootloader 先跑，做基础硬件初始化并读取升级标志，接着对新 bin 做 SHA256 完整性与签名验证，失败则擦除或回退旧镜像、绝不跳转，通过后再关中断、换 MSP、把 VTOR 指到 app 向量表并跳过去，业务 App 在 Flash 原地执行。右栏四张收准卡：广义与狭义 bootloader 的叫法并存但仓内按 PC 严格分层；MCU 的跳转不是 PC 的加载；签名固件更新里下载写入归 image update client 而校验与 chain-load 归 MCUboot；以及独立 Bootloader 不是必须的。底部横条区分源码 .c/.h、编译链接、以及 .elf/.hex/.bin 三种镜像，只有烧进 Flash 的才叫固件。</desc>
+  <rect width="980" height="820" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="32" font-size="19" font-weight="700" fill="#0f172a">固件、Bootloader 与 STM32 上电流程</text>
+  <text x="24" y="56" font-size="12" fill="#64748b">从复位到业务 App：谁先跑、谁校验、谁跳转。结构示意，非实物照片；依据 RM0008 / MCUboot design / 本仓 11.6、6.2 口径绘制，未上板实测</text>
+
+  <!-- ============ 左栏：主流程 ============ -->
+  <rect x="24" y="88" width="496" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="114" font-size="12.5" font-weight="700" fill="#0f172a">① 上电复位（芯片硬件行为）</text>
+  <text x="40" y="134" font-size="10.5" fill="#475569">从固定向量表取第 0 字 = MSP、第 1 字 = PC</text>
+  <text x="40" y="152" font-size="10.5" fill="#64748b">BOOT0=0：0x00000000 别名到 Flash 0x08000000</text>
+
+  <line x1="272" y1="160" x2="272" y2="184" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="24" y="186" width="496" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="40" y="212" font-size="12.5" font-weight="700" fill="#1d4ed8">② 有没有独立 Bootloader？</text>
+  <text x="40" y="232" font-size="10.5" fill="#475569">有 → 继续往下（Flash 前一段引导固件）</text>
+  <text x="40" y="250" font-size="10.5" fill="#64748b">没有 → 走右侧虚线旁路，直接跑业务 App</text>
+
+  <line x1="272" y1="258" x2="272" y2="282" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="24" y="284" width="496" height="80" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="40" y="310" font-size="12.5" font-weight="700" fill="#1d4ed8">③ Bootloader 先跑（它自己也是一段 bin 固件）</text>
+  <text x="40" y="332" font-size="10.5" fill="#475569">基础初始化：时钟 / Flash，为接收与擦写服务</text>
+  <text x="40" y="352" font-size="10.5" fill="#64748b">读升级标志：要不要升级、有没有新固件</text>
+
+  <line x1="272" y1="364" x2="272" y2="388" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="24" y="390" width="496" height="80" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="40" y="416" font-size="12.5" font-weight="700" fill="#b45309">④ 校验：这份新 bin 可信吗</text>
+  <text x="40" y="438" font-size="10.5" fill="#475569">SHA256 完整性 + 签名验证（公钥编译期内置）</text>
+  <text x="40" y="458" font-size="10.5" fill="#b45309">失败 → 擦除 / 回退旧镜像，绝不跳过去（到此为止）</text>
+
+  <line x1="272" y1="470" x2="272" y2="494" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="24" y="496" width="496" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="522" font-size="12.5" font-weight="700" fill="#0f172a">⑤ 跳转准备（软件动作，不是"加载"）</text>
+  <text x="40" y="544" font-size="10.5" fill="#475569">关中断 cpsid i；__set_MSP(app 向量表第 0 项)</text>
+  <text x="40" y="564" font-size="10.5" fill="#64748b">SCB-&gt;VTOR = app_addr；跳 app 的复位向量</text>
+
+  <line x1="272" y1="576" x2="272" y2="600" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="24" y="602" width="496" height="72" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="40" y="628" font-size="12.5" font-weight="700" fill="#15803d">⑥ 业务 App 在 Flash 原地执行（XIP）</text>
+  <text x="40" y="648" font-size="10.5" fill="#475569">不是被搬进 RAM，Bootloader 只做校验 + 跳</text>
+  <text x="40" y="666" font-size="10.5" fill="#64748b">App 自己再跑 SystemInit、配自己的中断向量表</text>
+
+  <!-- 无 bootloader 的旁路：虚线沿左右栏之间的窄带走，含义由 ② 卡片与底部图注说明 -->
+  <path d="M 520 222 L 540 222 L 540 638 L 522 638" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+  <!-- 底部：源码 → 镜像 → 固件 -->
+  <rect x="24" y="704" width="496" height="88" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="728" font-size="12.5" font-weight="700" fill="#0f172a">源码 → 镜像 → 固件（三个词别混）</text>
+  <text x="40" y="750" font-size="10.5" fill="#475569">.c / .h：人写的源码，在开发电脑上，不烧进芯片</text>
+  <text x="40" y="768" font-size="10.5" fill="#475569">编译 + 链接 → .elf（调试/段信息）、.hex（带地址的文本）、.bin（纯原始字节）</text>
+  <text x="40" y="786" font-size="10.5" fill="#15803d">只有烧进片内 Flash、给这颗 MCU 跑的镜像，才叫固件</text>
+
+  <!-- ============ 右栏：收准卡 ============ -->
+  <rect x="566" y="88" width="390" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="566" y="88" width="390" height="30" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="566" y="108" width="390" height="10" fill="#eff6ff"/>
+  <text x="580" y="108" font-size="11.5" font-weight="700" fill="#1d4ed8">收准 1：广义与狭义，两种叫法都存在</text>
+  <text x="580" y="138" font-size="10.5" fill="#475569">广义：引导链上负责把系统带起来的统称，</text>
+  <text x="580" y="156" font-size="10.5" fill="#475569">BIOS / UEFI / GRUB / MCUboot / 自写引导都算</text>
+  <text x="580" y="178" font-size="10.5" fill="#1d4ed8">仓内严格口径（§6.8、00.2）：</text>
+  <text x="580" y="196" font-size="10.5" fill="#475569">BIOS / UEFI 是主板固件，GRUB 才是 Bootloader，</text>
+  <text x="580" y="214" font-size="10.5" fill="#475569">是固件之后、内核之前的另一层；顺序不能倒</text>
+  <text x="580" y="236" font-size="10" fill="#64748b">UEFI → Bootloader(GRUB) → 内核，别并成一步</text>
+
+  <rect x="566" y="260" width="390" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="566" y="260" width="390" height="30" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="566" y="280" width="390" height="10" fill="#f0fdf4"/>
+  <text x="580" y="280" font-size="11.5" font-weight="700" fill="#15803d">收准 2：MCU 的"跳转"不是 PC 的"加载"</text>
+  <text x="580" y="310" font-size="10.5" fill="#475569">PC：UEFI / GRUB 把内核载入内存再执行</text>
+  <text x="580" y="330" font-size="10.5" fill="#475569">STM32：App 镜像本来就在 Flash 里，就地执行</text>
+  <text x="580" y="352" font-size="10.5" fill="#15803d">Bootloader 只做校验 + 改 MSP / VTOR / PC</text>
+  <text x="580" y="374" font-size="10.5" fill="#475569">11.6 有 __set_MSP、SCB-&gt;VTOR、关中断三件事，</text>
+  <text x="580" y="392" font-size="10.5" fill="#475569">Cortex-M0 没有 VTOR，得换一套重映射机制</text>
+  <text x="580" y="412" font-size="10" fill="#64748b">Flash 分区见 6.2：boot / slot0 / slot1 / storage</text>
+
+  <rect x="566" y="432" width="390" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="566" y="432" width="390" height="30" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <rect x="566" y="452" width="390" height="10" fill="#fffbeb"/>
+  <text x="580" y="452" font-size="11.5" font-weight="700" fill="#b45309">收准 3：签名固件更新，谁负责哪一段</text>
+  <text x="580" y="482" font-size="10.5" fill="#475569">image update client / DFU application：下载新镜像、</text>
+  <text x="580" y="500" font-size="10.5" fill="#475569">写进 secondary slot（升级备槽）</text>
+  <text x="580" y="522" font-size="10.5" fill="#b45309">MCUboot：SHA256 + 签名验证 → swap → chain-load</text>
+  <text x="580" y="544" font-size="10.5" fill="#475569">design 逐字："the final step of the integrity check</text>
+  <text x="580" y="562" font-size="10.5" fill="#475569">is signature verification"；公钥编译期嵌入</text>
+  <text x="580" y="584" font-size="10" fill="#64748b">所以"校验可信"归 bootloader，"刷写"常归应用侧</text>
+
+  <rect x="566" y="604" width="390" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="566" y="604" width="390" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="566" y="624" width="390" height="10" fill="#f8fafc"/>
+  <text x="580" y="624" font-size="11.5" font-weight="700" fill="#0f172a">不是必须的</text>
+  <text x="580" y="654" font-size="10.5" fill="#475569">简单项目可以没有独立 bootloader，上电直接跑业务代码</text>
+  <text x="580" y="676" font-size="10.5" fill="#475569">6.2：无 bootloader 单镜像项目，slot0 起点就是 flash 基址</text>
+  <text x="580" y="698" font-size="10" fill="#64748b">本仓 3.4 的 blink_gpio.bin 就是这样：向量表在 0x08000000</text>
+
+  <text x="24" y="812" font-size="10" fill="#94a3b8">右侧虚线 = 没有独立 Bootloader 的旁路；图就直接嵌在笔记里，不用点开，看不清就把页面放大。整张图为概念结构示意，非波形 / 非上板实测。</text>
+</svg>
