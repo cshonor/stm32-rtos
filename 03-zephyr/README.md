@@ -51,7 +51,10 @@ Zephyr 的难点不只在 API，更在**大量编译期生成的 C**：`CONFIG_*
 | `K_MSGQ_DEFINE`、`sizeof(uint32_t)`、`&sensor_q` 与 `&v` 的区别、`==` 与 `=`、Zephyr 的 `0` / 负 errno 返回值、`K_MSEC` 不是 int、`%u` | [5.1 k_msgq 与 FreeRTOS 队列对照](05-ipc-workqueues/5.1-k_msgq与FreeRTOS队列对照.md) | 「这一篇的 C 语言逐段拆」；解释 `k_msgq_put(&q, &v, ...)` 为什么必须取地址、写成 `v` 为什么错 |
 | `#define`、`DT_NODELABEL` / `DT_ALIAS` / `DT_PROP` / `DT_REG_ADDR` 宏族、`#if / #else / #endif` 条件编译、`static const struct ...` 指定初始化器、`&led`、`const struct device *`、`DEVICE_DT_GET`、`!device_is_ready` | [9.2 DT 宏族与设备模型](09-devicetree/9.2-DT宏族与设备模型.md) | 「这一篇的 C 语言逐段拆」；解释 devicetree 宏不是运行时函数，而是编译期展开成立即数或初始化器 |
 
-> 这些篇的 C 代码按 Zephyr API 语义编写、未在本仓库环境编译实跑（本机无 Zephyr SDK / west）；
+> 这些篇的 C 代码按 Zephyr API 语义编写、**笔记内的 C 片段仍未逐个编译实跑**。
+> 本机 2026-12-15 已装 west 1.5.0 + Zephyr SDK 1.0.1，实测过的是
+> [samples/hello_world](samples/hello_world/) 在 `qemu_cortex_m3` 上的编译与 QEMU 运行
+> （见 [labs/01-hello](labs/01-hello/README.md)），不等于各篇示例片段验证通过。
 > C 语法解释是确定的，宏展开结果与 API 行为以 [Zephyr 官方文档](https://docs.zephyrproject.org)
 > 和构建生成的 `autoconf.h` / `devicetree_generated.h` 为准。
 > 想补 C 本体（指针、结构体、函数指针、位运算）回查 [01-stm32 的 C 语言索引](../01-stm32/README.md)，

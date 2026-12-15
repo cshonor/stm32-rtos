@@ -20,23 +20,41 @@
 - 板：NUCLEO-F103RB（官方 target `nucleo_f103rb`）或 Blue Pill（`stm32_min_dev_blue`）
 - 无板也能起步：`qemu_cortex_m3` target 可在 QEMU 里跑通前两个实验
 
-## 环境（写于 Windows 时期）
+## 环境（macOS 27.0.1 / arm64 实测，2026-12-15）
 
-> ⚠ 本节的命令记录自主机还是 Windows 的时期；macOS 侧**尚未实测**。
-> 命令本身跨平台（west 是 Python 包），但 macOS 上应走 venv / 用户级 pip，
-> 不碰系统 Python——实测后再把本行删掉。
+> 旧记录写于 Windows 时期，命令已过时；下面这套在本机**全流程实跑通过**：
+> west **1.5.0** · Zephyr main `9c14df822162` · Zephyr SDK **1.0.1**（`arm-zephyr-eabi-gcc 14.3.0`）·
+> Python **3.12.14** venv · CMake 4.4.3 · dtc 1.7.2 / ninja 1.13.2（micromamba conda-forge）。
+> 四层依赖不只是「装个包」，正是 [3.1 west 是什么](../03-dev-environment-build/3.1-west是什么.md)
+> 讲的「Zephyr 不是一个仓库」：west 只是 workspace 管理器，源码、modules、SDK 各在一处。
 
 ```bash
-pip install west
-west init zephyrproject && cd zephyrproject && west update
-pip install -r 03-zephyr/scripts/requirements.txt
-# 工具链：west sdk install（选 arm-zephyr-eabi）
+# ① host tools：绕开系统目录，用 micromamba conda-forge（实测 507 kB）
+micromamba install -n cdev -c conda-forge ninja dtc gperf
+# ② Python 3.12 venv + west（官方 strongly recommended 3.12，别用 3.13）
+~/.local/bin/python3.12 -m venv ~/zephyrproject/.venv
+source ~/zephyrproject/.venv/bin/activate && pip install west
+# ③ 多仓库 workspace（69 个项目 / 8.5 G）
+#    west init 内部全量 clone 在本机被 reset；改浅克隆 + west init -l 绕开
+git -c http.version=HTTP/1.1 clone --depth 1 https://github.com/zephyrproject-rtos/zephyr.git ~/zephyrproject/zephyr
+cd ~/zephyrproject && west init -l zephyr && west update
+west packages pip --install   # 新流程，取代旧的 pip install -r scripts/requirements.txt
+west zephyr-export            # 注册 CMake package，让 find_package(Zephyr) 找得到
+# ④ 独立 SDK（minimal + 只装 arm 工具链）
+cd ~/zephyrproject/zephyr && west sdk install -b ~ -t arm-zephyr-eabi
 ```
 
-构建模板：
+> 本机网络两处实测坑：macOS 系统代理指向 `127.0.0.1:7897` 但客户端未开，
+> Python `urllib`/`requests` 读系统代理会 `Connection refused` / 超时 → 全程 `NO_PROXY='*'`；
+> GitHub release 大文件直连超时，走镜像下载后**必须**用官方 `sha256.sum` 校验。
+> SDK `setup.sh` 在 macOS 上打印 `SKIPPED: macOS host tools are not available yet`，
+> 但 `hosttools/opt/qemu/bin/qemu-system-arm` 实际可用（01-hello 的 QEMU 验收就是它跑的）。
+
+构建模板（第一条已在 `qemu_cortex_m3` 实测，真板与 menuconfig 未实测）：
 
 ```bash
-west build -b nucleo_f103rb 03-zephyr/samples/hello_world
+west build -p always -b qemu_cortex_m3 03-zephyr/samples/hello_world
+west build -p always -b nucleo_f103rb 03-zephyr/samples/hello_world
 west flash        # 板载 ST-LINK 直接烧
 west build -t menuconfig   # 配置界面，和 Linux 内核 menuconfig 同款交互
 ```
