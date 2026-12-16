@@ -19,7 +19,7 @@
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
 > | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
-> | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（🚧 已展开 6 章 17 篇：ch02/03/04/05/06/08 + 章导航；全部为主机侧数值仿真，未上板） |
+> | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（🚧 已展开 8 章 38 篇：ch01–ch08 + 8 篇章导航；ch01 为概念篇，其余全部为主机侧数值仿真，未上板） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
 > `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇），
@@ -101,8 +101,8 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
                  原 4.1–4.12 保留为 ESP32 工程补编，labs/01-nimble-peripheral 实验保留
                  与 04-esp32 平级（独立成书），ESP32-C3 真机未跑
 05-pid-control/  数字控制专书：李元春《计算机控制系统（第 3 版）》10 章骨架
-                 已展开 6 章 17 篇（ch02/03/04/05/06/08）+ 6 篇章导航
-                 主机侧 clang 数值仿真，贴完整源码并抽回重编译；无真板实验
+                 已展开 8 章 38 篇（ch01–ch08）+ 8 篇章导航；ch09/ch10 仅列官方编号
+                 主机侧 clang 数值仿真（pid_lab.c~pid_lab6.c），贴完整源码并抽回重编译；无真板实验
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
