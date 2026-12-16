@@ -6,7 +6,7 @@
 > 不像 hosted 程序那样有 OS 托着）。与 `LDD-`（Linux 驱动轨，跑在 hosted + 内核态）
 > 互补不混线——**一条学"自己站着"，一条学"寄宿在 OS 里"**。
 > 概念源头见 [00.1 没有操作系统的 C 语言（freestanding）](01-stm32/00-mental-model/00.1-没有OS的C语言.md)。
-> **八本书各成体系（3 本硬件地基 + 3 本软件主线 + 1 条 ESP32 支线 + 1 本 BLE 协议专书）：笔记章节直接平铺在各书目录下
+> **九本书各成体系（3 本硬件地基 + 3 本软件主线 + 1 条 ESP32 支线 + 1 本 BLE 协议专书 + 1 本数字控制专书）：笔记章节直接平铺在各书目录下
 > （一打开就是 ch01、ch02…），实验收在各书的 `labs/` 里**：
 >
 > | 书 | 配套教材 / 来源 | 笔记位置 |
@@ -19,6 +19,7 @@
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
 > | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
+> | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（🚧 ch05 间接设计法已写满 5 篇 + 章导航；全部为主机侧数值仿真，未上板） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
 > `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇），
@@ -49,6 +50,7 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 | 第 4 站 | `03-zephyr/` | 工程化 RTOS：devicetree + Kconfig + west，把前几站的手工配置变成描述文件 | Zephyr 的启动链（仍是 freestanding） | 量产项目怎么组织一个 freestanding 工程 |
 | 硬件支线 | `04-esp32/` | 换一块联网 SoC：Wi-Fi/MQTT/ESP-IDF 生态。**不重学 RTOS**，只补前三站没有的联网层 | ESP-IDF（内置改过的 FreeRTOS） | 概念怎么迁移到另一种芯片，怎么拿来做联网项目 |
 | 支线协议 | `04.5-ble-protocol/` | BLE 协议单独成书：分层/GAP/GATT/安全/MTU/应用帧/完整 NimBLE 工程/排错——04-esp32 的 7.2 装不下的纵深 | ESP-IDF 的 Bluetooth 栈（Bluedroid/NimBLE） | BLE 怎么设计、实现、配对、传长数据并排错 |
+| 控制专书 | `05-pid-control/` | 第一次正面回答「算出的数据怎么变成对物理世界的稳定控制」：连续 `D(s)` → 差分方程 → 定点 PID | 仍是 freestanding，控制循环由定时器/RTOS 任务保证 `T` | 数字 PID 为什么会有两种写法、抗饱和与显式 `dt` 为什么是正确性要求 |
 
 **为什么用 freestanding 统摄而不是"裸机→RTOS"**：后者只描述了技术栈的堆叠顺序，
 freestanding 描述的是**这条路的本质约束**——从第一站到最后一站，"没有宿主 OS 替你准备
@@ -58,7 +60,8 @@ OS。各部分的职责因此是：
 外围三本硬件地基回答**0/1 之前的物理与器件**（电路 → 数电 → 模电），
 第 1 站回答**地基怎么打**（C 直接落硬件），第 2 站回答**要不要借轮子**（库/HAL），
 第 3 站回答**并发怎么办**（调度器），第 4 站回答**工程怎么规模化**（配置系统），
-硬件支线回答**概念怎么迁移到另一种芯片**（ESP32，只补联网生态，不重学 RTOS）。
+硬件支线回答**概念怎么迁移到另一种芯片**（ESP32，只补联网生态，不重学 RTOS），
+`05-pid-control/` 则回答**算出来的数怎么反过来稳定地作用于物理世界**（数字 PID 与计算机控制）。
 概念辨析（freestanding vs hosted、名字为什么叫"自己站着"）在
 [00.1](01-stm32/00-mental-model/00.1-没有OS的C语言.md)，别在这里重复。
 
@@ -97,6 +100,9 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
                  ch01–ch03 逐节正文已写，ch04–ch15 共 12 章已全部补「本章通讲」X.0
                  原 4.1–4.12 保留为 ESP32 工程补编，labs/01-nimble-peripheral 实验保留
                  与 04-esp32 平级（独立成书），ESP32-C3 真机未跑
+05-pid-control/  数字控制专书：李元春《计算机控制系统（第 3 版）》10 章骨架
+                 ch05 间接设计法已写满 5 篇（5.1–5.5）+ 章导航
+                 主机侧 clang 数值仿真，无真板实验；ch02/ch08 为下一批
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
