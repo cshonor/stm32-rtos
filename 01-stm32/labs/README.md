@@ -33,6 +33,9 @@
   [06-timer](06-timer/README.md)（补充 ch19）
 - [07-hello](07-hello/README.md)：工具台的参考实验（2026-11-16 迁入书目录实验线）——
   Makefile 只有 4 行的最小可跑工程（Blue Pill PC13 点灯），是 `mk/arm-clang.mk` 共享层的实物证据
+- [08-bootloader](08-bootloader/README.md)：Bootloader → App 双镜像跳转（⬜ 骨架已建）——
+  BL 烧 0x08000000（16K 上限 ASSERT 卡死）、App 烧 0x08004000；跳转三件事
+  （关中断 / VTOR / MSP）+ `.noinit` 魔数自证，对应 hardware §6.15 与面试题④（OTA 的跳板）
 - 「02-linker」不单列目录：链接脚本（书 ch3 主题）已在 `01-bare-metal/linker.ld` 逐段落地
   + 反面教材 `linker-nokeep.ld`，笔记侧见 [11-linker](../11-linker/README.md)
 
