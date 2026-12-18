@@ -100,7 +100,7 @@
 |---|---|---|---|---|
 | 00 | **地基篇**（自加，书里没有） | —— | 00.1–00.3 | ✅ [目录](00-mental-model/README.md) |
 | 01 | Hello World | 3–15 | 1.1–1.8 | ✅ [目录](01-hello-world/README.md) |
-| 02 | 集成开发环境介绍 | 16–26 | 2.1–2.6 | ✅ [目录](02-ide/README.md) |
+| 02 | 集成开发环境介绍 | 16–26 | 2.1–2.6 | 已移至 [06-embedded-ide/](../06-embedded-ide/README.md)（IDE 话题，不属裸机主线，2026-12-18） |
 | 03 | 嵌入式系统编程 | 27–43 | 3.1–3.10 | ✅ [目录](03-embedded-system-programming/README.md) |
 | 04 | 数字和变量 | 44–64 | 4.1–4.12 | ✅ [目录](04-numbers-and-bitops/README.md) |
 | 05 | 决策和控制语句 | 65–77 | 5.1–5.14 | ✅ [目录](05-control-flow-button/README.md) |
@@ -160,7 +160,7 @@
 | 根 README 实验编号 | 主题 | 本书笔记 |
 |---|---|---|
 | 0 | 工具链（clang + ld.lld） | [01 Hello World](01-hello-world/README.md) |
-| 1 | 烧录链路 + OpenOCD/ST-Link | [02 IDE](02-ide/README.md) |
+| 1 | 烧录链路 + OpenOCD/ST-Link | [02 IDE](../06-embedded-ide/README.md) |
 | 2 | 启动文件、向量表、上电到 main | [03 嵌入式系统编程](03-embedded-system-programming/README.md) |
 | 3 | 链接脚本（Flash/RAM 布局） | [11 链接器](11-linker/README.md) |
 | 4 | 寄存器与 CMSIS 头（GPIO 点灯） | 03 / 04 |

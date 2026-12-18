@@ -106,7 +106,7 @@ tools/dbg.sh --attach                           # 复用已在跑的 openocd
 tools/dbg.sh hello.elf --batch -ex "info registers"
 ```
 
-书里点一下 Debug 按钮，背后是三个进程（`01-stm32/02-ide/2.1` Q1）。
+书里点一下 Debug 按钮，背后是三个进程（`06-embedded-ide/2.1` Q1）。
 这个脚本拉起前两个：先起 OpenOCD，**等 `:3333` 真的可连**（不是固定 sleep——
 ST-Link 枚举快慢跟 USB 口有关），再起 gdb；gdb 退出后自动收摊。
 `:3333` 上已经有别人的 openocd 时直接复用，且退出时不会把它的杀掉。
@@ -198,8 +198,8 @@ include ../../mk/arm-clang.mk
 
 | 笔记 | 工具台里对应的东西 |
 |---|---|
-| `01-hello-world/1.2` 分层确认表 | `tools/env.sh` 的 8 层 |
-| `02-ide/2.2` 三条链路（构建/烧录/调试） | `mk/arm-clang.mk` 的 `all` / `flash` / `openocd`+`gdb` |
-| `02-ide/2.2` "烧 .bin，调 .elf" | `flash.sh` 对两种格式的分支 |
+| `06-embedded-ide/1.2` 分层确认表 | `tools/env.sh` 的 8 层 |
+| `06-embedded-ide/2.2` 三条链路（构建/烧录/调试） | `mk/arm-clang.mk` 的 `all` / `flash` / `openocd`+`gdb` |
+| `06-embedded-ide/2.2` "烧 .bin，调 .elf" | `flash.sh` 对两种格式的分支 |
 | `11-linker` 内存地图 | `boards/<板子>.mk` 的 `BOARD_FLASH_*` / `BOARD_RAM_*` |
 | `19-systick-and-timer` 精确延时 | 模板里 `delay()` 的注释（粗略延时，精确计时等 SysTick） |

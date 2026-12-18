@@ -20,9 +20,10 @@
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
 > | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
 > | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（✅ 已写满：10 章 51 篇正文 + 10 篇章导航；ch01 为概念篇，其余全部为主机侧数值仿真，未上板） |
+> | `06-embedded-ide/`（IDE 专题，非书） | 嵌入式常用 IDE 对比与怎么选（CubeIDE / Keil / IAR / SW4STM32 / VS Code / 纯命令行）；《裸机C编程》ch02 整章 + ch01 的 1.2 移入 | [06-embedded-ide/](06-embedded-ide/README.md)（✅ 2026-12-18 从 `01-stm32/` 移出建夹：IDE 配置/下载不属裸机主线） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
-> `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇），
+> `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇；例外：ch02 IDE 整章与 ch01 的 1.2 已移至 `06-embedded-ide/`），
 > 本篇下面的"学习路线"表按**实验**编号，两者的映射见 `01-stm32/README.md`。
 > 预习衔接：`LDD-/09` 学过中断下半部、`10` 章（规划中）Pi 5 裸机
 > 会先走一遍"上电 → 启动 → main → 寄存器"，到这里换地址表就是 STM32 本体。
@@ -44,7 +45,7 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 | 地基② | `00.5-digital-logic/` | 位/门/触发器/存储器/流水线——0/1 怎么算、怎么存 | —（还没有代码） | 寄存器为什么是 32 位、中断为什么要同步 |
 | 地基③ | `00.7-analog-electronics/` | 二极管/三极管/运放——连续信号怎么进 ADC、电源怎么稳 | — | 传感器信号怎么调理、LDO 为什么能稳压 |
 | 前提 | `01-stm32/00-mental-model` | 还没有代码——先钉住"freestanding 是什么、C 怎么碰硬件" | — | 没 OS 的 C 凭什么能操作寄存器 |
-| 第 1 站 | `01-stm32/`（裸机 C，ch01–ch18） | 从零起步：`-nostdlib`、自己写 `Reset_Handler`/向量表/链接脚本，printf 自己 retarget 到 UART | **你自己**（crt0 + 链接脚本） | 上电到 main 之间发生了什么 |
+| 第 1 站 | `01-stm32/`（裸机 C，ch01–ch18；ch02 IDE 已移至 `06-embedded-ide/`） | 从零起步：`-nostdlib`、自己写 `Reset_Handler`/向量表/链接脚本，printf 自己 retarget 到 UART | **你自己**（crt0 + 链接脚本） | 上电到 main 之间发生了什么 |
 | 第 2 站 | `01-stm32/labs/02-libopencm3`、`03-hal` | 仍是 freestanding，只是寄存器操作交给库；换板子不改业务逻辑 | 还是你（库不改启动） | 裸机寄存器 vs 库 vs HAL 差在哪 |
 | 第 3 站 | `02-freertos/` | 叠一个**抢占式调度器**：任务/队列/信号量/中断管理——但内核下面依旧没有 OS | 你的启动代码先跑，再把控制权交给调度器 | 没有 OS 怎么实现"同时"跑多件事 |
 | 第 4 站 | `03-zephyr/` | 工程化 RTOS：devicetree + Kconfig + west，把前几站的手工配置变成描述文件 | Zephyr 的启动链（仍是 freestanding） | 量产项目怎么组织一个 freestanding 工程 |
@@ -103,6 +104,8 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
 05-pid-control/  数字控制专书：李元春《计算机控制系统（第 3 版）》10 章
                  ✅ 已写满 51 篇正文 + 10 篇章导航（ch01–ch10），无 ⬜ 残留
                  主机侧 clang 数值仿真（pid_lab.c~pid_lab8.c），贴完整源码并抽回重编译；无真板实验
+06-embedded-ide/ IDE 专题（非书）：常用 IDE 对比与怎么选 + 《裸机C编程》ch02 整章（2.1–2.6）
+                 与 ch01 的 1.2，2026-12-18 从 01-stm32/ 移出（IDE 配置/下载不属裸机主线）
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
