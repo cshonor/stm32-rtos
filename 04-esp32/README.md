@@ -4,7 +4,7 @@
 > ESP32 这条不重来一遍，只补它独有的东西——Wi-Fi / BLE / ESP-IDF 生态。
 > 全路径主线见[仓库顶层 README](../README.md)。
 >
-> 状态：✅ **73 篇逐节笔记骨架已建**（2026-12-03，按书目录全覆盖 15 章）。
+> 状态：✅ **73 篇逐节笔记骨架已建**（2026-12-03，按书目录全覆盖 15 章；2026-12-19 起三合一为 20 篇合并笔记）。
 > ⚠️ **笔记性质**：按书的**目录框架** + ESP-IDF 官方文档整理，**未逐章精读原书、未在真机运行**。
 > 这是「概念地图」不是「读书实录」——每篇的技术内容来自公开文档与通用原理，不含实测数据。
 > ESP32-C3 开发板在采购清单里，上板后要把实测结果回填进来。
@@ -54,7 +54,7 @@
 
 | 章 | 导航 | 节数 | 一句话 |
 |---|---|---|---|
-| ch07 | [07-wifi-connection/](07-wifi-connection/README.md) | 6 | Wi-Fi 基础、配网、esp_wifi 编程；BLE 见 [7.2 蓝牙基础知识](07-wifi-connection/7.2-蓝牙基础知识.md)（已补完整协议骨架）→ [04.5 BLE 专书](../04.5-ble-protocol/README.md)（独立成书） |
+| ch07 | [07-wifi-connection/](07-wifi-connection/README.md) | 6 | Wi-Fi 基础、配网、esp_wifi 编程；BLE 见 [7.2 蓝牙基础知识](07-wifi-connection/7.1~7.3-wifi-connection.md#72-蓝牙基础知识)（已补完整协议骨架）→ [04.5 BLE 专书](../04.5-ble-protocol/README.md)（独立成书） |
 | ch08 | [08-local-control/](08-local-control/README.md) | 6 | 本地发现与 TCP/HTTP/UDP/CoAP 协议 |
 | ch09 | [09-cloud-control/](09-cloud-control/README.md) | 5 | MQTT 协议与安全、RainMaker 远程控制 |
 | ch10 | [10-app-development/](10-app-development/README.md) | 8 | Android/iOS 工程与 RainMaker SDK 接入 |

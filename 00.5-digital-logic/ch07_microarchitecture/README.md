@@ -1,6 +1,6 @@
 # 第7章 微结构
 
-> **定位：** 全书核心桥 —— 用 Ch2/3/5 的门、寄存器、ALU、存储器 + Ch3 FSM，**实现 Ch6 的 ARM ISA**。  
+> **定位：** 全书核心桥 —— 用 Ch2/3/5 的门、寄存器、ALU、存储器 + Ch3 FSM，**实现 Ch6 的 ARM ISA**。
 > **对照：** ↔ [CSAPP Ch4](https://github.com/cshonor/hft-embedded-linux-study/tree/main/02-computer-systems/chapter-04-processor-architecture/README.md)（Y86 SEQ/PIPE；概念同构，ISA 不同）。
 
 **三种方案折中：**
@@ -22,14 +22,14 @@
 
 | 小节 | 档位 | 笔记 |
 |------|------|------|
-| 7.1 引言 | 浅读 | [7.1_引言.md](./7.1_引言.md) |
-| 7.2 性能分析 | 浅读 | [7.2_性能分析.md](./7.2_性能分析.md) |
-| 7.3 单周期处理器 | **精读（概念）** · ↔ SEQ | [7.3_单周期处理器.md](./7.3_单周期处理器.md) |
-| 7.4 多周期处理器 | 浅读/可跳 | [7.4_多周期处理器.md](./7.4_多周期处理器.md) |
-| 7.5 流水线处理器 | **精读** · **冲突** · ↔ PIPE | [7.5_流水线处理器.md](./7.5_流水线处理器.md) |
-| 7.6 HDL 表示 | **跳过**（本路线） | [7.6_硬件描述语言表示.md](./7.6_硬件描述语言表示.md) |
-| 7.7 高级微结构 | 可选扫 | [7.7_高级微结构.md](./7.7_高级微结构.md) |
-| 7.8 ARM 微结构演变 | 可选 | [7.8_现实世界视角-ARM微结构的演变.md](./7.8_现实世界视角-ARM微结构的演变.md) |
-| 7.9 总结 | 浅读 | [7.9_总结.md](./7.9_总结.md) |
+| 7.1 引言 | 浅读 | [7.1_引言.md](7.1~7.3-microarchitecture.md#71-引言) |
+| 7.2 性能分析 | 浅读 | [7.2_性能分析.md](7.1~7.3-microarchitecture.md#72-性能分析) |
+| 7.3 单周期处理器 | **精读（概念）** · ↔ SEQ | [7.3_单周期处理器.md](7.1~7.3-microarchitecture.md#73-单周期处理器) |
+| 7.4 多周期处理器 | 浅读/可跳 | [7.4_多周期处理器.md](7.4~7.6-microarchitecture.md#74-多周期处理器) |
+| 7.5 流水线处理器 | **精读** · **冲突** · ↔ PIPE | [7.5_流水线处理器.md](7.4~7.6-microarchitecture.md#75-流水线处理器) |
+| 7.6 HDL 表示 | **跳过**（本路线） | [7.6_硬件描述语言表示.md](7.4~7.6-microarchitecture.md#76-硬件描述语言表示) |
+| 7.7 高级微结构 | 可选扫 | [7.7_高级微结构.md](7.7~7.9-microarchitecture.md#77-高级微结构) |
+| 7.8 ARM 微结构演变 | 可选 | [7.8_现实世界视角-ARM微结构的演变.md](7.7~7.9-microarchitecture.md#78-现实世界视角arm-微结构的演变) |
+| 7.9 总结 | 浅读 | [7.9_总结.md](7.7~7.9-microarchitecture.md#79-总结) |
 
 ← [书仓总 README](../README.md) · 上章 [ch06](../ch06_architecture/README.md) · 下章 [ch08](../ch08_memory/README.md) · [cross_ref](../cross_ref/csapp_ch4_link.md)

@@ -7,7 +7,7 @@
 
 | 小节 | 内容 |
 |---|---|
-| [3.1 控制器](3.1-controller.md) | 物理层、直接测试模式、链路层、HCI |
-| [3.2 主机](3.2-host.md) | L2CAP、SMP、ATT、GATT、GAP |
-| [3.3 应用层](3.3-application-layer.md) | 特性、服务、规范如何变成产品功能 |
-| [3.4 协议栈划分](3.4-stack-splits.md) | 单芯片、双芯片、三芯片方案 |
+| [3.1 控制器](3.1~3.4-architecture.md#31-控制器) | 物理层、直接测试模式、链路层、HCI |
+| [3.2 主机](3.1~3.4-architecture.md#32-主机) | L2CAP、SMP、ATT、GATT、GAP |
+| [3.3 应用层](3.1~3.4-architecture.md#33-应用层) | 特性、服务、规范如何变成产品功能 |
+| [3.4 协议栈划分](3.1~3.4-architecture.md#34-协议栈划分) | 单芯片、双芯片、三芯片方案 |

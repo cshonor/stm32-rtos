@@ -1,7 +1,7 @@
 # Cross-ref · 时序 / 流水线 ↔ HFT x86
 
 > **Core Concept:** 组合延迟、流水线冒险、Cache 和缺页最终都会表现为软件延迟。
-> **Link Target:** [7.2 性能分析](../ch07_microarchitecture/7.2_性能分析.md) · [8.2 AMAT](../ch08_memory/8.2_存储器系统性能分析.md)
+> **Link Target:** [7.2 性能分析](../ch07_microarchitecture/7.1~7.3-microarchitecture.md#72-性能分析) · [8.2 AMAT](../ch08_memory/8.1~8.5-memory.md#82-存储器系统性能分析)
 
 | 硬件事实 | 软件后果 | 常见手段 |
 |---|---|---|

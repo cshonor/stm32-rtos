@@ -19,7 +19,7 @@
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
 > | `04-esp32/`（硬件支线） | ESP32 官方应用笔记 + ESP-IDF 文档（Wi-Fi/MQTT/配网/生态） | [04-esp32/](04-esp32/README.md)（🚧 概念地图，未上板；BLE 协议另见 04.5） |
 > | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
-> | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（✅ 已写满：10 章 51 篇正文 + 10 篇章导航；ch01 为概念篇，其余全部为主机侧数值仿真，未上板） |
+> | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（✅ 已写满：10 章 13 篇合并笔记（51 篇原小节）+ 10 篇章导航；ch01 为概念篇，其余全部为主机侧数值仿真，未上板） |
 > | `06-embedded-ide/`（IDE 专题，非书） | 嵌入式常用 IDE 对比与怎么选（CubeIDE / Keil / IAR / SW4STM32 / VS Code / 纯命令行）；《裸机C编程》ch02 整章 + ch01 的 1.2 移入 | [06-embedded-ide/](06-embedded-ide/README.md)（✅ 2026-12-18 从 `01-stm32/` 移出建夹：IDE 配置/下载不属裸机主线） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
@@ -75,10 +75,10 @@ hosted 那边看"OS 已经给你造好了、你只要按接口用"。详见文�
 ## 目录结构
 
 ```
-00-circuit-analysis/    硬件地基·电路：邱关源《电路》18 章，✅ 已写满 65 篇（精读 ch01-07/11/17，浅读概览 08-10/12-16/18）
+00-circuit-analysis/    硬件地基·电路：邱关源《电路》18 章，✅ 已写满 65 篇（精读 ch01-07/11/17，浅读概览 08-10/12-16/18；三合一为 18 篇合并笔记）
 00.5-digital-logic/     硬件地基·数电：从 HFT 仓迁入的 102 篇（CMOS→门→触发器→CPU→Cache），
                       ch01–ch09 + cross_ref/lab_logisim；跨仓链接已改 GitHub 绝对链接
-00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，✅ 已写满 48 篇（ch06 反馈为够用概览）
+00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，✅ 已写满 48 篇（ch06 反馈为够用概览；三合一为 14 篇合并笔记）
 tools/        工具台：环境自检 / 烧录 / 调试 / 生成新实验（说明见 tools/README.md）
 mk/           构建层：一份共享的 CFLAGS/LDFLAGS/规则，各 lab 的 Makefile 缩到 4 行
 boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换板子只动这里
@@ -90,11 +90,11 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
   labs/        实验线：00-toolchain-clang（clang 工具链）→ 01-bare-metal（裸机C，主线）→
                  02-libopencm3（库）→ 03-gpio-blink / 03-hal → 04-uart-printf → 05-exti-button → 06-timer
                  → 07-hello（工具台参考实验：Makefile 只有 4 行的最小可跑工程）
-02-freertos/     《Mastering the FreeRTOS Real Time Kernel》笔记：章节平铺（01–12，✅ 已写满 44 篇）
+02-freertos/     《Mastering the FreeRTOS Real Time Kernel》笔记：章节平铺（01–12，✅ 已写满 44 篇，三合一为 13 篇合并笔记）
   labs/        FreeRTOS 移植与任务实验 01–04（等裸机三件套通了再进）
-03-zephyr/       《Zephyr RTOS Embedded C Programming》(Eliasz) 笔记：章节平铺（01–12，✅ 已写满 43 篇）
+03-zephyr/       《Zephyr RTOS Embedded C Programming》(Eliasz) 笔记：章节平铺（01–12，✅ 已写满 43 篇，三合一为 13 篇合并笔记）
   labs/        Zephyr 实验 01–04（第二遍的工程化路线，最后走）
-04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/MQTT/ESP-IDF），🚧 起步中（概念地图 73 篇，未上板）
+04-esp32/        ESP32 平台支线：概念迁移 + 联网生态（Wi-Fi/MQTT/ESP-IDF），🚧 起步中（概念地图 73 篇，三合一为 20 篇合并笔记；未上板）
                  定位 = STM32 主线的接力，不是重学一遍 RTOS；产出位是下面的实验 2
                  7.2 蓝牙基础已补完整协议骨架 → 完整 BLE 内容在平级的 04.5/
 04.5-ble-protocol/ BLE 协议专书：按《低功耗蓝牙开发权威指南》ch01–ch15 重组
@@ -102,7 +102,7 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
                  原 4.1–4.12 保留为 ESP32 工程补编，labs/01-nimble-peripheral 实验保留
                  与 04-esp32 平级（独立成书），ESP32-C3 真机未跑
 05-pid-control/  数字控制专书：李元春《计算机控制系统（第 3 版）》10 章
-                 ✅ 已写满 51 篇正文 + 10 篇章导航（ch01–ch10），无 ⬜ 残留
+                 ✅ 已写满 51 篇正文 + 10 篇章导航（ch01–ch10），无 ⬜ 残留；三合一为 13 篇合并笔记
                  主机侧 clang 数值仿真（pid_lab.c~pid_lab8.c），贴完整源码并抽回重编译；无真板实验
 06-embedded-ide/ IDE 专题（非书）：常用 IDE 对比与怎么选 + 《裸机C编程》ch02 整章（2.1–2.6）
                  与 ch01 的 1.2，2026-12-18 从 01-stm32/ 移出（IDE 配置/下载不属裸机主线）
