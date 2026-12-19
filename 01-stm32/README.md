@@ -3,7 +3,7 @@
 > **freestanding 路径 · 第 1 站（含第 2 站）**：书 ch01–ch18 是从零起步的裸机 C——
 > `-nostdlib`、自己写启动/向量表/链接脚本，回答"上电到 main 之间发生了什么"；
 > `labs/02-libopencm3`、`03-hal` 则是第 2 站（同一片 freestanding 空地上借库/HAL 的轮子）。
-> 地基篇 [00-mental-model](00-mental-model/00.1-没有OS的C语言.md) 先把 freestanding 概念钉死，再进书。
+> 地基篇 [00-mental-model](00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding) 先把 freestanding 概念钉死，再进书。
 > 全路径主线见[仓库顶层 README](../README.md#这是一条-freestanding-学习路径)。
 >
 > 本目录 = 书 + 实验：笔记章节直接平铺在本目录下（00–21 + 附录），
@@ -24,24 +24,24 @@
 ## 设备图鉴：进书前先看一眼「外设长什么样」
 
 读笔记时想直观看到 ADC、定时器这些「设备」是什么样子，先看清一件事：
-**它们在 MCU 硅片里，是片内外设，不是能拍照的零件**——[19.5](19-systick-and-timer/19.5-通用定时器TIM2TIM3.md)
+**它们在 MCU 硅片里，是片内外设，不是能拍照的零件**——[19.5](19-systick-and-timer/19.4~19.7-systick-and-timer.md#195-通用定时器-tim2tim3)
 已经写明「板上没有对应的独立芯片」。能拍照的是板卡、芯片封装、晶振、外置模块那一层。
 
 ![STM32 设备图鉴总览：左侧是能拍照的实物层，右侧是只能画框图的片内外设层](../hardware/figures/mcu-peripherals-map.svg)
 
 > 图就直接在这篇里，已经显示在上面，不用点开；看不清就把页面放大。
-> 具体到某个外设：ADC 结构框图嵌在 [5.3 循环](05-control-flow-button/5.3-循环.md)，
-> TIM2 结构框图嵌在 [19.5 通用定时器](19-systick-and-timer/19.5-通用定时器TIM2TIM3.md)，
-> 时钟树图嵌在 [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)；集中索引与「实物照片怎么补」见
+> 具体到某个外设：ADC 结构框图嵌在 [5.3 循环](05-control-flow-button/5.1~5.3-control-flow-button.md#53-循环)，
+> TIM2 结构框图嵌在 [19.5 通用定时器](19-systick-and-timer/19.4~19.7-systick-and-timer.md#195-通用定时器-tim2tim3)，
+> 时钟树图嵌在 [21.1 时钟树原理](21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz)；集中索引与「实物照片怎么补」见
 > [hardware/README §6](../hardware/README.md)。
 >
 > 图鉴回答「它是什么」；想知道「片内走总线、出芯片才走 UART/SPI/I²C/CAN」这条**通信分层**，
 > 看 [hardware/README §6.5](../hardware/README.md) 的两层链路图与三处辨误，
-> 四协议对比收口见 [24.4](24-can-bus/24.4-四协议对比表.md)。
+> 四协议对比收口见 [24.4](24-can-bus/24.1~24.4-can-bus.md#244-spi--i²c--uart--can-四协议对比表)。
 > 再往里一层「AHB 和 APB 本身是什么、桥干什么、F103 上各挂谁」，看
-> [hardware/README §6.6](../hardware/README.md) 与 [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)。
+> [hardware/README §6.6](../hardware/README.md) 与 [21.1 时钟树原理](21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz)。
 > 最底下一层「寄存器是载体、总线是通道」：三条访问路径与 `|=`/`&=~` 的反汇编对照，
-> 看 [hardware/README §6.7](../hardware/README.md) 与 [00.2 操作硬件的三个手段](00-mental-model/00.2-操作硬件的三个手段.md)。
+> 看 [hardware/README §6.7](../hardware/README.md) 与 [00.2 操作硬件的三个手段](00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)。
 
 ---
 
@@ -204,12 +204,12 @@
 
 | 想弄清的 C 写法 | 直接看哪篇 | 笔记里已经写的内容 |
 |---|---|---|
-| `GPIOA` 是不是指针、`->`、`\|=`、`1u << 5`、BSRR | [3.1 使用 NUCLEO-F030R8 开发板](03-embedded-system-programming/3.1-使用NUCLEO-F030R8开发板.md) | §2.4⑤ 把 CMSIS 指针风格和本文宏风格对照，逐拆 `GPIOA->ODR \|= (1u << 5)` |
-| `#define`、强制类型转换、`volatile`、`&= ~mask`、`main(void)`、`for(;;)` | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.3-你的第一个嵌入式程序.md) | 「先读懂程序里的 C 语言」整节，按点灯源码逐句解释 |
-| 函数指针 `typedef void (*isr_t)(void)`、`extern`、指针自增 `*dst++ = *src++`、`static inline`、`uintptr_t` | [19.7 与 PC 和 LDD- 侧对照与最小可跑](19-systick-and-timer/19.7-与PC和LDD-侧对照与最小可跑.md) | §1.1 专门拆完整 freestanding 单文件程序里的 C 语法 |
-| 位运算、`1u << n`、`~mask`、`\|=`、`&=` 为什么能改寄存器 | [4.12 用位操作控制内存映射 IO 寄存器](04-numbers-and-bitops/4.12-用位操作控制内存映射IO寄存器.md) | 位掩码与 MMIO 寄存器的对应关系 |
-| 结构体、`typedef`、函数指针 | [8.13 typedef](08-complex-types/8.13-typedef.md)、[8.14 函数指针与 typedef](08-complex-types/8.14-函数指针与typedef.md)、[8.15 typedef 和 struct](08-complex-types/8.15-typedef和struct.md) | 复杂类型的 C 语言本体 |
-| 数组、指针、`&`、`*`、指针算术 | [6.1 数组](06-arrays-pointers-strings/6.1-数组.md)、[6.2 底层细节：指针](06-arrays-pointers-strings/6.2-底层细节：指针.md)、[6.3 数组和指针算术](06-arrays-pointers-strings/6.3-数组和指针算术.md) | C 指针与内存模型 |
+| `GPIOA` 是不是指针、`->`、`\|=`、`1u << 5`、BSRR | [3.1 使用 NUCLEO-F030R8 开发板](03-embedded-system-programming/3.1~3.3-embedded-system-programming.md#31-使用-nucleo-f030r8-开发板) | §2.4⑤ 把 CMSIS 指针风格和本文宏风格对照，逐拆 `GPIOA->ODR \|= (1u << 5)` |
+| `#define`、强制类型转换、`volatile`、`&= ~mask`、`main(void)`、`for(;;)` | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.1~3.3-embedded-system-programming.md#33-你的第一个嵌入式程序) | 「先读懂程序里的 C 语言」整节，按点灯源码逐句解释 |
+| 函数指针 `typedef void (*isr_t)(void)`、`extern`、指针自增 `*dst++ = *src++`、`static inline`、`uintptr_t` | [19.7 与 PC 和 LDD- 侧对照与最小可跑](19-systick-and-timer/19.4~19.7-systick-and-timer.md#197-与-pc-和-ldd--侧对照与最小可跑) | §1.1 专门拆完整 freestanding 单文件程序里的 C 语法 |
+| 位运算、`1u << n`、`~mask`、`\|=`、`&=` 为什么能改寄存器 | [4.12 用位操作控制内存映射 IO 寄存器](04-numbers-and-bitops/4.10~4.12-numbers-and-bitops.md#412-用位操作控制内存映射-io-寄存器) | 位掩码与 MMIO 寄存器的对应关系 |
+| 结构体、`typedef`、函数指针 | [8.13 typedef](08-complex-types/8.13~8.15-complex-types.md#813-typedef)、[8.14 函数指针与 typedef](08-complex-types/8.13~8.15-complex-types.md#814-函数指针与-typedef)、[8.15 typedef 和 struct](08-complex-types/8.13~8.15-complex-types.md#815-typedef-和-struct) | 复杂类型的 C 语言本体 |
+| 数组、指针、`&`、`*`、指针算术 | [6.1 数组](06-arrays-pointers-strings/6.1~6.5-arrays-pointers-strings.md#61-数组)、[6.2 底层细节：指针](06-arrays-pointers-strings/6.1~6.5-arrays-pointers-strings.md#62-底层细节指针)、[6.3 数组和指针算术](06-arrays-pointers-strings/6.1~6.5-arrays-pointers-strings.md#63-数组和指针算术) | C 指针与内存模型 |
 | 预处理宏、条件编译、`#include` | [12 预处理器](12-preprocessor/README.md) | 第 12 章 6 篇逐节讲 `#define` / `#if` / 头文件 |
 | `static`、作用域、函数参数、栈帧 | [7 局部变量和函数](07-stack-frame-functions/README.md) | 第 7 章逐节讲函数与局部变量 |
 
@@ -227,14 +227,14 @@
 
 | 想弄清的板上部件 | 编号 | 直接看哪篇 |
 |---|---|---|
-| GPIO 输出 / 点灯 / `ODR` / `BSRR` / 位操作 | ⑧ | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.3-你的第一个嵌入式程序.md)、[4.12 用位操作控制 MMIO](04-numbers-and-bitops/4.12-用位操作控制内存映射IO寄存器.md) |
-| GPIO 输入 / 按键 / 上下拉 / EXTI | ⑤ ⑪ | [5.6 使用按钮](05-control-flow-button/5.6-使用按钮.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md)、[10.5 完整程序](10-interrupts/10.1~10.5-中断.md#105-完整程序) |
-| **内存包括哪些**（Flash / SRAM / 堆 / 栈） | ⑨ | [11.1 编译和链接的内存模型](11-linker/11.1-编译和链接的内存模型.md)、[13.1 堆](13-dynamic-memory/13.1-基本堆分配和释放.md)、[7.4 栈帧](07-stack-frame-functions/7.4-栈帧.md) |
-| 时钟从哪来 / 为什么要先开外设时钟 | ④ ⑨ | [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)、[21.2 为什么外设时钟要先开](21-clock-tree/21.2-为什么外设时钟要先开.md) |
-| 复位 / 向量表 / 上电流程 | ⑥ ⑨ | [3.2 建立嵌入式项目](03-embedded-system-programming/3.2-建立嵌入式项目.md)、[19.7 最小可跑](19-systick-and-timer/19.7-与PC和LDD-侧对照与最小可跑.md) |
-| 烧录 / 调试 / 连不上板子 | ① ② ③ | [3.6 调试应用程序](03-embedded-system-programming/3.6-调试应用程序.md)、[3.10 其他问题](03-embedded-system-programming/3.10-其他问题.md) |
-| 串口 / I²C / CAN 从哪些引脚出 | ⑩ ⑨ | [23.1 UART 板级定位](23-uart-protocol-comparison/23.1-UART的板级定位.md)、[22.1 I²C 协议基础](22-i2c-protocol/22.1-协议基础.md)、[24.1 CAN](24-can-bus/24.1-CAN的定位与物理层.md) |
-| 电源 / 3V3 / GND / ADC 排针 | ⑪ ⑦ | [00.2 操作硬件的三个手段](00-mental-model/00.2-操作硬件的三个手段.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md) |
+| GPIO 输出 / 点灯 / `ODR` / `BSRR` / 位操作 | ⑧ | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.1~3.3-embedded-system-programming.md#33-你的第一个嵌入式程序)、[4.12 用位操作控制 MMIO](04-numbers-and-bitops/4.10~4.12-numbers-and-bitops.md#412-用位操作控制内存映射-io-寄存器) |
+| GPIO 输入 / 按键 / 上下拉 / EXTI | ⑤ ⑪ | [5.6 使用按钮](05-control-flow-button/5.4~5.6-control-flow-button.md#56-使用按钮)、[5.8 选择下拉电路](05-control-flow-button/5.7~5.9-control-flow-button.md#58-选择下拉电路)、[10.5 完整程序](10-interrupts/10.1~10.5-中断.md#105-完整程序) |
+| **内存包括哪些**（Flash / SRAM / 堆 / 栈） | ⑨ | [11.1 编译和链接的内存模型](11-linker/11.1~11.3-linker.md#111-编译和链接的内存模型)、[13.1 堆](13-dynamic-memory/13.1~13.4-dynamic-memory.md#131-基本堆分配和释放)、[7.4 栈帧](07-stack-frame-functions/7.4~7.6-stack-frame-functions.md#74-栈帧) |
+| 时钟从哪来 / 为什么要先开外设时钟 | ④ ⑨ | [21.1 时钟树原理](21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz)、[21.2 为什么外设时钟要先开](21-clock-tree/21.1~21.2-clock-tree.md#212-为什么外设时钟要先开rcc-门控与-rcc_clock_setup_pll) |
+| 复位 / 向量表 / 上电流程 | ⑥ ⑨ | [3.2 建立嵌入式项目](03-embedded-system-programming/3.1~3.3-embedded-system-programming.md#32-建立嵌入式项目)、[19.7 最小可跑](19-systick-and-timer/19.4~19.7-systick-and-timer.md#197-与-pc-和-ldd--侧对照与最小可跑) |
+| 烧录 / 调试 / 连不上板子 | ① ② ③ | [3.6 调试应用程序](03-embedded-system-programming/3.4~3.6-embedded-system-programming.md#36-调试应用程序)、[3.10 其他问题](03-embedded-system-programming/3.7~3.10-embedded-system-programming.md#310-其他问题) |
+| 串口 / I²C / CAN 从哪些引脚出 | ⑩ ⑨ | [23.1 UART 板级定位](23-uart-protocol-comparison/23.1~23.3-uart-protocol-comparison.md#231-uart-的板级定位异步点对点与两个例外)、[22.1 I²C 协议基础](22-i2c-protocol/22.1~22.5-i2c-protocol.md#221-两根线四个信号地址帧与时钟延展)、[24.1 CAN](24-can-bus/24.1~24.4-can-bus.md#241-can-的定位与物理层差分终端电阻多主机) |
+| 电源 / 3V3 / GND / ADC 排针 | ⑪ ⑦ | [00.2 操作硬件的三个手段](00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[5.8 选择下拉电路](05-control-flow-button/5.7~5.9-control-flow-button.md#58-选择下拉电路) |
 
 > 覆盖范围：本书 **26 个章节导航全部内嵌这张图**，另有 **34 篇**直接对应板上部件的小节正文内嵌并逐篇注明编号。
 > 纯 C 语法篇（数组、预处理、浮点等）不重复贴图——它们不对应某个具体元件，但翻到该章导航仍能看到板子。

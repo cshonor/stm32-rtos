@@ -10,7 +10,7 @@
 本章是全 12 章里篇幅最大的一章，也是实验 01-hello-task 的全部理论。
 
 硬件落点（SysTick + PendSV + MSP/PSP 双栈）已在
-[01-stm32 ch20.1](../../01-stm32/20-towards-freertos/20.1-任务与调度的硬件落点.md)
+[01-stm32 ch20.1](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
 讲过；本章站在 **API 与状态机**层面，两者互补。
 
 ## 只看这一页（速览）
@@ -76,7 +76,7 @@
 
 ## 前置 / 后续
 
-- **前置**：[ch20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1-任务与调度的硬件落点.md)
+- **前置**：[ch20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
   （PendSV/SysTick/双栈）+ [ch02 堆内存](../02-heap-memory/README.md)（TCB 和栈从哪来）
 - **后续**：[ch04 队列管理](../04-queue-management/README.md)（任务之间怎么传数据）
   → 实验 [`02-freertos/labs/01-hello-task`](../labs/01-hello-task/README.md)

@@ -64,8 +64,8 @@
 
 - **前置**：[ch06 中断管理](../06-interrupt-management/README.md)
   + [ch11 开发者支持](../11-developer-support/README.md)（检测工具全在那章）
-  + [19.6 时间相关的三个经典 Bug](../../01-stm32/19-systick-and-timer/19.6-时间相关的三个经典Bug.md)
-  + [20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1-任务与调度的硬件落点.md)
+  + [19.6 时间相关的三个经典 Bug](../../01-stm32/19-systick-and-timer/19.4~19.7-systick-and-timer.md#196-时间相关的三个经典-bug)
+  + [20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
 - **后续**：实验卡住时**先翻这章再翻调试器**
 
 ## 本章技术债（诚实记录）

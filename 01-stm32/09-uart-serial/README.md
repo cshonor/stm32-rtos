@@ -52,7 +52,7 @@ printf → (libc) → write(2) → 系统调用 → 内核 tty 驱动 → 串口
 - `put_uint` 用 `while` 而不是 `do-while`：`v==0` 时输出空串，只在边界值暴露（9.3）
 - 按 72 MHz 算 BRR 而实际跑 8 MHz：实际波特率 12800，差 9 倍，主机满屏乱码（9.4）
 - 漏开外设时钟是裸机第一号静默失败；且 NUCLEO 板载 USB 口接的是 USART2（PA2/PA3），用 USART1 永远收不到（9.5）
-- 以为两边要先把 RCC 时钟同步好才能串口通信：UART 异步、无时钟线，**各自配各自的 RCC 与波特率**，靠起始位用本地时钟重新对齐；SPI 的 SCK 也只是主机外设输出的信号，不是改从机 RCC（9.5、[21.1](../21-clock-tree/21.1-时钟树原理.md)、24.4）
+- 以为两边要先把 RCC 时钟同步好才能串口通信：UART 异步、无时钟线，**各自配各自的 RCC 与波特率**，靠起始位用本地时钟重新对齐；SPI 的 SCK 也只是主机外设输出的信号，不是改从机 RCC（9.5、[21.1](../21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz)、24.4）
 - 把 `USARTDIV ≈ 468.75` 的整数部分 `0x1D4` 直接写进 BRR：BRR 是 12 位整数 + 4 位小数，正确是 `(468<<4)|12 = 0x1D4C`；只写 `0x1D4` 得到 153846 baud、差 16 倍（9.4、9.5 Q4）
 - `GPIOA->CRH &= 0xFFFFF0FF` 清的是 PA10 那 4 位，PA9 复位值 `0x4` 被或成 `0xF`（复用开漏）；无 `volatile` 的 500000 次空延时循环被 `-Os` 整段删除（9.5 Q4 有 CRH 链与反汇编对照）
 
@@ -60,13 +60,13 @@ printf → (libc) → write(2) → 系统调用 → 内核 tty 驱动 → 串口
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 9.1 | 一次写一个字符的字符串 | [9.1-一次写一个字符的字符串](9.1-一次写一个字符的字符串.md) |
-| 9.2 | 定义我们的 putchar | [9.2-定义我们的putchar](9.2-定义我们的putchar.md) |
-| 9.3 | 串行输出 | [9.3-串行输出](9.3-串行输出.md) |
-| 9.4 | 串行通信简史 | [9.4-串行通信简史](9.4-串行通信简史.md) |
-| **9.5** | **串口 Hello World** | **[9.5-串口HelloWorld](9.5-串口HelloWorld.md)（本章核心）** |
-| 9.6 | Windows 与设备通信 | [9.6-Windows与设备通信](9.6-Windows与设备通信.md) |
-| 9.7 | Linux 和 macOS 与设备通信 | [9.7-Linux和macOS与设备通信](9.7-Linux和macOS与设备通信.md) |
+| 9.1 | 一次写一个字符的字符串 | [9.1-一次写一个字符的字符串](9.1~9.3-uart-serial.md#91-一次写一个字符的字符串) |
+| 9.2 | 定义我们的 putchar | [9.2-定义我们的putchar](9.1~9.3-uart-serial.md#92-定义我们的-putchar) |
+| 9.3 | 串行输出 | [9.3-串行输出](9.1~9.3-uart-serial.md#93-串行输出) |
+| 9.4 | 串行通信简史 | [9.4-串行通信简史](9.4~9.7-uart-serial.md#94-串行通信简史) |
+| **9.5** | **串口 Hello World** | **[9.5-串口HelloWorld](9.4~9.7-uart-serial.md#95-串口-hello-world)（本章核心）** |
+| 9.6 | Windows 与设备通信 | [9.6-Windows与设备通信](9.4~9.7-uart-serial.md#96-windows-与设备通信) |
+| 9.7 | Linux 和 macOS 与设备通信 | [9.7-Linux和macOS与设备通信](9.4~9.7-uart-serial.md#97-linux-和-macos-与设备通信) |
 
 > 说明：本章小节**页码未从目录页逐条核对**（只知整章 p119–134），故不列单节页码。
 > 9.6（Windows）**未在本机实测**（本机 macOS），已在篇首标注；9.7 的 macOS 部分是实测的。
@@ -148,8 +148,8 @@ which screen → /usr/bin/screen（系统自带）；minicom 未装；pyserial �
   [第 6 章 数组、指针和字符串](../06-arrays-pointers-strings/README.md)（`'\0'` 与字符串）、
   [第 8 章 复杂数据类型](../08-complex-types/README.md)（把裸地址宏换成寄存器结构体）
 - 后续：[ch10 中断](../10-interrupts/10.1~10.5-中断.md#104-用缓冲区提速)（**接收必须走中断 + 环形缓冲**）、
-  [11.1 内存模型](../11-linker/11.1-编译和链接的内存模型.md)（`.rodata` 里的日志字符串）、
-  [ch19 SysTick](../19-systick-and-timer/19.3-g_ms与回绕安全的时间比较.md)（给日志加毫秒时间戳）
-- 横向：[12.4 条件编译](../12-preprocessor/12.4-条件编译.md)（`__FILE__`/`__LINE__` 的 Flash 代价）
+  [11.1 内存模型](../11-linker/11.1~11.3-linker.md#111-编译和链接的内存模型)（`.rodata` 里的日志字符串）、
+  [ch19 SysTick](../19-systick-and-timer/19.1~19.3-systick-and-timer.md#193-g_ms-与回绕安全的时间比较)（给日志加毫秒时间戳）
+- 横向：[12.4 条件编译](../12-preprocessor/12.4~12.6-preprocessor.md#124-条件编译)（`__FILE__`/`__LINE__` 的 Flash 代价）
 - **LDD- 侧**：Linux 的 `printk` → 串口驱动 → `uart_driver`，
   层次和本章完全对应，只是中间几层是内核写的。

@@ -81,10 +81,10 @@ section                   size        addr
 
 | 实测发现 | 笔记落点 |
 |---|---|
-| 丢掉 volatile 的轮询会被搬出循环（`wait_press_bad/good` 反汇编对比） | [00.2 手段 2](../../00-mental-model/00.2-操作硬件的三个手段.md) |
-| 没人搬 .data，初值就是 RAM 垃圾（`Reset_Handler` 16 条指令） | [00.1 三、四](../../00-mental-model/00.1-没有OS的C语言.md) |
-| 编译器在背后调 `__aeabi_*`（`make check-libc` / `check-eabi`） | [00.1 二](../../00-mental-model/00.1-没有OS的C语言.md) |
-| freestanding 下能 include 什么（clang 23.1.0 逐个实测） | [00.3 二·补](../../00-mental-model/00.3-没有GCC行不行.md) |
+| 丢掉 volatile 的轮询会被搬出循环（`wait_press_bad/good` 反汇编对比） | [00.2 手段 2](../../00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算) |
+| 没人搬 .data，初值就是 RAM 垃圾（`Reset_Handler` 16 条指令） | [00.1 三、四](../../00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding) |
+| 编译器在背后调 `__aeabi_*`（`make check-libc` / `check-eabi`） | [00.1 二](../../00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding) |
+| freestanding 下能 include 什么（clang 23.1.0 逐个实测） | [00.3 二·补](../../00-mental-model/00.1~00.3-mental-model.md#003-没有-gcc-行不行编译器只是实现不是标准) |
 
 补充一句 lab 侧的做法：本目录的 `main.c` **一个头文件都不 include**，
 `u32`/`u8` 自己 `typedef`——这是「完全不依赖工具链给什么」的最保守写法。

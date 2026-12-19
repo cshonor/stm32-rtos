@@ -61,23 +61,23 @@
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 5.1 | if | [5.1-if](5.1-if.md) |
-| 5.2 | if-else | [5.2-if-else](5.2-if-else.md) |
-| 5.3 | 循环 | [5.3-循环](5.3-循环.md) |
-| 5.4 | while | [5.4-while](5.4-while.md) |
-| 5.5 | for | [5.5-for](5.5-for.md) |
-| 5.6 | 使用按钮 | [5.6-使用按钮](5.6-使用按钮.md) |
-| 5.7 | 初始化 | [5.7-初始化](5.7-初始化.md) |
-| 5.8 | 选择下拉电路 | [5.8-选择下拉电路](5.8-选择下拉电路.md) |
-| 5.9 | 获取按钮状态 | [5.9-获取按钮状态](5.9-获取按钮状态.md) |
-| 5.10 | 运行程序 | [5.10-运行程序](5.10-运行程序.md) |
-| 5.11 | 循环控制 | [5.11-循环控制](5.11-循环控制.md) |
-| 5.12 | break | [5.12-break](5.12-break.md) |
-| 5.13 | continue | [5.13-continue](5.13-continue.md) |
-| 5.14 | 反模式<br>├ 5.14.1 空 while 循环<br>└ 5.14.2 while 中的赋值 | [5.14-反模式](5.14-反模式.md) |
+| 5.1 | if | [5.1-if](5.1~5.3-control-flow-button.md#51-if) |
+| 5.2 | if-else | [5.2-if-else](5.1~5.3-control-flow-button.md#52-if-else) |
+| 5.3 | 循环 | [5.3-循环](5.1~5.3-control-flow-button.md#53-循环) |
+| 5.4 | while | [5.4-while](5.4~5.6-control-flow-button.md#54-while) |
+| 5.5 | for | [5.5-for](5.4~5.6-control-flow-button.md#55-for) |
+| 5.6 | 使用按钮 | [5.6-使用按钮](5.4~5.6-control-flow-button.md#56-使用按钮) |
+| 5.7 | 初始化 | [5.7-初始化](5.7~5.9-control-flow-button.md#57-初始化) |
+| 5.8 | 选择下拉电路 | [5.8-选择下拉电路](5.7~5.9-control-flow-button.md#58-选择下拉电路) |
+| 5.9 | 获取按钮状态 | [5.9-获取按钮状态](5.7~5.9-control-flow-button.md#59-获取按钮状态) |
+| 5.10 | 运行程序 | [5.10-运行程序](5.10~5.14-control-flow-button.md#510-运行程序) |
+| 5.11 | 循环控制 | [5.11-循环控制](5.10~5.14-control-flow-button.md#511-循环控制) |
+| 5.12 | break | [5.12-break](5.10~5.14-control-flow-button.md#512-break) |
+| 5.13 | continue | [5.13-continue](5.10~5.14-control-flow-button.md#513-continue) |
+| 5.14 | 反模式<br>├ 5.14.1 空 while 循环<br>└ 5.14.2 while 中的赋值 | [5.14-反模式](5.10~5.14-control-flow-button.md#514-反模式) |
 
 > 说明：书里的三级小节（5.14.1 / 5.14.2）**不单独开文件**，
-> 合并进 [5.14-反模式](5.14-反模式.md) 里的 `##` 标题。
+> 合并进 [5.14-反模式](5.10~5.14-control-flow-button.md#514-反模式) 里的 `##` 标题。
 > 本章小节**页码未从目录页逐条核对**（只知整章 p65–77），故不列单节页码。
 
 ## 与书的差异（重要）
@@ -111,4 +111,4 @@
 - 后续：[第 6 章 数组、指针和字符串](../06-arrays-pointers-strings/README.md)——
   去抖要的历史采样怎么存（环形缓冲）
 - 横向：[第 10 章 中断](../10-interrupts/README.md)（按键的终极方案 EXTI）、
-  [ch19 SysTick](../19-systick-and-timer/19.4-三种等待的对比.md)（去抖与延时的时基）
+  [ch19 SysTick](../19-systick-and-timer/19.4~19.7-systick-and-timer.md#194-三种等待的对比)（去抖与延时的时基）

@@ -1,7 +1,7 @@
 # Cross-ref · 数字逻辑 ↔ STM32 / 嵌入式 Linux
 
 > **Core Concept:** 同一个数字硬件事实，在裸机 C 中表现为寄存器操作，在 Linux 中表现为驱动模型。
-> **Link Target:** [STM32 3.1](../../01-stm32/03-embedded-system-programming/3.1-使用NUCLEO-F030R8开发板.md) · [I/O 系统](../ch09_io_online/9.0_I-O系统与RPi实践.md)
+> **Link Target:** [STM32 3.1](../../01-stm32/03-embedded-system-programming/3.1~3.3-embedded-system-programming.md#31-使用-nucleo-f030r8-开发板) · [I/O 系统](../ch09_io_online/9.0_I-O系统与RPi实践.md)
 
 | 数字/ARM 模块 | 硬件事实 | STM32 / Linux 落点 |
 |---|---|---|

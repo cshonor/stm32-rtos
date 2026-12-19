@@ -73,7 +73,7 @@ ISR→主循环的 ring buffer；FreeRTOS 队列就是那个思路的**带阻塞
 ## 前置 / 后续
 
 - **前置**：[ch03 任务管理](../03-task-management/README.md)（Blocked 态就是队列语义的燃料）
-  + [ch20.2 队列与信号量](../../01-stm32/20-towards-freertos/20.2-队列与信号量.md)
+  + [ch20.2 队列与信号量](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#202-队列与信号量isr--任务之间怎么传数据)
 - **后续**：[ch06 中断管理](../06-interrupt-management/README.md)（ISR 下半部的正规做法）
   → 实验 [`02-freertos/labs/02-queue`](../labs/02-queue/README.md)
 

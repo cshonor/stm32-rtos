@@ -66,7 +66,7 @@
 ## 前置 / 后续
 
 - **前置**：[ch06 中断管理](../06-interrupt-management/README.md)（信号量语义）
-  + [ch20.3 什么时候该上 RTOS](../../01-stm32/20-towards-freertos/20.3-什么时候该上RTOS.md)
+  + [ch20.3 什么时候该上 RTOS](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#203-什么时候该上-rtos落点-02-freertoslabs01-hello-task)
 - **后续**：实验 [`02-freertos/labs/04-mutex-priority`](../labs/04-mutex-priority/README.md)
   （在真机上把优先级反转跑出来，再上继承对比）
 
