@@ -17,7 +17,7 @@
 
 ## 工程关联
 
-- [4.12 nRF Connect 验证与排错](../4.10~4.12-ch4.md#412-nrf-connect-验证与排错)
+- [4.12 nRF Connect 验证与排错](../4.10~4.12-MTU长数据与应用层分片-完整NimBLE外设实现-nRFConnect验证与排错.md#412-nrf-connect-验证与排错)
 - 后续可结合 ESP-IDF 的射频测试工具与 Nordic 测试硬件展开。
 
 ## 本章正文

@@ -24,7 +24,7 @@
 
 ## 现有补充材料
 
-- [4.12 nRF Connect 验证与排错](../4.10~4.12-ch4.md#412-nrf-connect-验证与排错)
+- [4.12 nRF Connect 验证与排错](../4.10~4.12-MTU长数据与应用层分片-完整NimBLE外设实现-nRFConnect验证与排错.md#412-nrf-connect-验证与排错)
 - [实验记录模板](../labs/01-nimble-peripheral/README.md)
 
 ## 本章正文

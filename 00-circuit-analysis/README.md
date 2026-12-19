@@ -107,7 +107,7 @@
 
 ## 衔接
 
-- **上游**：`00.5-digital-logic` 的 [1.7 CMOS / PN 结](../00.5-digital-logic/ch01_binary/1.7~1.7.2-binary.md#17-cmos晶体管) ——
+- **上游**：`00.5-digital-logic` 的 [1.7 CMOS / PN 结](../00.5-digital-logic/ch01_binary/1.7~1.7.2-CMOS晶体管-单管-CMOS互补架构.md#17-cmos晶体管) ——
   从半导体开关过渡到实际电路；
 - **下游**：`01-stm32` 的 GPIO 点灯 / 上拉输入 / UART 电平 ——
   从"算得出电阻值"到"写得出寄存器"；模电 `00.7` 接信号调理。

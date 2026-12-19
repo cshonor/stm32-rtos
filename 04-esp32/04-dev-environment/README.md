@@ -10,11 +10,11 @@
 
 | 小节 | 标题 | 原书页 |
 |---|---|---|
-| [4.1](4.1~4.5-dev-environment.md#41-esp-idf-概述) | ESP-IDF 概述 | p21 |
-| [4.2](4.1~4.5-dev-environment.md#42-esp-idf-开发环境安装详解) | ESP-IDF 开发环境安装详解 | p26 |
-| [4.3](4.1~4.5-dev-environment.md#43-esp-idf-编译系统详解) | ESP-IDF 编译系统详解 | p36 |
-| [4.4](4.1~4.5-dev-environment.md#44-实战blink-示例程序编译) | 实战：Blink 示例程序编译 | p40 |
-| [4.5](4.1~4.5-dev-environment.md#45-本章总结) | 本章总结 | p49 |
+| [4.1](4.1~4.5-ESP-IDF概述-ESP-IDF开发环境安装详解-ESP-IDF编译系统详解-实战-本章总结.md#41-esp-idf-概述) | ESP-IDF 概述 | p21 |
+| [4.2](4.1~4.5-ESP-IDF概述-ESP-IDF开发环境安装详解-ESP-IDF编译系统详解-实战-本章总结.md#42-esp-idf-开发环境安装详解) | ESP-IDF 开发环境安装详解 | p26 |
+| [4.3](4.1~4.5-ESP-IDF概述-ESP-IDF开发环境安装详解-ESP-IDF编译系统详解-实战-本章总结.md#43-esp-idf-编译系统详解) | ESP-IDF 编译系统详解 | p36 |
+| [4.4](4.1~4.5-ESP-IDF概述-ESP-IDF开发环境安装详解-ESP-IDF编译系统详解-实战-本章总结.md#44-实战blink-示例程序编译) | 实战：Blink 示例程序编译 | p40 |
+| [4.5](4.1~4.5-ESP-IDF概述-ESP-IDF开发环境安装详解-ESP-IDF编译系统详解-实战-本章总结.md#45-本章总结) | 本章总结 | p49 |
 
 ## 衔接
 

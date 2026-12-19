@@ -96,6 +96,6 @@
 ## 衔接
 
 - **上游**：`00-circuit-analysis`（KCL/KVL、RC）→ 本目录（有源器件）；
-  数电 `00.5-digital-logic` 的 [1.7 CMOS](../00.5-digital-logic/ch01_binary/1.7~1.7.2-binary.md#17-cmos晶体管) 是器件级入口；
+  数电 `00.5-digital-logic` 的 [1.7 CMOS](../00.5-digital-logic/ch01_binary/1.7~1.7.2-CMOS晶体管-单管-CMOS互补架构.md#17-cmos晶体管) 是器件级入口；
 - **下游**：`01-stm32` 的 ADC / 比较器 / 定时器 —— 本目录设计的调理电路在那里接进外设；
 - **横向**：传感器模块（MPU6050、AHT20 等）的模拟前端理解。
