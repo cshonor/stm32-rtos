@@ -228,7 +228,7 @@
 | 想弄清的板上部件 | 编号 | 直接看哪篇 |
 |---|---|---|
 | GPIO 输出 / 点灯 / `ODR` / `BSRR` / 位操作 | ⑧ | [3.3 你的第一个嵌入式程序](03-embedded-system-programming/3.3-你的第一个嵌入式程序.md)、[4.12 用位操作控制 MMIO](04-numbers-and-bitops/4.12-用位操作控制内存映射IO寄存器.md) |
-| GPIO 输入 / 按键 / 上下拉 / EXTI | ⑤ ⑪ | [5.6 使用按钮](05-control-flow-button/5.6-使用按钮.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md)、[10.5 完整程序](10-interrupts/10.5-完整程序.md) |
+| GPIO 输入 / 按键 / 上下拉 / EXTI | ⑤ ⑪ | [5.6 使用按钮](05-control-flow-button/5.6-使用按钮.md)、[5.8 选择下拉电路](05-control-flow-button/5.8-选择下拉电路.md)、[10.5 完整程序](10-interrupts/10.1~10.5-中断.md#105-完整程序) |
 | **内存包括哪些**（Flash / SRAM / 堆 / 栈） | ⑨ | [11.1 编译和链接的内存模型](11-linker/11.1-编译和链接的内存模型.md)、[13.1 堆](13-dynamic-memory/13.1-基本堆分配和释放.md)、[7.4 栈帧](07-stack-frame-functions/7.4-栈帧.md) |
 | 时钟从哪来 / 为什么要先开外设时钟 | ④ ⑨ | [21.1 时钟树原理](21-clock-tree/21.1-时钟树原理.md)、[21.2 为什么外设时钟要先开](21-clock-tree/21.2-为什么外设时钟要先开.md) |
 | 复位 / 向量表 / 上电流程 | ⑥ ⑨ | [3.2 建立嵌入式项目](03-embedded-system-programming/3.2-建立嵌入式项目.md)、[19.7 最小可跑](19-systick-and-timer/19.7-与PC和LDD-侧对照与最小可跑.md) |
