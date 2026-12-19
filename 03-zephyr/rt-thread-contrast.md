@@ -2,7 +2,7 @@
 
 > freestanding 路径 · 第 4 站（Zephyr）旁支的选读篇，不是书的某一章，不占 ch 编号。
 > 对应实验：无（本仓未搭 RT-Thread 环境）；本篇为先行讲解，全文只讲机制，无实测输出。
-> 章导航：[03-zephyr/README](README.md) ｜ 相关：[2.1 词汇对照表](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem) ｜ [2.2 优先级两个世界](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)
+> 章导航：[03-zephyr/README](README.md) ｜ 相关：[2.1 词汇对照表](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem) ｜ [2.2 优先级两个世界](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)
 >
 > 事实准绳：[RT-Thread 官方文档](https://www.rt-thread.org/document/site/) 与
 > [Zephyr 官方文档](https://docs.zephyrproject.org)——本篇不抄书，只做横向对照。
@@ -60,7 +60,7 @@
 
 | 机制 | FreeRTOS | RT-Thread | Zephyr |
 |---|---|---|---|
-| 优先级方向 | **数值越大越高**（0 最低给 IDLE） | **数值越小越高**（0 最高，最低给 idle） | **数值越小越高**（负数协作、非负抢占，见 [2.2](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)） |
+| 优先级方向 | **数值越大越高**（0 最低给 IDLE） | **数值越小越高**（0 最高，最低给 idle） | **数值越小越高**（负数协作、非负抢占，见 [2.2](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)） |
 | 优先级级数 | `configMAX_PRIORITIES` 可配，常用 5–32 | 最多 256，Cortex-M 普遍配 32（官方） | 协作 + 抢占两段，各自数量可配 |
 | 最高优先级查找 | 就绪列表 + 位图（可配优化） | 位图 O(1)，与就绪线程数无关（官方） | 按优先级队列取队首 |
 | 轻量 IPC | **任务通知**（task notification），无对象、开销最小 | 无对应物，用信号量/邮箱替代 | 无对应物，用 `k_event`/`k_poll` 组合 |
@@ -85,11 +85,11 @@ BLE、GUI、shell，这部分功能清单几乎一一对应。差异在**怎么�
 | 组件怎么选 | `menuconfig` 勾选项 → `rtconfig.h` | `prj.conf` 配 `CONFIG_*` → `autoconf.h` |
 | 加一个新驱动 | 写一个 C 文件，实现 `rt_device_ops`，编译进去 | 写 dts compatible + 驱动匹配表 + Kconfig 项 |
 | 改引脚/换板子 | 改 BSP 的 C 宏或配置头 | 改 overlay，业务逻辑不动 |
-| 学习曲线 | 从 C 入手最自然，能直接读注册过程 | 先学 dts 语法和三层叠加（见 [9.1](09-devicetree/9.1~9.5-devicetree.md#91-dts-语法复习与-zephyr-特有部分aliases--chosen--statusokay)） |
+| 学习曲线 | 从 C 入手最自然，能直接读注册过程 | 先学 dts 语法和三层叠加（见 [9.1](09-devicetree/9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#91-dts-语法复习与-zephyr-特有部分aliases--chosen--statusokay)） |
 
 这就是"同一层两条路"的含义：RT-Thread 把配置留在 C 的世界里，
 Zephyr 把它抽成描述文件——**与 Linux 设备树同源**
-（对照 [9.5 与 Linux 及手写寄存器对照](09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)）。
+（对照 [9.5 与 Linux 及手写寄存器对照](09-devicetree/9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)）。
 对走 LDD- 轨的人，Zephyr 的这套机制是"第二遍复习"；RT-Thread 的 C 式注册反而更陌生。
 
 ## 为什么不单开第四条轨
@@ -146,16 +146,16 @@ Zephyr 把它抽成描述文件——**与 Linux 设备树同源**
 2. task notification 没了——那些"一个任务一个轻量信号"的地方改用信号量或邮箱；
 3. 内存分配别在 ISR 里调——要确定性就用 mempool 固定块，而不是 `rt_malloc`。
 
-剩下的队列/信号量/互斥量/优先级继承都是同一套语义，换个函数名就能对上（参考 [2.1](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem)）。
+剩下的队列/信号量/互斥量/优先级继承都是同一套语义，换个函数名就能对上（参考 [2.1](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem)）。
 
 </details>
 
 ## 衔接
 
 本篇是第 4 站的旁支，不进章节序列。回到主线：
-- 词汇映射 → [2.1 词汇对照表](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem)
-- 优先级方向 → [2.2 优先级两个世界](02-rtos-fundamentals/2.1~2.3-rtos-fundamentals.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)
-- Zephyr 工程语言 → [09-devicetree](09-devicetree/README.md)、[3.3 Kconfig 怎么工作](03-dev-environment-build/3.1~3.4-dev-environment-build.md#33-kconfig-怎么工作prjconf--autoconfhmenuconfig-看什么)
+- 词汇映射 → [2.1 词汇对照表](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem)
+- 优先级方向 → [2.2 优先级两个世界](02-rtos-fundamentals/2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作)
+- Zephyr 工程语言 → [09-devicetree](09-devicetree/README.md)、[3.3 Kconfig 怎么工作](03-dev-environment-build/3.1~3.4-west-一个Zephyr应用的最小骨架-Kconfig怎么工作-构建产物解剖.md#33-kconfig-怎么工作prjconf--autoconfhmenuconfig-看什么)
 - 全路径主线 → [顶层 README](../README.md#这是一条-freestanding-学习路径)
 
 ## 代码自测

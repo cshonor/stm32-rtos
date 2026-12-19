@@ -47,10 +47,10 @@
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [11.1 configASSERT 总开关](11.1~11.4-developer-support.md#111-configassert内核参数校验的总开关) | 内核参数校验、标准写法、malloc 失败钩子 | ✅ |
-| [11.2 栈溢出检测两档](11.1~11.4-developer-support.md#112-栈溢出检测两档查栈指针-vs-查填充模式) | 方法一（查 SP）/方法二（查 0xA5 填充）、溢出钩子、栈水位 | ✅ |
-| [11.3 任务与堆水位观测](11.1~11.4-developer-support.md#113-任务与堆水位观测vtasklist--运行时统计--堆水位) | vTaskList / 运行时统计 + 高速时基 / 堆水位两 API | ✅ |
-| [11.4 trace 钩子宏家族](11.1~11.4-developer-support.md#114-trace-钩子宏家族埋点看调度) | 内核埋点插槽、Tracealyzer 概念、钩子三军规 | ✅ |
+| [11.1 configASSERT 总开关](11.1~11.4-configASSERT-栈溢出检测两档-任务与堆水位观测-trace钩子宏家族.md#111-configassert内核参数校验的总开关) | 内核参数校验、标准写法、malloc 失败钩子 | ✅ |
+| [11.2 栈溢出检测两档](11.1~11.4-configASSERT-栈溢出检测两档-任务与堆水位观测-trace钩子宏家族.md#112-栈溢出检测两档查栈指针-vs-查填充模式) | 方法一（查 SP）/方法二（查 0xA5 填充）、溢出钩子、栈水位 | ✅ |
+| [11.3 任务与堆水位观测](11.1~11.4-configASSERT-栈溢出检测两档-任务与堆水位观测-trace钩子宏家族.md#113-任务与堆水位观测vtasklist--运行时统计--堆水位) | vTaskList / 运行时统计 + 高速时基 / 堆水位两 API | ✅ |
+| [11.4 trace 钩子宏家族](11.1~11.4-configASSERT-栈溢出检测两档-任务与堆水位观测-trace钩子宏家族.md#114-trace-钩子宏家族埋点看调度) | 内核埋点插槽、Tracealyzer 概念、钩子三军规 | ✅ |
 
 ## 读完本章你应该能回答
 

@@ -49,9 +49,9 @@
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [12.1 症状→病因对照表](12.1~12.3-troubleshooting.md#121-症状病因对照表死在-vtaskstartscheduler-之前之后) | 死在启动前/后、跑会儿死、printf 三重罪、排查顺序总纲 | ✅ |
-| [12.2 中断优先级三大错](12.1~12.3-troubleshooting.md#122-中断优先级三大错红线分组fromisr-混用) | syscall 红线、NVIC 分组、FromISR 混用 | ✅ |
-| [12.3 栈问题与 HardFault 定位](12.1~12.3-troubleshooting.md#123-栈问题的三种死相与-hardfault-定位路径) | 栈三死相、MSP/PSP 判别、stacked PC 解剖 | ✅ |
+| [12.1 症状→病因对照表](12.1~12.3-症状→病因对照表-中断优先级三大错-栈问题的三种死相.md#121-症状病因对照表死在-vtaskstartscheduler-之前之后) | 死在启动前/后、跑会儿死、printf 三重罪、排查顺序总纲 | ✅ |
+| [12.2 中断优先级三大错](12.1~12.3-症状→病因对照表-中断优先级三大错-栈问题的三种死相.md#122-中断优先级三大错红线分组fromisr-混用) | syscall 红线、NVIC 分组、FromISR 混用 | ✅ |
+| [12.3 栈问题与 HardFault 定位](12.1~12.3-症状→病因对照表-中断优先级三大错-栈问题的三种死相.md#123-栈问题的三种死相与-hardfault-定位路径) | 栈三死相、MSP/PSP 判别、stacked PC 解剖 | ✅ |
 
 ## 读完本章你应该能回答
 
@@ -64,8 +64,8 @@
 
 - **前置**：[ch06 中断管理](../06-interrupt-management/README.md)
   + [ch11 开发者支持](../11-developer-support/README.md)（检测工具全在那章）
-  + [19.6 时间相关的三个经典 Bug](../../01-stm32/19-systick-and-timer/19.4~19.7-systick-and-timer.md#196-时间相关的三个经典-bug)
-  + [20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
+  + [19.6 时间相关的三个经典 Bug](../../01-stm32/19-systick-and-timer/19.4~19.7-三种等待的对比-通用定时器TIM2TIM3-时间相关的三个经典Bug-与PC和LDD-侧对照与最小可跑.md#196-时间相关的三个经典-bug)
+  + [20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-任务与调度的硬件落点-队列与信号量-什么时候该上RTOS.md#201-任务与调度的硬件落点systick--pendsv--双栈)
 - **后续**：实验卡住时**先翻这章再翻调试器**
 
 ## 本章技术债（诚实记录）

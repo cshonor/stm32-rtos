@@ -25,7 +25,7 @@
 > 旧记录写于 Windows 时期，命令已过时；下面这套在本机**全流程实跑通过**：
 > west **1.5.0** · Zephyr main `9c14df822162` · Zephyr SDK **1.0.1**（`arm-zephyr-eabi-gcc 14.3.0`）·
 > Python **3.12.14** venv · CMake 4.4.3 · dtc 1.7.2 / ninja 1.13.2（micromamba conda-forge）。
-> 四层依赖不只是「装个包」，正是 [3.1 west 是什么](../03-dev-environment-build/3.1~3.4-dev-environment-build.md#31-westmanifestinitupdatebuildflashdebug-一条链)
+> 四层依赖不只是「装个包」，正是 [3.1 west 是什么](../03-dev-environment-build/3.1~3.4-west-一个Zephyr应用的最小骨架-Kconfig怎么工作-构建产物解剖.md#31-westmanifestinitupdatebuildflashdebug-一条链)
 > 讲的「Zephyr 不是一个仓库」：west 只是 workspace 管理器，源码、modules、SDK 各在一处。
 
 ```bash

@@ -54,11 +54,11 @@ Zephyr 版多了 `DT_` 宏族和 `DEVICE_DT_GET` 设备模型。
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 9.1 | dts 语法与三层叠加：aliases / chosen / status="okay" | [9.1-dts语法与三层叠加](9.1~9.5-devicetree.md#91-dts-语法复习与-zephyr-特有部分aliases--chosen--statusokay) |
-| 9.2 | 从 dts 到 C：DT_ 宏族、DEVICE_DT_GET、struct device | [9.2-DT宏族与设备模型](9.1~9.5-devicetree.md#92-从-dts-到-cdt_-宏族device_dt_getstruct-device) |
-| 9.3 | app.overlay 实战：给 nucleo_f103rb 加一个 LED/按钮节点 | [9.3-overlay实战](9.1~9.5-devicetree.md#93-appoverlay-实战给-nucleo_f103rb-加一个-led按钮节点) |
-| 9.4 | SPI/I2C 驱动实例解剖：compatible 匹配链与 cs-gpios | [9.4-SPI-I2C节点解剖](9.1~9.5-devicetree.md#94-spii2c-驱动实例解剖compatible-匹配链与-cs-gpios) |
-| 9.5 | 与 Linux 设备树及手写寄存器的对照 | [9.5-与Linux及手写寄存器对照](9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾) |
+| 9.1 | dts 语法与三层叠加：aliases / chosen / status="okay" | [9.1-dts语法与三层叠加](9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#91-dts-语法复习与-zephyr-特有部分aliases--chosen--statusokay) |
+| 9.2 | 从 dts 到 C：DT_ 宏族、DEVICE_DT_GET、struct device | [9.2-DT宏族与设备模型](9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#92-从-dts-到-cdt_-宏族device_dt_getstruct-device) |
+| 9.3 | app.overlay 实战：给 nucleo_f103rb 加一个 LED/按钮节点 | [9.3-overlay实战](9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#93-appoverlay-实战给-nucleo_f103rb-加一个-led按钮节点) |
+| 9.4 | SPI/I2C 驱动实例解剖：compatible 匹配链与 cs-gpios | [9.4-SPI-I2C节点解剖](9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#94-spii2c-驱动实例解剖compatible-匹配链与-cs-gpios) |
+| 9.5 | 与 Linux 设备树及手写寄存器的对照 | [9.5-与Linux及手写寄存器对照](9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾) |
 
 ## 读完本章你应该能回答
 

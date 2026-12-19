@@ -10,7 +10,7 @@
 本章是全 12 章里篇幅最大的一章，也是实验 01-hello-task 的全部理论。
 
 硬件落点（SysTick + PendSV + MSP/PSP 双栈）已在
-[01-stm32 ch20.1](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
+[01-stm32 ch20.1](../../01-stm32/20-towards-freertos/20.1~20.3-任务与调度的硬件落点-队列与信号量-什么时候该上RTOS.md#201-任务与调度的硬件落点systick--pendsv--双栈)
 讲过；本章站在 **API 与状态机**层面，两者互补。
 
 ## 只看这一页（速览）
@@ -58,12 +58,12 @@
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 3.1 | 任务函数的三条铁律与 xTaskCreate 五参数 | [3.1-任务函数与创建](3.1~3.3-task-management.md#31-任务函数的三条铁律与-xtaskcreate-五参数) |
-| 3.2 | 四态状态机：Running / Ready / Blocked / Suspended | [3.2-任务状态机](3.1~3.3-task-management.md#32-四态状态机running--ready--blocked--suspended) |
-| 3.3 | 优先级与调度：抢占、时间片、优先级数字是反的 | [3.3-优先级与调度](3.1~3.3-task-management.md#33-优先级与调度抢占时间片优先级数字是反的) |
-| 3.4 | vTaskDelay 与 vTaskDelayUntil：阻塞不是等待 | [3.4-两种延时](3.4~3.6-task-management.md#34-vtaskdelay-与-vtaskdelayuntil阻塞不是等待) |
-| 3.5 | 空闲任务与钩子函数：系统在"没事干"时干什么 | [3.5-空闲任务与钩子](3.4~3.6-task-management.md#35-空闲任务与钩子函数系统在没事干时干什么) |
-| 3.6 | 任务句柄、删除与动态改优先级 | [3.6-句柄删除与动态优先级](3.4~3.6-task-management.md#36-任务句柄删除与动态改优先级) |
+| 3.1 | 任务函数的三条铁律与 xTaskCreate 五参数 | [3.1-任务函数与创建](3.1~3.3-任务函数的三条铁律-四态状态机-优先级与调度.md#31-任务函数的三条铁律与-xtaskcreate-五参数) |
+| 3.2 | 四态状态机：Running / Ready / Blocked / Suspended | [3.2-任务状态机](3.1~3.3-任务函数的三条铁律-四态状态机-优先级与调度.md#32-四态状态机running--ready--blocked--suspended) |
+| 3.3 | 优先级与调度：抢占、时间片、优先级数字是反的 | [3.3-优先级与调度](3.1~3.3-任务函数的三条铁律-四态状态机-优先级与调度.md#33-优先级与调度抢占时间片优先级数字是反的) |
+| 3.4 | vTaskDelay 与 vTaskDelayUntil：阻塞不是等待 | [3.4-两种延时](3.4~3.6-vTaskDelay-空闲任务与钩子函数-任务句柄删除与动态改优先级.md#34-vtaskdelay-与-vtaskdelayuntil阻塞不是等待) |
+| 3.5 | 空闲任务与钩子函数：系统在"没事干"时干什么 | [3.5-空闲任务与钩子](3.4~3.6-vTaskDelay-空闲任务与钩子函数-任务句柄删除与动态改优先级.md#35-空闲任务与钩子函数系统在没事干时干什么) |
+| 3.6 | 任务句柄、删除与动态改优先级 | [3.6-句柄删除与动态优先级](3.4~3.6-vTaskDelay-空闲任务与钩子函数-任务句柄删除与动态改优先级.md#36-任务句柄删除与动态改优先级) |
 
 ## 读完本章你应该能回答
 
@@ -76,7 +76,7 @@
 
 ## 前置 / 后续
 
-- **前置**：[ch20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#201-任务与调度的硬件落点systick--pendsv--双栈)
+- **前置**：[ch20.1 任务与调度的硬件落点](../../01-stm32/20-towards-freertos/20.1~20.3-任务与调度的硬件落点-队列与信号量-什么时候该上RTOS.md#201-任务与调度的硬件落点systick--pendsv--双栈)
   （PendSV/SysTick/双栈）+ [ch02 堆内存](../02-heap-memory/README.md)（TCB 和栈从哪来）
 - **后续**：[ch04 队列管理](../04-queue-management/README.md)（任务之间怎么传数据）
   → 实验 [`02-freertos/labs/01-hello-task`](../labs/01-hello-task/README.md)

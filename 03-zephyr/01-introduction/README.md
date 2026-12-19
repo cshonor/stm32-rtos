@@ -47,9 +47,9 @@ FreeRTOS 学**机制**，Zephyr 学**机制 + 框架的使用方式**。
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 1.1 | Zephyr 家谱：Wind River → Linux 基金会，许可证与生态 | [1.1-Zephyr家谱](1.1~1.3-introduction.md#11-zephyr-家谱wind-river--linux-基金会许可证与生态) ✅ |
-| 1.2 | "内核" vs "平台"：Zephyr 与 FreeRTOS 的定位对照 | [1.2-内核vs平台](1.1~1.3-introduction.md#12-内核-vs-平台zephyr-与-freertos-的定位对照) ✅ |
-| 1.3 | 支持的板卡与架构：为什么"换板不改应用"是设计目标 | [1.3-板卡与架构](1.1~1.3-introduction.md#13-支持的板卡与架构为什么换板不改应用是设计目标) ✅ |
+| 1.1 | Zephyr 家谱：Wind River → Linux 基金会，许可证与生态 | [1.1-Zephyr家谱](1.1~1.3-Zephyr家谱-内核vs平台-支持的板卡与架构.md#11-zephyr-家谱wind-river--linux-基金会许可证与生态) ✅ |
+| 1.2 | "内核" vs "平台"：Zephyr 与 FreeRTOS 的定位对照 | [1.2-内核vs平台](1.1~1.3-Zephyr家谱-内核vs平台-支持的板卡与架构.md#12-内核-vs-平台zephyr-与-freertos-的定位对照) ✅ |
+| 1.3 | 支持的板卡与架构：为什么"换板不改应用"是设计目标 | [1.3-板卡与架构](1.1~1.3-Zephyr家谱-内核vs平台-支持的板卡与架构.md#13-支持的板卡与架构为什么换板不改应用是设计目标) ✅ |
 
 ## 读完本章你应该能回答
 

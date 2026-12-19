@@ -41,9 +41,9 @@
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [8.1 事件位与 WaitBits](8.1~8.3-event-groups.md#81-事件位与事件组waitbits-的-andor-与退出清位) | xEventGroupWaitBits 的 AND/OR 与退出清位 | ✅ |
-| [8.2 xEventGroupSync 会合点](8.1~8.3-event-groups.md#82-xeventgroupsync多任务会合点语义) | 多任务同步的"会合点"语义 | ✅ |
-| [8.3 事件组的局限](8.1~8.3-event-groups.md#83-事件组的局限与替代选型对照表) | 位无所有权、广播误伤、与信号量/队列/任务通知对照表 | ✅ |
+| [8.1 事件位与 WaitBits](8.1~8.3-事件位与事件组-xEventGroupSync-事件组的局限与替代选型对照表.md#81-事件位与事件组waitbits-的-andor-与退出清位) | xEventGroupWaitBits 的 AND/OR 与退出清位 | ✅ |
+| [8.2 xEventGroupSync 会合点](8.1~8.3-事件位与事件组-xEventGroupSync-事件组的局限与替代选型对照表.md#82-xeventgroupsync多任务会合点语义) | 多任务同步的"会合点"语义 | ✅ |
+| [8.3 事件组的局限](8.1~8.3-事件位与事件组-xEventGroupSync-事件组的局限与替代选型对照表.md#83-事件组的局限与替代选型对照表) | 位无所有权、广播误伤、与信号量/队列/任务通知对照表 | ✅ |
 
 ## 读完本章你应该能回答
 

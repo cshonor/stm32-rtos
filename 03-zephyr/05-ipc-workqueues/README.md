@@ -53,10 +53,10 @@ FreeRTOS 一个 queue 打天下；Zephyr 按语义细分出五六种对象。
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [5.1 k_msgq 与 FreeRTOS 队列对照](5.1~5.4-ipc-workqueues.md#51-k_msgq与-freertos-queue-的逐项对照) | 静态定义、k_timeout_t、ISR 免换 API | ✅ |
-| [5.2 k_pipe 与 k_fifo/k_lifo](5.1~5.4-ipc-workqueues.md#52-k_pipe-与-k_fifok_lifo字节流-vs-指针传递) | 字节流 vs 指针传递、sys_snode_t 侵入式链表 | ✅ |
-| [5.3 k_mbox 邮箱](5.1~5.4-ipc-workqueues.md#53-k_mbox-邮箱带优先级排序的消息) | 优先级消息、异步发送、legacy 定位 | ✅ |
-| [5.4 workqueue](5.1~5.4-ipc-workqueues.md#54-workqueuezephyr-的下半部k_work--k_work_delayable) | k_work/k_work_delayable、与 Linux workqueue 同源 | ✅ |
+| [5.1 k_msgq 与 FreeRTOS 队列对照](5.1~5.4-k_msgq-k_pipe-k_mbox邮箱-workqueue.md#51-k_msgq与-freertos-queue-的逐项对照) | 静态定义、k_timeout_t、ISR 免换 API | ✅ |
+| [5.2 k_pipe 与 k_fifo/k_lifo](5.1~5.4-k_msgq-k_pipe-k_mbox邮箱-workqueue.md#52-k_pipe-与-k_fifok_lifo字节流-vs-指针传递) | 字节流 vs 指针传递、sys_snode_t 侵入式链表 | ✅ |
+| [5.3 k_mbox 邮箱](5.1~5.4-k_msgq-k_pipe-k_mbox邮箱-workqueue.md#53-k_mbox-邮箱带优先级排序的消息) | 优先级消息、异步发送、legacy 定位 | ✅ |
+| [5.4 workqueue](5.1~5.4-k_msgq-k_pipe-k_mbox邮箱-workqueue.md#54-workqueuezephyr-的下半部k_work--k_work_delayable) | k_work/k_work_delayable、与 Linux workqueue 同源 | ✅ |
 
 ## 读完本章你应该能回答
 

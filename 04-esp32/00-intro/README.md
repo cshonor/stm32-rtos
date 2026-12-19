@@ -21,4 +21,4 @@
 ## 衔接
 
 - [04-esp32 顶层 README](../README.md)：全书导航与书单。
-- [01-stm32 的 00.1](../../01-stm32/00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding)：三层关系（芯片/开发板/RTOS）的概念源头。
+- [01-stm32 的 00.1](../../01-stm32/00-mental-model/00.1~00.3-没有操作系统的C语言-操作硬件的三个手段-没有GCC行不行.md#001-没有操作系统的-c-语言freestanding)：三层关系（芯片/开发板/RTOS）的概念源头。

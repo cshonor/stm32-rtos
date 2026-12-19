@@ -5,7 +5,7 @@
 > 全程都待在 C 标准说的 **freestanding 执行环境**里（入口、启动、标准库都自己定，
 > 不像 hosted 程序那样有 OS 托着）。与 `LDD-`（Linux 驱动轨，跑在 hosted + 内核态）
 > 互补不混线——**一条学"自己站着"，一条学"寄宿在 OS 里"**。
-> 概念源头见 [00.1 没有操作系统的 C 语言（freestanding）](01-stm32/00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding)。
+> 概念源头见 [00.1 没有操作系统的 C 语言（freestanding）](01-stm32/00-mental-model/00.1~00.3-没有操作系统的C语言-操作硬件的三个手段-没有GCC行不行.md#001-没有操作系统的-c-语言freestanding)。
 > **九本书各成体系（3 本硬件地基 + 3 本软件主线 + 1 条 ESP32 支线 + 1 本 BLE 协议专书 + 1 本数字控制专书）：笔记章节直接平铺在各书目录下
 > （一打开就是 ch01、ch02…），实验收在各书的 `labs/` 里**：
 >
@@ -35,7 +35,7 @@ C 标准只定义两种执行环境（N1570 §5.1.2p1）：**hosted**（有 OS �
 等一小撮头文件）。本仓库从头到尾都在后者——**编译/链接时不依赖外部托管环境**（入口、启动、
 libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4 站的 FreeRTOS / Zephyr 就是用 C
 写的 OS 内核，和芯片驱动、板级配置一起编译进固件烧进 STM32（详见
-[00.1「三层关系」](01-stm32/00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding)）。
+[00.1「三层关系」](01-stm32/00-mental-model/00.1~00.3-没有操作系统的C语言-操作硬件的三个手段-没有GCC行不行.md#001-没有操作系统的-c-语言freestanding)）。
 把硬件地基三本 + 主线四站 + ESP32 支线按"在 freestanding 环境里往上叠了什么"排开，
 就是这条路径的主线（硬件地基在外围打底，主线四站是主干）：
 
@@ -64,7 +64,7 @@ OS。各部分的职责因此是：
 硬件支线回答**概念怎么迁移到另一种芯片**（ESP32，只补联网生态，不重学 RTOS），
 `05-pid-control/` 则回答**算出来的数怎么反过来稳定地作用于物理世界**（数字 PID 与计算机控制）。
 概念辨析（freestanding vs hosted、名字为什么叫"自己站着"）在
-[00.1](01-stm32/00-mental-model/00.1~00.3-mental-model.md#001-没有操作系统的-c-语言freestanding)，别在这里重复。
+[00.1](01-stm32/00-mental-model/00.1~00.3-没有操作系统的C语言-操作硬件的三个手段-没有GCC行不行.md#001-没有操作系统的-c-语言freestanding)，别在这里重复。
 
 **和另一条轨的分界**：`LDD-`（Linux 驱动）、TLPI（系统编程）都跑在 **hosted** 环境——
 起止由 OS 管、有完整 libc、`file_operations`/`request_irq` 由内核提供。同一个概念
@@ -172,12 +172,12 @@ west 与 Linux 机制同源，实验与 02-freertos/ 一一对照，规划见 `0
 | 面试题 | 读什么 | 补什么 |
 |---|---|---|
 | ① I2C/SPI 怎么驱动传感器 | [补充 ch22 I²C 协议](01-stm32/22-i2c-protocol/README.md)（四信号/读写时序/上拉/仲裁，能徒手画一次完整读操作）+ [补充 ch23 三协议对比](01-stm32/23-uart-protocol-comparison/README.md)（同步/异步、CS vs 地址、点对点 vs 总线）+ [03 章寄存器读写](01-stm32/03-embedded-system-programming/README.md) + [06 章指针数组](01-stm32/06-arrays-pointers-strings/README.md) + [04 章位操作](01-stm32/04-numbers-and-bitops/README.md) | SPI **逐拍时序仍待补**（ch23 只做对比，不冒充时序篇）；I²C 真机波形待实验 1 补（ch22 现为规范推演） |
-| ② UART/RS485 帧处理、粘包、校验 | [补充 ch23.1 UART 板级定位](01-stm32/23-uart-protocol-comparison/23.1~23.3-uart-protocol-comparison.md#231-uart-的板级定位异步点对点与两个例外)（异步/点对点/RS485 变种、逻辑协议 vs 电平标准）+ [ch23.3 STM32 侧 USART](01-stm32/23-uart-protocol-comparison/23.1~23.3-uart-protocol-comparison.md#233-stm32-侧的-usart协议--外设--引脚三层与硬件自动组帧)（协议/外设/引脚三层、两个 RCC、硬件组帧）+ [09 章串口](01-stm32/09-uart-serial/README.md) + [10 章中断](01-stm32/10-interrupts/README.md) + [freertos 04 队列](02-freertos/04-queue-management/README.md)（ISR 收字节→队列→任务解包 = 标准答案） | RS485 话术骨架：**UART + DE/RE 方向切换 + 差分总线 + Modbus 帧（地址/功能码/数据/CRC16）**；粘包答「超时断帧或帧头+长度」；UART 起始位 ≠ 握手、原生无 ACK，确认在线靠应用层（ch23.1 Q4）；TX/RX 交叉接+共地、USART 两个 RCC 跨 APB1/APB2；距离/速率只有量级、未实测 |
+| ② UART/RS485 帧处理、粘包、校验 | [补充 ch23.1 UART 板级定位](01-stm32/23-uart-protocol-comparison/23.1~23.3-UART的板级定位-SPII²CUART三协议浓缩对比-STM32侧的USART.md#231-uart-的板级定位异步点对点与两个例外)（异步/点对点/RS485 变种、逻辑协议 vs 电平标准）+ [ch23.3 STM32 侧 USART](01-stm32/23-uart-protocol-comparison/23.1~23.3-UART的板级定位-SPII²CUART三协议浓缩对比-STM32侧的USART.md#233-stm32-侧的-usart协议--外设--引脚三层与硬件自动组帧)（协议/外设/引脚三层、两个 RCC、硬件组帧）+ [09 章串口](01-stm32/09-uart-serial/README.md) + [10 章中断](01-stm32/10-interrupts/README.md) + [freertos 04 队列](02-freertos/04-queue-management/README.md)（ISR 收字节→队列→任务解包 = 标准答案） | RS485 话术骨架：**UART + DE/RE 方向切换 + 差分总线 + Modbus 帧（地址/功能码/数据/CRC16）**；粘包答「超时断帧或帧头+长度」；UART 起始位 ≠ 握手、原生无 ACK，确认在线靠应用层（ch23.1 Q4）；TX/RX 交叉接+共地、USART 两个 RCC 跨 APB1/APB2；距离/速率只有量级、未实测 |
 | ③ 看原理图、万用表排错 | 笔记帮不了，动手活 | 实验 0 攒真实排错故事 |
 | ④ OTA 升级、断电保护 | [11 章链接器](01-stm32/11-linker/README.md)（双分区跳转全靠链接脚本）+ [zephyr 06 文件系统](03-zephyr/06-filesystems/README.md)（掉电安全/磨损均衡） | 话术骨架：Bootloader + A/B 双分区 → 下载到备用区 → CRC 校验 → **标志位最后写**（任何时刻断电都回得去） |
 | ⑤ MQTT 上云、断线重连 | [zephyr 08 网络](03-zephyr/08-networking/README.md) + [12 WiFi](03-zephyr/12-wifi/README.md) + [freertos 09 通知](02-freertos/09-task-notifications/README.md) | 背五个词：Broker/Pub/Sub/QoS/KeepAlive；重连答「KeepAlive 超时 + 指数退避 + 重订阅 + QoS1 补发」 |
 | 通用打底 | [19 章 SysTick/定时器](01-stm32/19-systick-and-timer/README.md)（PWM = 电机控制入场券）+ [freertos 03 任务调度](02-freertos/03-task-management/README.md) + [21 章时钟树](01-stm32/21-clock-tree/README.md) | — |
-| CAN（岗画像专列） | [补充 ch24 CAN 总线](01-stm32/24-can-bus/README.md)（差分/终端电阻/报文 ID 仲裁/CRC/错误帧/Bus Off）+ [24.4 四协议对比表](01-stm32/24-can-bus/24.1~24.4-can-bus.md#244-spi--i²c--uart--can-四协议对比表) | 话术骨架：**多主机 + 报文 ID 仲裁（ID 小优先、非破坏性）+ 差分抗共模 + 五重检错/自动重传/Bus Off**；ID 不是设备地址；F407 板载 TJA1050 可做双节点，**未实测** |
+| CAN（岗画像专列） | [补充 ch24 CAN 总线](01-stm32/24-can-bus/README.md)（差分/终端电阻/报文 ID 仲裁/CRC/错误帧/Bus Off）+ [24.4 四协议对比表](01-stm32/24-can-bus/24.1~24.4-CAN的定位与物理层-报文ID与仲裁-错误检测与容错-SPII²CUARTCAN四协议对比.md#244-spi--i²c--uart--can-四协议对比表) | 话术骨架：**多主机 + 报文 ID 仲裁（ID 小优先、非破坏性）+ 差分抗共模 + 五重检错/自动重传/Bus Off**；ID 不是设备地址；F407 板载 TJA1050 可做双节点，**未实测** |
 
 ### 要买什么（已按 [hardware/README.md](hardware/README.md) 修正）
 

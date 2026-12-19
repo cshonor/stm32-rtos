@@ -56,11 +56,11 @@ ISR→主循环的 ring buffer；FreeRTOS 队列就是那个思路的**带阻塞
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [4.1 队列是什么](4.1~4.5-queue-management.md#41-队列是什么fifo-环形缓冲--值拷贝语义) | FIFO 环形缓冲 + 值拷贝语义 | ✅ |
-| [4.2 阻塞语义与超时](4.1~4.5-queue-management.md#42-xqueuesend--xqueuereceive-的阻塞语义与超时) | xTicksToWait 三态、唤醒顺序 | ✅ |
-| [4.3 FromISR 家族](4.1~4.5-queue-management.md#43-fromisr-家族为什么-isr-里必须用另一套-api) | ISR 专用 API 与 pxHigherPriorityTaskWoken | ✅ |
-| [4.4 传指针的代价与规矩](4.1~4.5-queue-management.md#44-传大结构体传指针的代价与规矩所有权问题) | 大结构体、所有权、xQueueOverwrite | ✅ |
-| [4.5 队列集](4.1~4.5-queue-management.md#45-队列集-queue-set一个任务等多个队列) | xQueueSelectFromSet 并集阻塞（实验 03 对位） | ✅ |
+| [4.1 队列是什么](4.1~4.5-队列是什么-xQueueSendxQueueReceive的阻塞语义-FromISR家族-传大结构体-队列集QueueSet.md#41-队列是什么fifo-环形缓冲--值拷贝语义) | FIFO 环形缓冲 + 值拷贝语义 | ✅ |
+| [4.2 阻塞语义与超时](4.1~4.5-队列是什么-xQueueSendxQueueReceive的阻塞语义-FromISR家族-传大结构体-队列集QueueSet.md#42-xqueuesend--xqueuereceive-的阻塞语义与超时) | xTicksToWait 三态、唤醒顺序 | ✅ |
+| [4.3 FromISR 家族](4.1~4.5-队列是什么-xQueueSendxQueueReceive的阻塞语义-FromISR家族-传大结构体-队列集QueueSet.md#43-fromisr-家族为什么-isr-里必须用另一套-api) | ISR 专用 API 与 pxHigherPriorityTaskWoken | ✅ |
+| [4.4 传指针的代价与规矩](4.1~4.5-队列是什么-xQueueSendxQueueReceive的阻塞语义-FromISR家族-传大结构体-队列集QueueSet.md#44-传大结构体传指针的代价与规矩所有权问题) | 大结构体、所有权、xQueueOverwrite | ✅ |
+| [4.5 队列集](4.1~4.5-队列是什么-xQueueSendxQueueReceive的阻塞语义-FromISR家族-传大结构体-队列集QueueSet.md#45-队列集-queue-set一个任务等多个队列) | xQueueSelectFromSet 并集阻塞（实验 03 对位） | ✅ |
 
 ## 读完本章你应该能回答
 
@@ -73,7 +73,7 @@ ISR→主循环的 ring buffer；FreeRTOS 队列就是那个思路的**带阻塞
 ## 前置 / 后续
 
 - **前置**：[ch03 任务管理](../03-task-management/README.md)（Blocked 态就是队列语义的燃料）
-  + [ch20.2 队列与信号量](../../01-stm32/20-towards-freertos/20.1~20.3-towards-freertos.md#202-队列与信号量isr--任务之间怎么传数据)
+  + [ch20.2 队列与信号量](../../01-stm32/20-towards-freertos/20.1~20.3-任务与调度的硬件落点-队列与信号量-什么时候该上RTOS.md#202-队列与信号量isr--任务之间怎么传数据)
 - **后续**：[ch06 中断管理](../06-interrupt-management/README.md)（ISR 下半部的正规做法）
   → 实验 [`02-freertos/labs/02-queue`](../labs/02-queue/README.md)
 

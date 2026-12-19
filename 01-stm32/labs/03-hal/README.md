@@ -36,7 +36,7 @@
 | 常见说法 | 实际是什么 |
 |---|---|
 | "libopencm3 就是面向 Cortex 的 HAL" | 广义上都算"硬件抽象"，但本仓**刻意分开**：libopencm3 是**薄封装外设库**（一层，≈ 给寄存器包了函数），ST HAL 是**厚封装**（句柄、MSP 回调、CubeMX 生成）。顶层 README 写的就是"libopencm3（≠ HAL）" |
-| "换不同厂商 Cortex 芯片只改适配层，业务代码不用重写" | 这是**目标**，不是 libopencm3 的**现状**：它按芯片家族分目录（`stm32/f1`、`stm32/f4`、`lpc43xx`…），换系列要改头文件路径、重编对应家族的 `.a`、重配时钟——见[顶层 README 的 F407 接入步骤](../../../README.md)。把"换芯片业务不动"做得接近可用的是 **ST HAL（同系列内）** 和 **Zephyr 的 device API + devicetree**（差异挪进描述文件，见 [9.5 三种抽象层级](../../../03-zephyr/09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)） |
+| "换不同厂商 Cortex 芯片只改适配层，业务代码不用重写" | 这是**目标**，不是 libopencm3 的**现状**：它按芯片家族分目录（`stm32/f1`、`stm32/f4`、`lpc43xx`…），换系列要改头文件路径、重编对应家族的 `.a`、重配时钟——见[顶层 README 的 F407 接入步骤](../../../README.md)。把"换芯片业务不动"做得接近可用的是 **ST HAL（同系列内）** 和 **Zephyr 的 device API + devicetree**（差异挪进描述文件，见 [9.5 三种抽象层级](../../../03-zephyr/09-devicetree/9.1~9.5-dts语法复习与Zephyr特有部分-从dts到C-app.overlay实战-SPII2C驱动实例解剖-与Linux设备树的对照表.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)） |
 | "用了 HAL 就不用懂寄存器" | 调试时还是要懂：`HAL_GPIO_TogglePin` 底下写的还是 BSRR——三条轨道能对账，底气就在这 |
 
 ### 首见术语表

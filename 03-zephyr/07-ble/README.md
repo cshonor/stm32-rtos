@@ -49,9 +49,9 @@ NUCLEO-F103RB 没有 BLE 射频，Blue Pill 也没有；
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 7.1 | BLE 栈架构：controller / host / 应用三层 | [7.1-BLE栈架构](7.1~7.3-ble.md#71-ble-栈架构controller--host--应用三层) |
-| 7.2 | GATT 服务与特征：用一组宏声明一棵树 | [7.2-GATT服务与特征](7.1~7.3-ble.md#72-gatt-服务与特征用一组宏声明一棵树) |
-| 7.3 | 广播、连接与 MTU：BLE 吞吐从哪来 | [7.3-广播连接与MTU](7.1~7.3-ble.md#73-广播连接与-mtuble-吞吐从哪来) |
+| 7.1 | BLE 栈架构：controller / host / 应用三层 | [7.1-BLE栈架构](7.1~7.3-BLE栈架构-GATT服务与特征-广播连接与MTU.md#71-ble-栈架构controller--host--应用三层) |
+| 7.2 | GATT 服务与特征：用一组宏声明一棵树 | [7.2-GATT服务与特征](7.1~7.3-BLE栈架构-GATT服务与特征-广播连接与MTU.md#72-gatt-服务与特征用一组宏声明一棵树) |
+| 7.3 | 广播、连接与 MTU：BLE 吞吐从哪来 | [7.3-广播连接与MTU](7.1~7.3-BLE栈架构-GATT服务与特征-广播连接与MTU.md#73-广播连接与-mtuble-吞吐从哪来) |
 
 ## 读完本章你应该能回答
 

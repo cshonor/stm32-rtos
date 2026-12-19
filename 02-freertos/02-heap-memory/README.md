@@ -50,9 +50,9 @@ heap_4 并用"先估算、再量水位、后收紧"的方法定 `configTOTAL_HEA
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 2.1 | 为什么嵌入式里 malloc 是危险品 | [2.1-为什么嵌入式里malloc是危险品](2.1~2.3-heap-memory.md#21-为什么嵌入式里-malloc-是危险品) |
-| 2.2 | heap_1 ~ heap_5 选型表 | [2.2-heap五个分配器选型](2.1~2.3-heap-memory.md#22-heap_1--heap_5-选型表) |
-| 2.3 | 本仓选型 heap_4 与 configTOTAL_HEAP_SIZE 怎么定 | [2.3-本仓选型heap_4](2.1~2.3-heap-memory.md#23-本仓选型-heap_4-与-configtotal_heap_size-怎么定) |
+| 2.1 | 为什么嵌入式里 malloc 是危险品 | [2.1-为什么嵌入式里malloc是危险品](2.1~2.3-为什么嵌入式里malloc是危险品-heap_1~heap_5选型表-本仓选型heap_4.md#21-为什么嵌入式里-malloc-是危险品) |
+| 2.2 | heap_1 ~ heap_5 选型表 | [2.2-heap五个分配器选型](2.1~2.3-为什么嵌入式里malloc是危险品-heap_1~heap_5选型表-本仓选型heap_4.md#22-heap_1--heap_5-选型表) |
+| 2.3 | 本仓选型 heap_4 与 configTOTAL_HEAP_SIZE 怎么定 | [2.3-本仓选型heap_4](2.1~2.3-为什么嵌入式里malloc是危险品-heap_1~heap_5选型表-本仓选型heap_4.md#23-本仓选型-heap_4-与-configtotal_heap_size-怎么定) |
 
 ## 读完本章你应该能回答
 

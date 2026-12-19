@@ -49,9 +49,9 @@ socket API 与 POSIX 对齐——从 Linux 网络编程（`04-cpp/M2` 那条线�
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 8.1 | 网络栈架构：iface → L2 → IP → socket 层 | [8.1-网络栈架构](8.1~8.3-networking.md#81-网络栈架构iface--l2--ip--socket-层) |
-| 8.2 | socket API 与 POSIX 的对应与缺口 | [8.2-socket-API与POSIX](8.1~8.3-networking.md#82-socket-api-与-posix-的对应与缺口) |
-| 8.3 | F103 怎么上网：SPI 网卡 / Wi-Fi 模组 / 4G 模组 / QEMU | [8.3-F103上网路径](8.1~8.3-networking.md#83-f103-怎么上网spi-网卡--wi-fi-模组--4g-模组--qemu) |
+| 8.1 | 网络栈架构：iface → L2 → IP → socket 层 | [8.1-网络栈架构](8.1~8.3-网络栈架构-socketAPI与POSIX的对应-F103怎么上网.md#81-网络栈架构iface--l2--ip--socket-层) |
+| 8.2 | socket API 与 POSIX 的对应与缺口 | [8.2-socket-API与POSIX](8.1~8.3-网络栈架构-socketAPI与POSIX的对应-F103怎么上网.md#82-socket-api-与-posix-的对应与缺口) |
+| 8.3 | F103 怎么上网：SPI 网卡 / Wi-Fi 模组 / 4G 模组 / QEMU | [8.3-F103上网路径](8.1~8.3-网络栈架构-socketAPI与POSIX的对应-F103怎么上网.md#83-f103-怎么上网spi-网卡--wi-fi-模组--4g-模组--qemu) |
 
 ## 读完本章你应该能回答
 

@@ -50,9 +50,9 @@
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 2.1 | 词汇对照表：task→thread、queue→msgq、semaphore→k_sem…… | [2.1-词汇对照表](2.1~2.3-rtos-fundamentals.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem) ✅ |
-| 2.2 | 优先级体系的世界观差异：FreeRTOS 正数向上 vs Zephyr 负数协作 | [2.2-优先级两个世界](2.1~2.3-rtos-fundamentals.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作) ✅ |
-| 2.3 | 确定性、 deadlines 与"实时"到底承诺什么 | [2.3-确定性与实时](2.1~2.3-rtos-fundamentals.md#23-确定性deadlines-与实时到底承诺什么) ✅ |
+| 2.1 | 词汇对照表：task→thread、queue→msgq、semaphore→k_sem…… | [2.1-词汇对照表](2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#21-词汇对照表taskthreadqueuemsgqsemaphorek_sem) ✅ |
+| 2.2 | 优先级体系的世界观差异：FreeRTOS 正数向上 vs Zephyr 负数协作 | [2.2-优先级两个世界](2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#22-优先级体系的世界观差异freertos-正数向上-vs-zephyr-负数协作) ✅ |
+| 2.3 | 确定性、 deadlines 与"实时"到底承诺什么 | [2.3-确定性与实时](2.1~2.3-词汇对照表-优先级体系的世界观差异-确定性deadlines.md#23-确定性deadlines-与实时到底承诺什么) ✅ |
 
 ## 读完本章你应该能回答
 
