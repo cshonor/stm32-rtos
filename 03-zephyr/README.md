@@ -46,10 +46,10 @@ Zephyr 的难点不只在 API，更在**大量编译期生成的 C**：`CONFIG_*
 
 | 想弄清的 C 写法 | 直接看哪篇 | 笔记里已经写的内容 |
 |---|---|---|
-| `#include <...>`、`int main(void)` 里的 `(void)`、`printk`、`%d\n`、`CONFIG_*` 宏从 `prj.conf` → `autoconf.h` → C 宏、`return 0`、`prj.conf` 不是 C | [3.2 应用最小骨架](03-dev-environment-build/3.2-应用最小骨架.md) | 「这一篇的 C 语言逐段拆」；解释为什么 `CONFIG_MAIN_STACK_SIZE` 能直接当整数用 |
-| `K_THREAD_STACK_DEFINE`、`static struct k_thread`、`k_tid_t`、`&`、`函数名退化成函数地址`、`void *a,b,c` 三参数、`K_THREAD_STACK_SIZEOF`、`K_NO_WAIT` / `K_MSEC`、`K_THREAD_DEFINE` | [4.2 创建线程两法](04-multithreading/4.2-创建线程两法.md) | 「这一篇的 C 语言逐段拆」；解释 `k_thread_create(..., vLedEntry, ...)` 传的是函数地址，不是调用结果 |
-| `K_MSGQ_DEFINE`、`sizeof(uint32_t)`、`&sensor_q` 与 `&v` 的区别、`==` 与 `=`、Zephyr 的 `0` / 负 errno 返回值、`K_MSEC` 不是 int、`%u` | [5.1 k_msgq 与 FreeRTOS 队列对照](05-ipc-workqueues/5.1-k_msgq与FreeRTOS队列对照.md) | 「这一篇的 C 语言逐段拆」；解释 `k_msgq_put(&q, &v, ...)` 为什么必须取地址、写成 `v` 为什么错 |
-| `#define`、`DT_NODELABEL` / `DT_ALIAS` / `DT_PROP` / `DT_REG_ADDR` 宏族、`#if / #else / #endif` 条件编译、`static const struct ...` 指定初始化器、`&led`、`const struct device *`、`DEVICE_DT_GET`、`!device_is_ready` | [9.2 DT 宏族与设备模型](09-devicetree/9.2-DT宏族与设备模型.md) | 「这一篇的 C 语言逐段拆」；解释 devicetree 宏不是运行时函数，而是编译期展开成立即数或初始化器 |
+| `#include <...>`、`int main(void)` 里的 `(void)`、`printk`、`%d\n`、`CONFIG_*` 宏从 `prj.conf` → `autoconf.h` → C 宏、`return 0`、`prj.conf` 不是 C | [3.2 应用最小骨架](03-dev-environment-build/3.1~3.4-dev-environment-build.md#32-一个-zephyr-应用的最小骨架cmakeliststxt--prjconf--appoverlay) | 「这一篇的 C 语言逐段拆」；解释为什么 `CONFIG_MAIN_STACK_SIZE` 能直接当整数用 |
+| `K_THREAD_STACK_DEFINE`、`static struct k_thread`、`k_tid_t`、`&`、`函数名退化成函数地址`、`void *a,b,c` 三参数、`K_THREAD_STACK_SIZEOF`、`K_NO_WAIT` / `K_MSEC`、`K_THREAD_DEFINE` | [4.2 创建线程两法](04-multithreading/4.1~4.3-multithreading.md#42-创建线程两法k_thread_create-vs-k_thread_define) | 「这一篇的 C 语言逐段拆」；解释 `k_thread_create(..., vLedEntry, ...)` 传的是函数地址，不是调用结果 |
+| `K_MSGQ_DEFINE`、`sizeof(uint32_t)`、`&sensor_q` 与 `&v` 的区别、`==` 与 `=`、Zephyr 的 `0` / 负 errno 返回值、`K_MSEC` 不是 int、`%u` | [5.1 k_msgq 与 FreeRTOS 队列对照](05-ipc-workqueues/5.1~5.4-ipc-workqueues.md#51-k_msgq与-freertos-queue-的逐项对照) | 「这一篇的 C 语言逐段拆」；解释 `k_msgq_put(&q, &v, ...)` 为什么必须取地址、写成 `v` 为什么错 |
+| `#define`、`DT_NODELABEL` / `DT_ALIAS` / `DT_PROP` / `DT_REG_ADDR` 宏族、`#if / #else / #endif` 条件编译、`static const struct ...` 指定初始化器、`&led`、`const struct device *`、`DEVICE_DT_GET`、`!device_is_ready` | [9.2 DT 宏族与设备模型](09-devicetree/9.1~9.5-devicetree.md#92-从-dts-到-cdt_-宏族device_dt_getstruct-device) | 「这一篇的 C 语言逐段拆」；解释 devicetree 宏不是运行时函数，而是编译期展开成立即数或初始化器 |
 
 > 这些篇的 C 代码按 Zephyr API 语义编写、**笔记内的 C 片段仍未逐个编译实跑**。
 > 本机 2026-12-15 已装 west 1.5.0 + Zephyr SDK 1.0.1，实测过的是
@@ -66,8 +66,8 @@ Zephyr 的难点不只在 API，更在**大量编译期生成的 C**：`CONFIG_*
 
 > Zephyr 用设备树描述硬件：`led0` 别名最终指向 **⑧ 那颗绿色用户灯（PA5）**，
 > **⑨ U5** 是跑内核的芯片，**① CN1 / ③ U2** 是烧录调试通路。
-> 涉及 F103 硬件与手写寄存器对照的篇（[1.3 板卡与架构](01-introduction/1.3-板卡与架构.md)、
-> [9.3 overlay 实战](09-devicetree/9.3-overlay实战.md)、[9.5 与手写寄存器对照](09-devicetree/9.5-与Linux及手写寄存器对照.md)）
+> 涉及 F103 硬件与手写寄存器对照的篇（[1.3 板卡与架构](01-introduction/1.1~1.3-introduction.md#13-支持的板卡与架构为什么换板不改应用是设计目标)、
+> [9.3 overlay 实战](09-devicetree/9.1~9.5-devicetree.md#93-appoverlay-实战给-nucleo_f103rb-加一个-led按钮节点)、[9.5 与手写寄存器对照](09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)）
 > 已就地内嵌这张图并注明编号。①–⑪ 完整定义见 [`hardware/README.md`](../hardware/README.md)。
 
 ## 与 freertos 轨的对照关系

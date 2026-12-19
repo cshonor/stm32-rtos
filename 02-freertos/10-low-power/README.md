@@ -42,9 +42,9 @@
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [10.1 空闲钩子与 tickless](10.1-空闲钩子与tickless.md) | 钩子 WFI 的天花板、tickless 思路与开启条件 | ✅ |
-| [10.2 tickless 的三步](10.2-tickless的三步.md) | 算睡眠 → 停 tick 睡 → vTaskStepTick 补 tick | ✅ |
-| [10.3 F103 睡眠档位与唤醒源](10.3-F103睡眠档位与唤醒源.md) | Sleep/Stop/Standby 配对、谁不该开 tickless | ✅ |
+| [10.1 空闲钩子与 tickless](10.1~10.3-low-power.md#101-空闲钩子睡法简单版vs-tickless-idle正式版) | 钩子 WFI 的天花板、tickless 思路与开启条件 | ✅ |
+| [10.2 tickless 的三步](10.1~10.3-low-power.md#102-tickless-的三步算睡眠时间--停-tick-睡觉--醒来补-tick) | 算睡眠 → 停 tick 睡 → vTaskStepTick 补 tick | ✅ |
+| [10.3 F103 睡眠档位与唤醒源](10.1~10.3-low-power.md#103-f103-的睡眠档位sleepstopstandby与唤醒源配对) | Sleep/Stop/Standby 配对、谁不该开 tickless | ✅ |
 
 ## 读完本章你应该能回答
 
@@ -55,7 +55,7 @@
 
 ## 前置 / 后续
 
-- **前置**：[ch03.5 空闲任务](../03-task-management/3.5-空闲任务与钩子.md)
+- **前置**：[ch03.5 空闲任务](../03-task-management/3.4~3.6-task-management.md#35-空闲任务与钩子函数系统在没事干时干什么)
   + [01-stm32 ch19 SysTick](../../01-stm32/19-systick-and-timer/README.md)
 - **后续**：电池场景才需要；HFT/学习主线优先级低，最后补
 

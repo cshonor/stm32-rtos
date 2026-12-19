@@ -49,9 +49,9 @@ F103 平台没有 Wi-Fi；ESP32/带 Wi-Fi 的板子进入硬件清单后再启�
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [12.1 Wi-Fi 管理 API](12.1-WiFi管理API.md) | 管理面/数据面分层、net_mgmt 异步事件、回调上下文纪律 | ✅ |
-| [12.2 外挂方案对比](12.2-外挂方案对比.md) | ESP-AT modem vs 原生 SoC vs offload 协处理器；F103 替代（W5500） | ✅ |
-| [12.3 Wi-Fi + socket 最小配置](12.3-WiFi与socket最小配置.md) | 最小 Kconfig、连接三步骨架、与 ch08 socket 的衔接 | ✅ |
+| [12.1 Wi-Fi 管理 API](12.1~12.3-wifi.md#121-wi-fi-管理-apiscan--connect--status-回调) | 管理面/数据面分层、net_mgmt 异步事件、回调上下文纪律 | ✅ |
+| [12.2 外挂方案对比](12.1~12.3-wifi.md#122-外挂方案对比esp-at-modem-vs-原生-soc-vs-换板) | ESP-AT modem vs 原生 SoC vs offload 协处理器；F103 替代（W5500） | ✅ |
+| [12.3 Wi-Fi + socket 最小配置](12.1~12.3-wifi.md#123-wi-fi--socket跑通一个-tcp-client-的最小配置) | 最小 Kconfig、连接三步骨架、与 ch08 socket 的衔接 | ✅ |
 
 ## 读完本章你应该能回答
 

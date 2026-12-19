@@ -101,7 +101,7 @@ UART 是**点对点**（两块芯片一根线对发），不需要"选设备"。
   [ch21.2 三种总线对照](../21-clock-tree/21.1~21.2-clock-tree.md#212-为什么外设时钟要先开rcc-门控与-rcc_clock_setup_pll)（RCC 两时钟链路）、
   [电路 ch01 KCL](../../00-circuit-analysis/ch01_circuit-laws/README.md)（开漏与上拉的电流路径）
 - **后续**：[ch20 FreeRTOS](../20-towards-freertos/README.md)（I2C 读数放任务里、用队列解耦，见顶层实验 1 day4）、
-  [03-zephyr devicetree 9.4 SPI/I²C 节点](../../03-zephyr/09-devicetree/9.4-SPI-I2C节点解剖.md)（第二遍工程化路线里 I²C 节点怎么描述）
+  [03-zephyr devicetree 9.4 SPI/I²C 节点](../../03-zephyr/09-devicetree/9.1~9.5-devicetree.md#94-spii2c-驱动实例解剖compatible-匹配链与-cs-gpios)（第二遍工程化路线里 I²C 节点怎么描述）
 - **实验落点**：顶层 README「面试备战」实验 1（I2C 传感器采集）——**未做**，波形与回读数据待补
 
 ## 本篇技术债（诚实记录）

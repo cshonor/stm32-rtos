@@ -62,9 +62,9 @@ FreeRTOS/
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [1.1 分发包结构与移植取材](1.1-分发包结构与移植取材.md) | Source vs Demo，移植只取哪 6 个文件 | ✅ |
-| [1.2 portable 层是什么](1.2-portable层是什么.md) | 为什么 F103 直接用 ARM_CM3 不用改 | ✅ |
-| [1.3 FreeRTOSConfig.h 逐项过一遍](1.3-FreeRTOSConfig逐项过一遍.md) | 本仓 01 实验的配置方向 | ✅ |
+| [1.1 分发包结构与移植取材](1.1~1.3-distribution.md#11-分发包结构source-vs-demo移植只取哪-6-个文件) | Source vs Demo，移植只取哪 6 个文件 | ✅ |
+| [1.2 portable 层是什么](1.1~1.3-distribution.md#12-portable-层是什么为什么-f103-直接用-arm_cm3-不用改) | 为什么 F103 直接用 ARM_CM3 不用改 | ✅ |
+| [1.3 FreeRTOSConfig.h 逐项过一遍](1.1~1.3-distribution.md#13-freertosconfigh-逐项过一遍本仓-01-实验的实际配置方向) | 本仓 01 实验的配置方向 | ✅ |
 
 ## 读完本章你应该能回答
 

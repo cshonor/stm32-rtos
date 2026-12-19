@@ -54,12 +54,12 @@
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 4.1 | 线程是什么：k_thread、TCB 与栈 | [4.1-线程是什么](4.1-线程是什么.md) |
-| 4.2 | 创建线程两法：k_thread_create vs K_THREAD_DEFINE | [4.2-创建线程两法](4.2-创建线程两法.md) |
-| 4.3 | 优先级两个世界：协作式负数 vs 抢占式非负 | [4.3-优先级两个世界](4.3-优先级两个世界.md) |
-| 4.4 | 调度与睡眠：k_sleep / k_yield / k_wakeup | [4.4-调度与睡眠](4.4-调度与睡眠.md) |
-| 4.5 | 系统线程：main 线程与 idle 线程 | [4.5-系统线程](4.5-系统线程.md) |
-| 4.6 | 生命周期：join / abort 与栈溢出检测 | [4.6-生命周期与栈检测](4.6-生命周期与栈检测.md) |
+| 4.1 | 线程是什么：k_thread、TCB 与栈 | [4.1-线程是什么](4.1~4.3-multithreading.md#41-线程是什么k_threadtcb-与栈) |
+| 4.2 | 创建线程两法：k_thread_create vs K_THREAD_DEFINE | [4.2-创建线程两法](4.1~4.3-multithreading.md#42-创建线程两法k_thread_create-vs-k_thread_define) |
+| 4.3 | 优先级两个世界：协作式负数 vs 抢占式非负 | [4.3-优先级两个世界](4.1~4.3-multithreading.md#43-优先级两个世界协作式负数-vs-抢占式非负) |
+| 4.4 | 调度与睡眠：k_sleep / k_yield / k_wakeup | [4.4-调度与睡眠](4.4~4.6-multithreading.md#44-调度与睡眠k_sleep--k_yield--k_wakeup) |
+| 4.5 | 系统线程：main 线程与 idle 线程 | [4.5-系统线程](4.4~4.6-multithreading.md#45-系统线程main-线程与-idle-线程) |
+| 4.6 | 生命周期：join / abort 与栈溢出检测 | [4.6-生命周期与栈检测](4.4~4.6-multithreading.md#46-生命周期join--abort-与栈溢出检测) |
 
 ## 读完本章你应该能回答
 

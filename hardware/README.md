@@ -208,7 +208,7 @@
 | 两层链路图（片内总线 vs 板级协议） | [§6.5](#65-两层是怎么通信的片内总线-vs-板级串行协议)、[00.2](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、23.1 / 24.4 / 19.5 | 回答「数据怎么走出去」 |
 | AMBA / AHB / APB 层级 | [§6.6](#66-再往里一层ahb-与-apb-是什么)、[21.1 时钟树原理](../01-stm32/21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz) | 回答「里面怎么连」 |
 | 寄存器窗口（三条路径 + 置位清位反汇编） | [§6.7](#67-再收准一层寄存器是载体总线是通道)、[00.2 操作硬件的三个手段](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[19.1](../01-stm32/19-systick-and-timer/19.1~19.3-systick-and-timer.md#191-systick-是内核自带的心跳) | MMIO / volatile / 位运算三招的总纲，正好讲「寄存器是载体、总线是通道」 |
-| 开机流程并排（UEFI 枚举 / Linux 拿 MMIO / Cortex-M 上电） | [§6.8](#68-再往外一层地址是谁告诉程序的)、[00.2 操作硬件的三个手段](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[9.5 与 Linux 及手写对照](../03-zephyr/09-devicetree/9.5-与Linux及手写寄存器对照.md) | 回答「地址表是谁给的」——不是设备搬进内存，而是固件发现并上报 vs 手册写死 |
+| 开机流程并排（UEFI 枚举 / Linux 拿 MMIO / Cortex-M 上电） | [§6.8](#68-再往外一层地址是谁告诉程序的)、[00.2 操作硬件的三个手段](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[9.5 与 Linux 及手写对照](../03-zephyr/09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾) | 回答「地址表是谁给的」——不是设备搬进内存，而是固件发现并上报 vs 手册写死 |
 | 两芯片本地 RCC（异步串口 / SPI 对比） | [§6.9](#69-再收一层rcc-只管本芯片两颗芯片之间只有信号线)、[21.1 时钟树原理](../01-stm32/21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz)、[9.5 串口 Hello World](../01-stm32/09-uart-serial/9.4~9.7-uart-serial.md#95-串口-hello-world) | 回答「时钟是不是要跨芯片同步」——各自配各自 RCC，中间只有 TX/RX + GND |
 | RCC → BRR 计算链 | [§6.9](#69-再收一层rcc-只管本芯片两颗芯片之间只有信号线)、[21.1 时钟树原理](../01-stm32/21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz) | 把 9.5 第 ③ 步展开成 f_CK → USARTDIV → BRR 五步，数字来自主机侧真跑 |
 | 时间基准 → bit 窗口时序 | [§6.10](#610-再收窄一层时间基准不是-bit-窗口)、[21.1 时钟树原理](../01-stm32/21-clock-tree/21.1~21.2-clock-tree.md#211-时钟树原理为什么-8-mhz-晶振能跑-72-mhz) | 收窄上一行：RCC 只给节拍，分频寄存器才定一位多久；8 MHz → 9600 的 104 µs 怎么数出来 |
@@ -420,7 +420,7 @@ SRAM / RCC / CRC；`RCC_APB2ENR` 地址 `0x4002_1018` 就在 AHB 段）写在
 
 Linux 内核拿到 MMIO 地址之后的完整链条（解析 dtb / ACPI 描述 → 建设备、驱动匹配 →
 `ioremap` → `readl` / `writel`）见
-[9.5](../03-zephyr/09-devicetree/9.5-与Linux及手写寄存器对照.md)；
+[9.5](../03-zephyr/09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)；
 本仓主场辨析、三条流程并排表与术语表在
 [00.2「地址表是谁给的」](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)。
 
@@ -681,7 +681,7 @@ HCLK / PCLK1 / PCLK2 由 `RCC_CFGR` 的 HPRE / PPRE 分频产生，
 ![固件与 Bootloader 的 STM32 上电流程：复位、判断升级、校验签名、跳转 App](./figures/firmware-bootloader-power-on-flow.svg)
 
 > 结构示意图，不是实物照片；依据 RM0008、[MCUboot design](https://docs.mcuboot.com/design.html)
-> 与本仓 [11.6](../01-stm32/11-linker/11.4~11.6-linker.md#116-高级用法) / [6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md)
+> 与本仓 [11.6](../01-stm32/11-linker/11.4~11.6-linker.md#116-高级用法) / [6.2](../03-zephyr/06-filesystems/6.1~6.3-filesystems.md#62-devicetree-分区表flash-怎么切成-boot--app--storage)
 > 口径绘制，**未上板实测**。**图就直接在这篇里，已经显示在上面，不用点开**；看不清就把页面放大。
 
 **这一节不重讲三件已写过的事**：`.elf` 134856 B 只有 376 B 进 Flash（[3.4](../01-stm32/03-embedded-system-programming/3.4~3.6-embedded-system-programming.md#34-探索构建过程)）、
@@ -710,7 +710,7 @@ hosted 是「OS 加载、crt0 准备环境」，freestanding 是「没有房东�
 
 > `.elf` 也常被笼统算进「编译链接后的镜像」，但**它不是烧进 Flash 的那份**：
 > 3.4 实测 `.elf` 134856 B、`.bin` 376 B，多出来的全是 DWARF + 符号表（非 `PROGBITS` 段）。
-> 本仓口径按用途分：调试喂 `.elf`，烧录用 `.hex` / `.bin`（[Zephyr 3.4](../03-zephyr/03-dev-environment-build/3.4-构建产物解剖.md)）。
+> 本仓口径按用途分：调试喂 `.elf`，烧录用 `.hex` / `.bin`（[Zephyr 3.4](../03-zephyr/03-dev-environment-build/3.1~3.4-dev-environment-build.md#34-构建产物解剖zephyrelf--mergedhex--build-目录里都有啥)）。
 
 #### Bootloader：最先跑的那段固件，不是必须的
 
@@ -721,19 +721,19 @@ hosted 是「OS 加载、crt0 准备环境」，freestanding 是「没有房东�
 | # | 做什么 | 对应本仓落点 |
 |---|---|---|
 | ① | **基础硬件初始化**（时钟、Flash 控制器），为接收与擦写服务 | [21.2](../01-stm32/21-clock-tree/21.1~21.2-clock-tree.md#212-为什么外设时钟要先开rcc-门控与-rcc_clock_setup_pll) 门控；注意这是**软件**配置，不是 §6.8 说的「复位行为 = BIOS 程序」 |
-| ② | **判断**：要不要升级、有没有收到新固件、**校验签名** | [6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md) MCUboot「开机校验镜像、执行 slot 交换升级」；[11.6](../01-stm32/11-linker/11.4~11.6-linker.md#116-高级用法) 配置区 `magic` / `version` / `crc` |
+| ② | **判断**：要不要升级、有没有收到新固件、**校验签名** | [6.2](../03-zephyr/06-filesystems/6.1~6.3-filesystems.md#62-devicetree-分区表flash-怎么切成-boot--app--storage) MCUboot「开机校验镜像、执行 slot 交换升级」；[11.6](../01-stm32/11-linker/11.4~11.6-linker.md#116-高级用法) 配置区 `magic` / `version` / `crc` |
 | ③ | 一切正常就**跳转**，去启动主 App（业务固件） | [11.6](../01-stm32/11-linker/11.4~11.6-linker.md#116-高级用法) 三件事：`SCB->VTOR = app_addr`、关中断、`__set_MSP(msp)` |
 
 **它不是必须的**：简单项目可以没有独立 bootloader，上电直接跑业务代码——
 [3.4](../01-stm32/03-embedded-system-programming/3.4~3.6-embedded-system-programming.md#34-探索构建过程) 的 `blink_gpio.bin` 就是这样，向量表在 `0x08000000`；
-[6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md) 也写了「无 bootloader 的单镜像项目：slot0 起点就是 flash 基址」。
+[6.2](../03-zephyr/06-filesystems/6.1~6.3-filesystems.md#62-devicetree-分区表flash-怎么切成-boot--app--storage) 也写了「无 bootloader 的单镜像项目：slot0 起点就是 flash 基址」。
 有 bootloader 时，App 得**往后挪**（`FLASH ORIGIN = 0x08004000`，见 11.6），链接期用 `ASSERT` 卡住大小上限。
 
 #### 三处口径收准（这一节的增量）
 
 **收准 1：广义统称 vs 本仓严格分层，两种叫法都存在，别互相推翻。**
 「Bootloader 是一大类统称、BIOS / UEFI 属于 PC 世界里的 bootloader」是**广义**的引导链说法，方向对；
-但本仓前面几节用的是 **PC 严格分层口径**（§6.8、[00.2](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[9.5](../03-zephyr/09-devicetree/9.5-与Linux及手写寄存器对照.md)）：
+但本仓前面几节用的是 **PC 严格分层口径**（§6.8、[00.2](../01-stm32/00-mental-model/00.1~00.3-mental-model.md#002-操作硬件的三个手段mmio--volatile--位运算)、[9.5](../03-zephyr/09-devicetree/9.1~9.5-devicetree.md#95-与-linux-设备树的对照表以及与-01-stm32-手写寄存器的收尾)）：
 **BIOS / UEFI 是主板固件，GRUB 才是 Bootloader，是「固件之后、内核之前」的另一层**，
 顺序 `UEFI → Bootloader(GRUB) → 内核`，**不能并成一步**。
 所以在本仓写笔记时，两种说法要标清是在哪一层讲：谈**引导链职责**用广义，谈**开机顺序与部件分层**用严格口径。
@@ -755,7 +755,7 @@ F103（M3）有——书里的 F030R8 要做升级得换一套向量表重映射
 MCUboot 做的是 *"the final step of the integrity check is signature verification"*（公钥编译期嵌进 bootloader）、
 SHA256 TLV 比对、swap / overwrite、然后 *"After a successful validation of the selected image the bootloader chain-loads it"*。
 所以「校验可信」归 bootloader、「刷写」常归应用侧；自己写的串口 bootloader 也可以自己收自己写，
-但**那是另一种架构**，别拿它去理解 MCUboot 的 slot0 / slot1（[6.2](../03-zephyr/06-filesystems/6.2-devicetree分区表.md)）。
+但**那是另一种架构**，别拿它去理解 MCUboot 的 slot0 / slot1（[6.2](../03-zephyr/06-filesystems/6.1~6.3-filesystems.md#62-devicetree-分区表flash-怎么切成-boot--app--storage)）。
 
 #### 两个场景并排（简表）
 

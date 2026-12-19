@@ -48,9 +48,9 @@ F103 只有 128K 片内 Flash、无文件系统需求，本章按"选读"处理�
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 6.1 | FS 子系统架构：VFS → LittleFS/FAT → flash 驱动 | [6.1-FS子系统架构](6.1-FS子系统架构.md) |
-| 6.2 | devicetree 分区表：flash 怎么切成 boot / app / storage | [6.2-devicetree分区表](6.2-devicetree分区表.md) |
-| 6.3 | 磨损均衡与掉电安全：LittleFS 为什么是小 Flash 的标配 | [6.3-磨损均衡与掉电安全](6.3-磨损均衡与掉电安全.md) |
+| 6.1 | FS 子系统架构：VFS → LittleFS/FAT → flash 驱动 | [6.1-FS子系统架构](6.1~6.3-filesystems.md#61-fs-子系统架构vfs--littlefsfat--flash-驱动) |
+| 6.2 | devicetree 分区表：flash 怎么切成 boot / app / storage | [6.2-devicetree分区表](6.1~6.3-filesystems.md#62-devicetree-分区表flash-怎么切成-boot--app--storage) |
+| 6.3 | 磨损均衡与掉电安全：LittleFS 为什么是小 Flash 的标配 | [6.3-磨损均衡与掉电安全](6.1~6.3-filesystems.md#63-磨损均衡与掉电安全littlefs-为什么是小-flash-的标配) |
 
 ## 读完本章你应该能回答
 

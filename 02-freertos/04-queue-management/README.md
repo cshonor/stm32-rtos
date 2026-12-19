@@ -56,11 +56,11 @@ ISR→主循环的 ring buffer；FreeRTOS 队列就是那个思路的**带阻塞
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [4.1 队列是什么](4.1-队列是什么.md) | FIFO 环形缓冲 + 值拷贝语义 | ✅ |
-| [4.2 阻塞语义与超时](4.2-阻塞语义与超时.md) | xTicksToWait 三态、唤醒顺序 | ✅ |
-| [4.3 FromISR 家族](4.3-FromISR家族.md) | ISR 专用 API 与 pxHigherPriorityTaskWoken | ✅ |
-| [4.4 传指针的代价与规矩](4.4-传指针的代价与规矩.md) | 大结构体、所有权、xQueueOverwrite | ✅ |
-| [4.5 队列集](4.5-队列集.md) | xQueueSelectFromSet 并集阻塞（实验 03 对位） | ✅ |
+| [4.1 队列是什么](4.1~4.5-queue-management.md#41-队列是什么fifo-环形缓冲--值拷贝语义) | FIFO 环形缓冲 + 值拷贝语义 | ✅ |
+| [4.2 阻塞语义与超时](4.1~4.5-queue-management.md#42-xqueuesend--xqueuereceive-的阻塞语义与超时) | xTicksToWait 三态、唤醒顺序 | ✅ |
+| [4.3 FromISR 家族](4.1~4.5-queue-management.md#43-fromisr-家族为什么-isr-里必须用另一套-api) | ISR 专用 API 与 pxHigherPriorityTaskWoken | ✅ |
+| [4.4 传指针的代价与规矩](4.1~4.5-queue-management.md#44-传大结构体传指针的代价与规矩所有权问题) | 大结构体、所有权、xQueueOverwrite | ✅ |
+| [4.5 队列集](4.1~4.5-queue-management.md#45-队列集-queue-set一个任务等多个队列) | xQueueSelectFromSet 并集阻塞（实验 03 对位） | ✅ |
 
 ## 读完本章你应该能回答
 

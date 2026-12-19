@@ -44,13 +44,13 @@ FreeRTOS 笔记里的 API 代码不只是“调用规则”，本批已把最容
 
 | 想弄清的 C 写法 | 直接看哪篇 | 笔记里已经写的内容 |
 |---|---|---|
-| 任务函数 `void f(void *)`、函数指针 `TaskFunction_t`、函数名当参数、`const char * const`、`TaskHandle_t *` 输出参数、`NULL` | [3.1 任务函数与创建](03-task-management/3.1-任务函数与创建.md) | 「这一篇的 C 语言逐段拆」；解释 `xTaskCreate(vWorkerTask, ...)` 为什么不是调用函数 |
-| `const void *`、`void *`、`&data`、`sizeof`、函数式宏 `pdMS_TO_TICKS`、`==` 与 `=` 的区别 | [4.2 阻塞语义与超时](04-queue-management/4.2-阻塞语义与超时.md) | 「这一篇的 C 语言逐段拆」；解释队列 API 为什么总是传地址 |
-| `typedef struct`、`sensor_frame_t *`、`&p`、`sizeof(指针)`、`static`、`%` 取余、`void *` 隐式转换 | [4.4 传指针的代价与规矩](04-queue-management/4.4-传指针的代价与规矩.md) | 「这一篇的 C 语言逐段拆」；解释 `xQueueSend(q, &p, 0)` 为什么是 `&p` |
-| 回调函数、函数指针 `TimerCallback_t`、字符串字面量、`(void *)0`、`pdFALSE/pdTRUE`、`%lu` | [5.1 单次与周期定时器](05-software-timers/5.1-单次与周期定时器.md) | 「这一篇的 C 语言逐段拆」；解释 `vOnceCallback` 是登记地址而不是立刻执行 |
-| `BaseType_t *` 输出参数、`&xWoken`、`volatile`、`->`、宏 `portYIELD_FROM_ISR`、`for (int i=...)` | [6.2 FromISR 规则与 yield](06-interrupt-management/6.2-FromISR规则与yield.md) | 「这一篇的 C 语言逐段拆」；解释为什么 API 只置真、不置假，以及必须传地址 |
-| `malloc/free`、`void *`、堆指针 | [2.1 为什么嵌入式里 malloc 是危险品](02-heap-memory/2.1-为什么嵌入式里malloc是危险品.md) | 标准库堆分配在嵌入式里的问题 |
-| `FreeRTOSConfig.h` 里的 `#define configXXX` | [1.3 FreeRTOSConfig 逐项过一遍](01-distribution/1.3-FreeRTOSConfig逐项过一遍.md) | 配置宏如何变成编译期开关 |
+| 任务函数 `void f(void *)`、函数指针 `TaskFunction_t`、函数名当参数、`const char * const`、`TaskHandle_t *` 输出参数、`NULL` | [3.1 任务函数与创建](03-task-management/3.1~3.3-task-management.md#31-任务函数的三条铁律与-xtaskcreate-五参数) | 「这一篇的 C 语言逐段拆」；解释 `xTaskCreate(vWorkerTask, ...)` 为什么不是调用函数 |
+| `const void *`、`void *`、`&data`、`sizeof`、函数式宏 `pdMS_TO_TICKS`、`==` 与 `=` 的区别 | [4.2 阻塞语义与超时](04-queue-management/4.1~4.5-queue-management.md#42-xqueuesend--xqueuereceive-的阻塞语义与超时) | 「这一篇的 C 语言逐段拆」；解释队列 API 为什么总是传地址 |
+| `typedef struct`、`sensor_frame_t *`、`&p`、`sizeof(指针)`、`static`、`%` 取余、`void *` 隐式转换 | [4.4 传指针的代价与规矩](04-queue-management/4.1~4.5-queue-management.md#44-传大结构体传指针的代价与规矩所有权问题) | 「这一篇的 C 语言逐段拆」；解释 `xQueueSend(q, &p, 0)` 为什么是 `&p` |
+| 回调函数、函数指针 `TimerCallback_t`、字符串字面量、`(void *)0`、`pdFALSE/pdTRUE`、`%lu` | [5.1 单次与周期定时器](05-software-timers/5.1~5.3-software-timers.md#51-单次-vs-周期定时器守护任务是什么) | 「这一篇的 C 语言逐段拆」；解释 `vOnceCallback` 是登记地址而不是立刻执行 |
+| `BaseType_t *` 输出参数、`&xWoken`、`volatile`、`->`、宏 `portYIELD_FROM_ISR`、`for (int i=...)` | [6.2 FromISR 规则与 yield](06-interrupt-management/6.1~6.4-interrupt-management.md#62-fromisr-规则与-pxhigherprioritytaskwoken-机制) | 「这一篇的 C 语言逐段拆」；解释为什么 API 只置真、不置假，以及必须传地址 |
+| `malloc/free`、`void *`、堆指针 | [2.1 为什么嵌入式里 malloc 是危险品](02-heap-memory/2.1~2.3-heap-memory.md#21-为什么嵌入式里-malloc-是危险品) | 标准库堆分配在嵌入式里的问题 |
+| `FreeRTOSConfig.h` 里的 `#define configXXX` | [1.3 FreeRTOSConfig 逐项过一遍](01-distribution/1.1~1.3-distribution.md#13-freertosconfigh-逐项过一遍本仓-01-实验的实际配置方向) | 配置宏如何变成编译期开关 |
 
 > 这些篇的 C 代码都标注了「按 API 语义编写、未在本仓库环境实跑」；
 > C 语法解释是确定的，API 行为仍以 FreeRTOS 官方源码/手册和后续真机实验为准。
@@ -61,7 +61,7 @@ FreeRTOS 笔记里的 API 代码不只是“调用规则”，本批已把最容
 
 > 本书讲 RTOS 软件（任务 / 队列 / 定时器 / 中断管理），不直接对应板上某个元件。
 > 但所有代码最终跑在 **⑨ U5（STM32F103RBT6）** 上，任务栈、队列、堆都在片内 **20 KB SRAM** 里；
-> 涉及 F103 硬件的篇（[10.3 睡眠档位与唤醒源](10-low-power/10.3-F103睡眠档位与唤醒源.md)）
+> 涉及 F103 硬件的篇（[10.3 睡眠档位与唤醒源](10-low-power/10.1~10.3-low-power.md#103-f103-的睡眠档位sleepstopstandby与唤醒源配对)）
 > 已就地内嵌这张图并注明编号。①–⑪ 完整定义见 [`hardware/README.md`](../hardware/README.md)。
 
 ## 先行讲解

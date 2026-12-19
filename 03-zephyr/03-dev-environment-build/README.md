@@ -53,10 +53,10 @@ FreeRTOS 是"把几个 .c 加进你的 Makefile"，Zephyr 是"把你的应用挂
 
 | 小节 | 标题 | 笔记 |
 |---|---|---|
-| 3.1 | west：manifest、init/update、build/flash/debug 一条链 | [3.1-west是什么](3.1-west是什么.md) ✅ |
-| 3.2 | 一个 Zephyr 应用的最小骨架：CMakeLists.txt + prj.conf + app.overlay | [3.2-应用最小骨架](3.2-应用最小骨架.md) ✅ |
-| 3.3 | Kconfig 怎么工作：prj.conf → autoconf.h；menuconfig 看什么 | [3.3-Kconfig怎么工作](3.3-Kconfig怎么工作.md) ✅ |
-| 3.4 | 构建产物解剖：zephyr.elf / merged.hex / build 目录里都有啥 | [3.4-构建产物解剖](3.4-构建产物解剖.md) ✅ |
+| 3.1 | west：manifest、init/update、build/flash/debug 一条链 | [3.1-west是什么](3.1~3.4-dev-environment-build.md#31-westmanifestinitupdatebuildflashdebug-一条链) ✅ |
+| 3.2 | 一个 Zephyr 应用的最小骨架：CMakeLists.txt + prj.conf + app.overlay | [3.2-应用最小骨架](3.1~3.4-dev-environment-build.md#32-一个-zephyr-应用的最小骨架cmakeliststxt--prjconf--appoverlay) ✅ |
+| 3.3 | Kconfig 怎么工作：prj.conf → autoconf.h；menuconfig 看什么 | [3.3-Kconfig怎么工作](3.1~3.4-dev-environment-build.md#33-kconfig-怎么工作prjconf--autoconfhmenuconfig-看什么) ✅ |
+| 3.4 | 构建产物解剖：zephyr.elf / merged.hex / build 目录里都有啥 | [3.4-构建产物解剖](3.1~3.4-dev-environment-build.md#34-构建产物解剖zephyrelf--mergedhex--build-目录里都有啥) ✅ |
 
 ## 读完本章你应该能回答
 

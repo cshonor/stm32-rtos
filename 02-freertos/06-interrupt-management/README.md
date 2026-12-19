@@ -34,7 +34,7 @@
 - 忘记 ISR 尾部 `portYIELD_FROM_ISR`：被唤醒的高优先级任务白等一个 tick（6.2）
 - "次数就是信息"的场景用二值信号量会丢事件，该用计数信号量（6.1/6.4）
 - 数资源时 give 返回 `pdFAIL` = 借还配平的代码有 bug，开发期建议断言当场抓（6.4）
-- "NVIC 优先级随便填个合法值也能唤醒任务"——想调 FromISR 必须落在红线之下；且中断唤醒任务时**不改任务优先级**（6.3、[3.3 补节](../03-task-management/3.3-优先级与调度.md)）
+- "NVIC 优先级随便填个合法值也能唤醒任务"——想调 FromISR 必须落在红线之下；且中断唤醒任务时**不改任务优先级**（6.3、[3.3 补节](../03-task-management/3.1~3.3-task-management.md#33-优先级与调度抢占时间片优先级数字是反的)）
 
 ## API 速查卡
 
@@ -56,10 +56,10 @@
 
 | 小节 | 标题 | 状态 |
 |---|---|---|
-| [6.1 二值信号量中断同步](6.1-二值信号量中断同步.md) | 延迟中断处理的标准范式 | ✅ |
-| [6.2 FromISR 规则与 yield](6.2-FromISR规则与yield.md) | pxHigherPriorityTaskWoken 机制 | ✅ |
-| [6.3 中断优先级红线](6.3-中断优先级红线.md) | configMAX_SYSCALL_INTERRUPT_PRIORITY 与 PRIMASK/BASEPRI | ✅ |
-| [6.4 计数信号量](6.4-计数信号量.md) | 资源计数与事件计数（丢事件问题） | ✅ |
+| [6.1 二值信号量中断同步](6.1~6.4-interrupt-management.md#61-二值信号量做中断同步延迟中断处理的标准范式) | 延迟中断处理的标准范式 | ✅ |
+| [6.2 FromISR 规则与 yield](6.1~6.4-interrupt-management.md#62-fromisr-规则与-pxhigherprioritytaskwoken-机制) | pxHigherPriorityTaskWoken 机制 | ✅ |
+| [6.3 中断优先级红线](6.1~6.4-interrupt-management.md#63-中断优先级红线configmax_syscall_interrupt_priority-与-primaskbasepri) | configMAX_SYSCALL_INTERRUPT_PRIORITY 与 PRIMASK/BASEPRI | ✅ |
+| [6.4 计数信号量](6.1~6.4-interrupt-management.md#64-计数信号量资源计数与事件计数丢事件问题) | 资源计数与事件计数（丢事件问题） | ✅ |
 
 ## 读完本章你应该能回答
 
