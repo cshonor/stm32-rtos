@@ -21,6 +21,7 @@
 > | `04.5-ble-protocol/`（BLE 专书） | **《低功耗蓝牙开发权威指南》**（Robin Heydon，机械工业出版社 2014）为主线，ESP-IDF 文档补平台实现 | [04.5-ble-protocol/](04.5-ble-protocol/README.md)（🚧 ch01–ch03 已写，ch04–ch15 骨架；ESP32 工程补编与实验保留，未实跑） |
 > | `05-pid-control/`（数字控制专书） | **《计算机控制系统（第 3 版）》**（李元春，高等教育出版社 2022，ISBN 9787040578683，10 章）为主线，清华社《计算机控制技术》公开 PDF 核公式 | [05-pid-control/](05-pid-control/README.md)（✅ 已写满：10 章 13 篇合并笔记（51 篇原小节）+ 10 篇章导航；ch01 为概念篇，其余全部为主机侧数值仿真，未上板） |
 > | `06-embedded-ide/`（IDE 专题，非书） | 嵌入式常用 IDE 对比与怎么选（CubeIDE / Keil / IAR / SW4STM32 / VS Code / 纯命令行）；《裸机C编程》ch02 整章 + ch01 的 1.2 移入 | [06-embedded-ide/](06-embedded-ide/README.md)（✅ 2026-12-18 从 `01-stm32/` 移出建夹：IDE 配置/下载不属裸机主线） |
+> | `07-rt-linux/`（Linux 实时专题） | **Bootlin《Real-Time Linux with PREEMPT_RT》课程大纲**为主线：PREEMPT_RT 原理、硬件/固件限制、cyclictest/timerlat、隔离调优、POSIX RT 编程 | [07-rt-linux/](07-rt-linux/README.md)（✅ 7 章 33 节已写满；实验 ⬜ 未做，树莓派 5） |
 >
 > 硬件地基三本按 **电路 → 数电 → 模电** 排（电压电流是 0/1 的物理前置，模电是连续信号），
 > `01-stm32/` 的篇号 **chNN 与书的章号一一对齐**（ch01–ch18 + 补充篇；例外：ch02 IDE 整章与 ch01 的 1.2 已移至 `06-embedded-ide/`），
@@ -106,6 +107,10 @@ hardware/     硬件采购：两块板板载资源盘点 + 外设必买/按需�
                  主机侧 clang 数值仿真（pid_lab.c~pid_lab8.c），贴完整源码并抽回重编译；无真板实验
 06-embedded-ide/ IDE 专题（非书）：常用 IDE 对比与怎么选 + 《裸机C编程》ch02 整章（2.1–2.6）
                  与 ch01 的 1.2，2026-12-18 从 01-stm32/ 移出（IDE 配置/下载不属裸机主线）
+07-rt-linux/    Linux 实时专题（非 MCU）：Bootlin PREEMPT_RT 课程为主线，7 章 33 节（11 篇合并笔记）
+                 讲完整 Linux 怎么逼近确定性（三板斧/隔离/调优/POSIX RT 编程）
+                 与 02/03 的 MCU RTOS 呼应；实验树莓派 5 ⬜ 未做
+                 与 hft 仓 05.5/chapter-10-preempt-rt 两篇先行笔记同源（扩充与正式落点）
 third_party/  git 子模块：libopencm3（01-stm32/labs/02-libopencm3 用；clone 后先 git submodule update --init）
 _refs/        只作参考的上游克隆，不进版本库（如 libopencm3-examples）
 ```
