@@ -6,15 +6,15 @@
 > 不像 hosted 程序那样有 OS 托着）。与 `LDD-`（Linux 驱动轨，跑在 hosted + 内核态）
 > 互补不混线——**一条学"自己站着"，一条学"寄宿在 OS 里"**。
 > 概念源头见 [00.1 没有操作系统的 C 语言（freestanding）](01-stm32/00-mental-model/00.1~00.3-没有操作系统的C语言-操作硬件的三个手段-没有GCC行不行.md#001-没有操作系统的-c-语言freestanding)。
-> **各书自成体系（3 本硬件地基 + 1 套 C 语言地基〈6 本，从 HFT 仓迁入〉+ 3 本软件主线 + 1 条 ESP32 支线 + 1 本 BLE 协议专书 + 1 本数字控制专书）：笔记章节直接平铺在各书目录下
+> **各书自成体系（1 套 C 语言前置〈6 本，从 HFT 仓迁入，编 000 级——全轨道共用〉+ 3 本硬件地基 + 3 本软件主线 + 1 条 ESP32 支线 + 1 本 BLE 协议专书 + 1 本数字控制专书）：笔记章节直接平铺在各书目录下
 > （一打开就是 ch01、ch02…），实验收在各书的 `labs/` 里**：
 >
 > | 书 | 配套教材 / 来源 | 笔记位置 |
 > |---|---|---|
+> | `000-c-language/`（前置 · C） | **6 本 C 经典**：K&R《C 程序设计语言》、Reek《C 和指针》、《C 专家编程》、Gustedt《Modern C》、王利涛《嵌入式 C 语言自我修养》、《C 陷阱与缺陷》（从 `hft-embedded-linux-study/01-c-language` 整目录迁入，1000 篇 md；越出模块的跨仓引用已改为 GitHub 绝对链接）。STM32 / FreeRTOS / Zephyr 乃至后续 Linux 轨共用的语言前置，故编 000 级、排在一切之前 | [000-c-language/](000-c-language/README.md)（✅ 已写完，迁入） |
 > | `00-circuit-analysis/`（硬件地基 · 电路） | **邱关源《电路》第 5 版**（高等教育出版社，18 章） | [00-circuit-analysis/](00-circuit-analysis/README.md)（✅ 已写满：18 章 65 篇，精读写全/浅读概览；[哪些是重点·三档](00-circuit-analysis/README.md#哪些是重点复习优先级按板级用途分三档)） |
 > | `00.5-digital-logic/`（硬件地基 · 数电） | **Harris 数字逻辑 / CSAPP Ch4**（从 `hft-embedded-linux-study/00-digital-logic-cpu` 整目录迁入，102 篇 md；跨仓引用已改为 GitHub 绝对链接） | [00.5-digital-logic/](00.5-digital-logic/README.md)（✅ 已写完，迁入） |
 > | `00.7-analog-electronics/`（硬件地基 · 模电） | **童诗白、华成英《模拟电子技术基础》第五版**（高等教育出版社，10 章） | [00.7-analog-electronics/](00.7-analog-electronics/README.md)（✅ 已写满：10 章 48 篇，ch06 反馈为够用概览） |
-> | `00.6-c-language/`（软件地基 · C） | **6 本 C 经典**：K&R《C 程序设计语言》、Reek《C 和指针》、《C 专家编程》、Gustedt《Modern C》、王利涛《嵌入式 C 语言自我修养》、《C 陷阱与缺陷》（从 `hft-embedded-linux-study/01-c-language` 整目录迁入，1000 篇 md；越出模块的跨仓引用已改为 GitHub 绝对链接） | [00.6-c-language/](00.6-c-language/README.md)（✅ 已写完，迁入） |
 > | `01-stm32/`（裸机 → 库 → HAL） | **《裸机C编程：嵌入式系统C程序设计》**（[美] Stephen Oualline 著，黄俊彬 译，机械工业出版社 2025，ISBN 9787111792017；原书 *Bare Metal C*, No Starch 2022，全 18 章） | [01-stm32/](01-stm32/README.md)（✅ 已写完） |
 > | `02-freertos/`（RTOS 第一遍） | **《Mastering the FreeRTOS Real Time Kernel》**（Richard Barry，FreeRTOS 官方书，官网免费 PDF，有社区中译本；纸质备选：野火刘火良《FreeRTOS 内核实现与应用开发实战指南——基于STM32》） | [02-freertos/](02-freertos/README.md)（✅ 已写满：12 章 44 篇，先行讲解——实验未做、实测数据待补） |
 > | `03-zephyr/`（工程化第二遍） | **《Zephyr RTOS Embedded C Programming: Using Embedded RTOS POSIX API》**（Andrew Eliasz, Apress 2024，677 页——Zephyr 唯一成体系的专门书；辅以官方文档） | [03-zephyr/](03-zephyr/README.md)（✅ 已写满：12 章 43 篇，先行讲解——API 以官方文档为准绳） |
@@ -43,10 +43,10 @@ libc 都自己定）。注意这不等于"固件里没有 OS 代码"：第 3、4
 
 | 站 | 目录 | 在 freestanding 之上多了什么 | 入口/启动谁负责 | 学完能回答 |
 |---|---|---|---|---|
+| 前置 | `000-c-language/` | 语法/指针/内存模型/链接——**所有站共用的语言地基**（STM32/FreeRTOS/Zephyr 乃至 Linux 轨都建在 C 上；笔记出自 hosted 语境，概念两边通用） | — | 指针为什么就是地址、`volatile`/对齐/段从哪来 |
 | 地基① | `00-circuit-analysis/` | 电压/电流/R/L/C——0/1 之前的物理层 | — | 限流电阻/上拉/退耦电容怎么定、为什么必须共地 |
 | 地基② | `00.5-digital-logic/` | 位/门/触发器/存储器/流水线——0/1 怎么算、怎么存 | —（还没有代码） | 寄存器为什么是 32 位、中断为什么要同步 |
 | 地基③ | `00.7-analog-electronics/` | 二极管/三极管/运放——连续信号怎么进 ADC、电源怎么稳 | — | 传感器信号怎么调理、LDO 为什么能稳压 |
-| 地基④ | `00.6-c-language/` | 语法/指针/内存模型/链接——freestanding 各站共用的语言内功（笔记出自 hosted 语境，概念两边通用） | — | 指针为什么就是地址、`volatile`/对齐/段从哪来 |
 | 前提 | `01-stm32/00-mental-model` | 还没有代码——先钉住"freestanding 是什么、C 怎么碰硬件" | — | 没 OS 的 C 凭什么能操作寄存器 |
 | 第 1 站 | `01-stm32/`（裸机 C，ch01–ch18；ch02 IDE 已移至 `06-embedded-ide/`） | 从零起步：`-nostdlib`、自己写 `Reset_Handler`/向量表/链接脚本，printf 自己 retarget 到 UART | **你自己**（crt0 + 链接脚本） | 上电到 main 之间发生了什么 |
 | 第 2 站 | `01-stm32/labs/02-libopencm3`、`03-hal` | 仍是 freestanding，只是寄存器操作交给库；换板子不改业务逻辑 | 还是你（库不改启动） | 裸机寄存器 vs 库 vs HAL 差在哪 |
@@ -78,12 +78,13 @@ hosted 那边看"OS 已经给你造好了、你只要按接口用"。详见文�
 ## 目录结构
 
 ```
+000-c-language/       前置·C（全轨道共用，编 000 级排在一切之前）：从 HFT 仓迁入的 1000 篇
+                      （K&R → C和指针 → C专家编程 → Modern C → 嵌入式C自我修养（GNU C）→ C陷阱与缺陷 6 册）；
+                      跨仓链接已改 GitHub 绝对链接
 00-circuit-analysis/    硬件地基·电路：邱关源《电路》18 章，✅ 已写满 65 篇（精读 ch01-07/11/17，浅读概览 08-10/12-16/18；三合一为 18 篇合并笔记）
 00.5-digital-logic/     硬件地基·数电：从 HFT 仓迁入的 102 篇（CMOS→门→触发器→CPU→Cache），
                       ch01–ch09 + cross_ref/lab_logisim；跨仓链接已改 GitHub 绝对链接
 00.7-analog-electronics/ 硬件地基·模电：童诗白《模电》10 章，✅ 已写满 48 篇（ch06 反馈为够用概览；三合一为 14 篇合并笔记）
-00.6-c-language/      软件地基·C：从 HFT 仓迁入的 1000 篇（K&R → C和指针 → C专家编程 → Modern C
-                      → 嵌入式C自我修养（GNU C）→ C陷阱与缺陷 6 册）；跨仓链接已改 GitHub 绝对链接
 tools/        工具台：环境自检 / 烧录 / 调试 / 生成新实验（说明见 tools/README.md）
 mk/           构建层：一份共享的 CFLAGS/LDFLAGS/规则，各 lab 的 Makefile 缩到 4 行
 boards/       板级层：CPU / 内存布局 / OpenOCD 配置 / LED 引脚，换板子只动这里
