@@ -781,3 +781,19 @@ SHA256 TLV 比对、swap / overwrite、然后 *"After a successful validation of
 - 板级参数（内存布局 / LED 引脚 / OpenOCD 配置）：[`../boards/README.md`](../boards/README.md)
 - 实验路线（每个实验要用到什么硬件）：[`../README.md`](../README.md#学习路线书章节--实验)
 - 环境自检（先跑 `bash tools/env.sh` 再买任何东西）：[`../tools/README.md`](../tools/README.md)
+
+## 7. 芯片手册（本地存档，`manuals/`）
+
+笔记里所有「RM0008 §x.x」「数据手册」的引用，对应的就是这四份 PDF，
+下载自 st.com（2026-12-22），断网也能查：
+
+| 文件 | 对应板子 | 内容 | 什么时候翻它 |
+|---|---|---|---|
+| [manuals/rm0008-stm32f103-reference-manual.pdf](manuals/rm0008-stm32f103-reference-manual.pdf)（13 MB，约 1100 页） | NUCLEO-F103RB | **F103 参考手册**：所有外设寄存器的位级定义、memory map（§4）、GPIO/AFIO（§9）、RCC 时钟树（§7） | 写寄存器代码时的**主查手册**，笔记里"RM0008"指它 |
+| [manuals/stm32f103rb-datasheet.pdf](manuals/stm32f103rb-datasheet.pdf)（2 MB） | NUCLEO-F103RB | **F103RB 数据手册**：引脚定义与复用表、电气参数、封装、每颗芯片具体的 Flash/SRAM 容量 | 查"PA9 还能复用成什么""最大灌电流多少" |
+| [manuals/rm0090-stm32f407-reference-manual.pdf](manuals/rm0090-stm32f407-reference-manual.pdf)（21 MB，约 1700 页） | 正点原子探索者 | **F407 参考手册**（RM0090 覆盖 F405/407/415/417/427/429/437/439）：注意 GPIO 是 MODER/PUPDR 新外设、挂在 AHB1 域 | 对照 F103 学两代外设差异时翻 |
+| [manuals/stm32f407zg-datasheet.pdf](manuals/stm32f407zg-datasheet.pdf)（2.8 MB，F405xx/F407xx 全封装共用一份） | 正点原子探索者（STM32F407ZGT6） | **F407 数据手册**：引脚定义、电气参数 | 同上 |
+
+> 参考手册（RM）= 寄存器怎么配；数据手册（datasheet）= 这颗料的具体参数。
+> 两份配合用：RM 告诉你"USART1 的寄存器长什么样"，datasheet 告诉你
+> "这块板上的 USART1 从哪几个引脚出来"。
