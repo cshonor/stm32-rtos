@@ -36,6 +36,10 @@
 - [08-bootloader](08-bootloader/README.md)：Bootloader → App 双镜像跳转（✅ **真机已验收** 2026-12-22）——
   BL 烧 0x08000000（16K 上限 ASSERT 卡死）、App 烧 0x08004000；跳转三件事
   （关中断 / VTOR / MSP）+ `.noinit` 魔数自证，对应 hardware §6.15 与面试题④（OTA 的跳板）
+- [09-vector-table](09-vector-table/README.md)：向量表的 **C 结构体写法**（✅ **真机已验收** 2026-12-25）——
+  libopencm3 `vector_table_t` 手写版（对照 01-bare-metal 的汇编版）：第 0 项类型就是
+  `unsigned int *`、reserved 成员对齐硬件保留洞、`weak alias` 兜底；SysTick 1ms 真 ISR
+  作证，`make verify` 读回计数器两次求差 = 硬件确实在查这张表（书 ch10 补充）
 - 「02-linker」不单列目录：链接脚本（书 ch3 主题）已在 `01-bare-metal/linker.ld` 逐段落地
   + 反面教材 `linker-nokeep.ld`，笔记侧见 [11-linker](../11-linker/README.md)
 
